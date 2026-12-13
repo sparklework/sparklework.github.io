@@ -13,8 +13,9 @@ window.SW_PRODUCTS = [
     desc: { en: 'Live qibla compass', tr: 'Canlı kıble pusulası' },
     img: 'img/w-qibla.webp', page: '#qibla',
     store: 'https://apps.garmin.com/apps/c0674b58-0412-42dc-8c85-4c69055eb230' },
-  { id: 'midnight', name: 'Midnight', kind: 'face', status: 'soon', price: 'free', accent: '#F2C14E',
+  { id: 'midnight', name: 'Midnight', kind: 'face', status: 'review', price: 'free', accent: '#F2C14E',
     cat: { en: 'Seasonal', tr: 'Dönemsel' },
     desc: { en: 'Count down to the new year, every second', tr: 'Yeni yıla saniye saniye geri sayım' },
-    img: 'img/w-midnight.webp', store: null },
+    img: 'img/w-midnight.webp',
+    store: 'https://apps.garmin.com/apps/2482e735-ebf1-47ea-a6af-a1f288f44e6e' },
 ];
