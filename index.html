@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparklework</title>
+<meta name="claude:search" content="Website of Sparklework, a small studio making Garmin watch apps. It presents the Salah prayer-times watch face and the Salah Qibla compass app, with screenshots, features, privacy notes and contact. Dark product page with glowing watch photos, in English and Turkish.">
+<meta name="description" content="Sparklework makes Garmin watch apps: Salah, a prayer-times watch face on a 24-hour ring, and Salah Qibla, a live qibla compass.">
+<link rel="icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090C;--surf:#101418;--line:#1c2228;--ink:#F0F0F0;--soft:#C8C8C8;--mut:#969BA0;--or:#FF8A3D;--gr:#5CD68A;--gold:#F2B33D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",Avenir,Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+html[lang=en] .tr,html[lang=tr] .en{display:none}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,12,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:22px;height:64px}
+.logo{font-weight:900;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:50%;background:conic-gradient(#4F86F0,#F2B33D,#E8833A,#D65A7E,#5A60D0,#4F86F0);box-shadow:0 0 18px #F2B33D66}
+nav a.l{text-decoration:none;color:var(--soft);font-weight:500}
+nav a.l:hover{color:var(--ink)}
+#lang{background:var(--surf);border:1px solid var(--line);color:var(--ink);border-radius:999px;font:600 15px inherit;font-family:inherit;padding:0 14px;height:40px;cursor:pointer}
+#lang:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+@media(max-width:640px){nav a.l{display:none}}
+header{position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 40%,#E8833A33,transparent 70%),radial-gradient(40% 60% at 95% 10%,#5A60D033,transparent 70%)}
+header .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;min-height:min(78vh,680px);padding-block:40px}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;font-weight:900;margin:0 0 20px;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--soft);max-width:34em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surf)}
+.btn.p{background:var(--or);color:#160a02;border-color:var(--or)}
+.btn.g{background:var(--gr);color:#04140a;border-color:var(--gr)}
+header img{width:100%;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+@media(max-width:820px){header .w{grid-template-columns:1fr;min-height:0}header img{order:-1;max-width:520px;margin:0 auto;mask-image:none}}
+section{padding-block:clamp(56px,8vw,110px)}
+.app{border-top:1px solid var(--line);position:relative;overflow:hidden}
+.app .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.app.q .w>img{order:2}
+.app:before{content:"";position:absolute;inset:0;pointer-events:none}
+.app.s:before{background:radial-gradient(50% 70% at 20% 50%,#F2B33D22,transparent 70%)}
+.app.q:before{background:radial-gradient(50% 70% at 80% 50%,#5CD68A22,transparent 70%)}
+.app .w>*{position:relative}
+.tag{font-weight:600;margin:0 0 8px}
+.s .tag{color:var(--or)}.q .tag{color:var(--gr)}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 16px;font-weight:900}
+ul.f{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+ul.f li{padding-left:28px;position:relative;color:var(--soft)}
+ul.f li:before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;border:3px solid currentColor}
+.s ul.f li:before{color:var(--or)}.q ul.f li:before{color:var(--gr)}
+.note{color:var(--mut);font-size:15px;margin:14px 0 0}
+@media(max-width:820px){.app .w{grid-template-columns:1fr}.app.q .w>img{order:0}}
+.ring{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 0 24px;max-width:420px}
+.ring b{display:block}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 18px}
+.gal figure{flex:0 0 clamp(220px,26vw,300px);margin:0;scroll-snap-align:start;text-align:center}
+.gal img{border-radius:50%;box-shadow:0 0 0 6px #15191e,0 0 0 8px #2a3037,0 18px 50px #000}
+.gal figcaption{color:var(--mut);font-size:15px;margin-top:16px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.row h2{margin:0}
+.arr{display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:20px;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{margin:0;color:var(--soft)}
+#contact .w{text-align:center}
+.mail{font-size:clamp(22px,3.2vw,36px);font-weight:800;text-decoration:none;color:var(--or);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+ <a class="logo" href="#top"><i></i>Sparklework</a>
+ <a class="l" href="#salah">Salah</a>
+ <a class="l" href="#qibla">Qibla</a>
+ <a class="l" href="#privacy"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a>
+ <a class="l" href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
+ <button id="lang" aria-label="Language">TR</button>
+</div></nav>
+
+<header id="top"><div class="w">
+ <div>
+  <h1><span class="en">Small apps for the watch on your wrist.</span><span class="tr">Bileğinizdeki saat için özenli uygulamalar.</span></h1>
+  <p class="lead"><span class="en">Sparklework is an independent studio making Garmin Connect IQ apps that are clear at a glance, light on battery, and keep your data on the watch.</span><span class="tr">Sparklework, Garmin Connect IQ için uygulamalar yapan bağımsız bir stüdyo. Bir bakışta okunan, pili yormayan ve verinizi saatte tutan uygulamalar.</span></p>
+  <div class="btns">
+   <a class="btn p" href="#salah"><span class="en">Salah watch face</span><span class="tr">Salah kadranı</span></a>
+   <a class="btn" href="#qibla">Salah Qibla</a>
+  </div>
+ </div>
+ <img src="img/salah.jpg" alt="Salah watch face on Garmin watches with leather and rubber straps" width="780" height="720">
+</div></header>
+
+<section class="app s" id="salah"><div class="w">
+ <img src="img/face1.jpg" alt="Salah watch face showing 12:58, the next prayer Asr and a colorful 24-hour ring" width="360" height="360" style="border-radius:50%;max-width:440px;margin:auto;box-shadow:0 0 0 8px #15191e,0 0 0 10px #2a3037,0 30px 90px #000">
+ <div>
+  <p class="tag"><span class="en">Prayer times watch face</span><span class="tr">Namaz vakitli kadran</span></p>
+  <h2>Salah</h2>
+  <div class="ring" aria-hidden="true"><b style="flex:12;background:#5A60D0"></b><b style="flex:6;background:#4F86F0"></b><b style="flex:6;background:#5A5F66"></b><b style="flex:13;background:#F2B33D"></b><b style="flex:10;background:#E8833A"></b><b style="flex:7;background:#D65A7E"></b><b style="flex:10;background:#5A60D0"></b></div>
+  <ul class="f">
+   <li><span class="en">Your whole day on a 24-hour ring, each prayer in its own color</span><span class="tr">Bütün gün 24 saatlik halkada, her vakit kendi renginde</span></li>
+   <li><span class="en">Next prayer with countdown; calculated on the watch, no internet</span><span class="tr">Sonraki vakit ve geri sayım; saatte hesaplanır, internet gerekmez</span></li>
+   <li><span class="en">14 methods chosen by location, Hanafi Asr, high-latitude rules</span><span class="tr">Konuma göre 14 yöntem, Hanefi ikindi, yüksek enlem kuralları</span></li>
+   <li><span class="en">Hijri date, qibla, heart rate, Body Battery and more</span><span class="tr">Hicri tarih, kıble, nabız, Body Battery ve daha fazlası</span></li>
+  </ul>
+  <div class="btns"><span class="btn p"><span class="en">Coming soon to the Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
+  <p class="note"><span class="en">Free · English and Turkish</span><span class="tr">Ücretsiz · İngilizce ve Türkçe</span></p>
+ </div>
+</div></section>
+
+<section id="faces" style="padding-top:0"><div class="w">
+ <div class="row"><h2 style="font-size:clamp(26px,3vw,36px)"><span class="en">The colors follow your day</span><span class="tr">Renkler gününüzle değişir</span></h2>
+  <div class="arr"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="app q" id="qibla"><div class="w">
+ <img src="img/qibla.jpg" alt="Salah Qibla compass app on a Garmin watch, facing the qibla at 152 degrees" width="780" height="720">
+ <div>
+  <p class="tag"><span class="en">Qibla compass</span><span class="tr">Kıble pusulası</span></p>
+  <h2>Salah Qibla</h2>
+  <ul class="f">
+   <li><span class="en">Live compass: the Kaaba arrow turns as you move</span><span class="tr">Canlı pusula: siz döndükçe Kâbe oku döner</span></li>
+   <li><span class="en">Turns green and vibrates when you face the qibla</span><span class="tr">Kıbleye dönünce yeşile döner ve titreşir</span></li>
+   <li><span class="en">Shows the qibla angle and distance to Makkah</span><span class="tr">Kıble açısını ve Mekke'ye uzaklığı gösterir</span></li>
+   <li><span class="en">Opens from the Salah face: touch and hold the qibla field</span><span class="tr">Salah kadranından açılır: kıble alanına basılı tutun</span></li>
+  </ul>
+  <div class="btns"><span class="btn g"><span class="en">Coming soon to the Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
+  <p class="note"><span class="en">Free · needs a watch with a compass</span><span class="tr">Ücretsiz · pusulalı saat gerekir</span></p>
+ </div>
+</div></section>
+
+<section id="privacy" style="border-top:1px solid var(--line)"><div class="w">
+ <h2><span class="en">Your data stays on your watch</span><span class="tr">Verileriniz saatinizde kalır</span></h2>
+ <div class="cols" style="margin-top:28px">
+  <div class="card"><h3><span class="en">Location</span><span class="tr">Konum</span></h3><p><span class="en">Used only on the watch to calculate prayer times and the qibla. It is never sent anywhere.</span><span class="tr">Yalnızca saatte, vakitleri ve kıbleyi hesaplamak için kullanılır. Hiçbir yere gönderilmez.</span></p></div>
+  <div class="card"><h3><span class="en">No accounts, no ads</span><span class="tr">Hesap yok, reklam yok</span></h3><p><span class="en">Our apps have no sign-in, no ads and no tracking. They work offline.</span><span class="tr">Uygulamalarımızda giriş, reklam ve izleme yoktur. İnternetsiz çalışır.</span></p></div>
+  <div class="card"><h3><span class="en">Health data</span><span class="tr">Sağlık verileri</span></h3><p><span class="en">Heart rate, steps and Body Battery are read from your watch to display them, and nothing more.</span><span class="tr">Nabız, adım ve Body Battery yalnızca göstermek için saatten okunur, başka bir şey yapılmaz.</span></p></div>
+ </div>
+ <p class="note"><span class="en">Prayer times are calculated estimates; follow your local official timetable for exact times. Sparklework is not affiliated with Garmin or any religious authority.</span><span class="tr">Vakitler hesaplanmış tahminlerdir; kesin vakit için yerel resmî takvimi esas alın. Sparklework, Garmin'e ya da herhangi bir dinî kuruma bağlı değildir.</span></p>
+</div></section>
+
+<section id="contact" style="border-top:1px solid var(--line)"><div class="w">
+ <h2><span class="en">Questions or ideas?</span><span class="tr">Soru ya da öneriniz mi var?</span></h2>
+ <p class="lead" style="margin:0 auto 18px"><span class="en">Write to us, we read every message.</span><span class="tr">Bize yazın, her mesajı okuyoruz.</span></p>
+ <a class="mail" href="mailto:sparklework.studio@gmail.com">sparklework.studio@gmail.com</a>
+</div></section>
+
+<footer><div class="w"><span>© 2026 Sparklework</span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
+
+<script>
+{
+const faces=[["Asr","İkindi"],["Maghrib","Akşam"],["Isha","Yatsı"],["Fajr","İmsak"],["Sunrise","Güneş"],["Always-on display","Her zaman açık ekran"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=faces.map((f,i)=>`<figure><img src="img/face${i+1}.jpg" alt="${f[0]}" width="360" height="360" loading="lazy"><figcaption><span class="en">${f[0]}</span><span class="tr">${f[1]}</span></figcaption></figure>`).join('');
+const step=d=>gal.scrollBy({left:d*gal.clientWidth*0.8,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+gal.tabIndex=0;gal.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+const root=document.documentElement,btn=document.getElementById('lang');
+const set=l=>{root.lang=l;btn.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+set(saved||((navigator.language||'').startsWith('tr')?'tr':'en'));
+btn.onclick=()=>set(root.lang==='en'?'tr':'en');
+}
+</script>
+</body>
+</html>
