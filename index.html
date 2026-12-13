@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparklework</title>
 <meta name="claude:search" content="Website of Sparklework, a small studio making Garmin watch apps. It presents the Salah prayer-times watch face with real watch-face screens that change through the day, and the Salah Qibla compass app with a turning compass demo, plus supported watches, privacy and contact. Dark animated product page with floating watches, in English and Turkish.">
-<meta name="description" content="Sparklework makes Garmin watch apps: Salah, a prayer-times watch face on a 24-hour ring, and Salah Qibla, a live qibla compass.">
+<meta name="description" content="Sparklework makes Garmin watch faces and apps: Salah prayer times, Salah Qibla compass, Midnight New Year countdown and more.">
 <link rel="icon" href="img/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
@@ -147,12 +147,32 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+/* catalog */
+#catalog h2{font-size:clamp(34px,4.4vw,56px);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.chip{background:transparent;border:1px solid #2a3138;color:var(--soft);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 18px;height:40px;cursor:pointer;transition:border-color .25s,color .25s}
+.chip:hover,.chip.on{border-color:var(--or);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-bottom:34px}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.pc:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
+.pc .im{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(55% 55% at 50% 55%,color-mix(in srgb,var(--a) 30%,transparent),transparent 72%)}
+.pc .im img{height:92%;width:auto;filter:drop-shadow(0 18px 24px #000b);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im img{transform:scale(1.04) rotate(-2deg)}
+.pc .bd{padding:4px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .k{font:700 13px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.pc h3{margin:0;font-size:26px;font-weight:800}
+.pc p{margin:0;color:var(--mut);font-size:16px;line-height:1.45;flex:1}
+.pc .st{margin-top:12px;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font:600 14px Figtree,sans-serif;color:var(--soft);border:1px solid #2a3138;border-radius:999px;padding:6px 14px}
+.pc .st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a)}
+.pc.live .st{background:var(--a);color:#0b0b0b;border-color:var(--a)}
+.pc.live .st:before{background:#0b0b0b}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body class="nojs">
 <nav id="nav"><div class="w">
  <a class="logo" href="#top"><i></i>Sparklework</a>
+ <a class="l" href="#catalog"><span class="en">Catalog</span><span class="tr">Katalog</span></a>
  <a class="l" href="#salah">Salah</a>
  <a class="l" href="#qibla">Qibla</a>
  <a class="l" href="#devices"><span class="en">Watches</span><span class="tr">Saatler</span></a>
@@ -168,7 +188,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <p class="lead rv d1"><span class="en">Sparklework is an independent studio making Garmin Connect IQ apps that read at a glance, go easy on the battery and keep your data on the watch.</span><span class="tr">Sparklework, Garmin Connect IQ için uygulamalar yapan bağımsız bir stüdyo. Bir bakışta okunan, pili yormayan ve verinizi saatte tutan uygulamalar.</span></p>
    <div class="btns rv d2">
     <a class="btn p" href="#salah"><span class="en">Salah watch face</span><span class="tr">Salah kadranı</span></a>
-    <a class="btn o" href="#qibla">Salah Qibla</a>
+    <a class="btn o" href="#catalog"><span class="en">See the collection</span><span class="tr">Koleksiyonu gör</span></a>
    </div>
   </div>
   <div class="stage" id="stage">
@@ -186,6 +206,14 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <div class="mq" aria-label="Supported watches"><div id="mq"></div></div>
 
+<section id="catalog"><div class="w">
+ <p class="tag rv"><span class="en">Watch faces &amp; apps</span><span class="tr">Kadranlar ve uygulamalar</span></p>
+ <h2 class="rv d1"><span class="en">The Sparklework collection</span><span class="tr">Sparklework koleksiyonu</span></h2>
+ <div class="chips rv d1" id="cchips"></div>
+ <div class="grid" id="cgrid"></div>
+ <div class="btns rv" style="justify-content:center"><a class="btn o" id="devlink" href="#" target="_blank" rel="noopener"><span class="en">All Sparklework apps on Connect IQ Store</span><span class="tr">Connect IQ Store'daki tüm Sparklework uygulamaları</span></a></div>
+</div></section>
+
 <section class="s" id="salah"><div class="w two">
  <div class="vis rv" id="ringbox">
   <div class="scr" id="scr"></div>
@@ -200,7 +228,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <li><span class="en">14 methods chosen by your location, Hanafi Asr, high-latitude rules</span><span class="tr">Konuma göre 14 yöntem, Hanefi ikindi, yüksek enlem kuralları</span></li>
    <li><span class="en">Hijri date, qibla, heart rate, Body Battery and more</span><span class="tr">Hicri tarih, kıble, nabız, Body Battery ve daha fazlası</span></li>
   </ul>
-  <div class="btns rv d3"><span class="btn p"><span class="en">Coming soon to Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
+  <div class="btns rv d3"><span class="btn p" data-buy="salah"><span class="en">Coming soon to Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
   <p class="note rv d3"><span class="en">Free · English and Turkish</span><span class="tr">Ücretsiz · İngilizce ve Türkçe</span></p>
  </div>
 </div></section>
@@ -215,7 +243,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <li><span class="en">Opens from the Salah face: touch and hold the qibla field</span><span class="tr">Salah kadranından açılır: kıble alanına basılı tutun</span></li>
    <li><span class="en">Works offline with your watch's compass and GPS</span><span class="tr">Saatin pusulası ve GPS'iyle internetsiz çalışır</span></li>
   </ul>
-  <div class="btns rv d3"><span class="btn g"><span class="en">Coming soon to Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
+  <div class="btns rv d3"><span class="btn g" data-buy="qibla"><span class="en">Coming soon to Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
   <p class="note rv d3"><span class="en">Free · needs a watch with a compass</span><span class="tr">Ücretsiz · pusulalı saat gerekir</span></p>
  </div>
  <div class="vis rv d1" id="cbox">
@@ -258,6 +286,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="w"><span>© 2026 Sparklework</span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
 
+<script src="products.js"></script>
 <script>
 {
 document.body.classList.remove('nojs');
@@ -277,6 +306,27 @@ const nav=$('nav');const ns=()=>nav.classList.toggle('on',scrollY>30);addEventLi
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+/* catalog (products.js) */
+const P=window.SW_PRODUCTS||[];
+$('devlink').href=window.SW_DEV||'#';
+const L={face:{en:'Watch face',tr:'Kadran'},app:{en:'App',tr:'Uygulama'}};
+const S={live:{en:'Connect IQ Store',tr:'Connect IQ Store'},review:{en:'In review',tr:'İncelemede'},soon:{en:'Coming soon',tr:'Yakında'}};
+const sp=o=>`<span class="en">${o.en}</span><span class="tr">${o.tr}</span>`;
+const cats=[];P.forEach(p=>{if(!cats.some(c=>c.en===p.cat.en))cats.push(p.cat)});
+const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);const tag=href?'a':'div';
+ const ext=href&&href.startsWith('http')?' target="_blank" rel="noopener"':'';
+ return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>
+ <div class="im"><img src="${p.img}" alt="${p.name}" width="682" height="900" loading="lazy"></div>
+ <div class="bd"><span class="k">${sp(L[p.kind])} · ${sp(p.cat)}</span><h3>${p.name}</h3><p>${sp(p.desc)}</p>
+ <span class="st">${sp(S[p.status])}${p.price==='free'?' · '+sp({en:'Free',tr:'Ücretsiz'}):''}</span></div></${tag}>`};
+$('cgrid').innerHTML=P.map(card).join('');
+const chips=$('cchips');
+chips.innerHTML=[{en:'All',tr:'Tümü'}].concat(cats).map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${i?c.en:''}">${sp(c)}</button>`).join('');
+if(cats.length<2)chips.style.display='none';
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('#cgrid .pc').forEach(c=>c.style.display=!b.dataset.c||c.dataset.cat===b.dataset.c?'':'none')};
+document.querySelectorAll('[data-buy]').forEach(el=>{const p=P.find(x=>x.id===el.dataset.buy);if(p&&p.status==='live'&&p.store){
+ const a=document.createElement('a');a.className=el.className;a.href=p.store;a.target='_blank';a.rel='noopener';a.innerHTML=sp({en:'Get it on Connect IQ Store',tr:"Connect IQ Store'dan yükle"});el.replaceWith(a)}});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* hero parallax */
