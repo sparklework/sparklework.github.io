@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparklework</title>
-<meta name="claude:search" content="Website of Sparklework, a small studio making Garmin watch apps. It presents the Salah prayer-times watch face with a live animated 24-hour ring, and the Salah Qibla compass app with a turning compass demo, plus supported watches, privacy and contact. Dark animated product page with floating watches, in English and Turkish.">
+<meta name="claude:search" content="Website of Sparklework, a small studio making Garmin watch apps. It presents the Salah prayer-times watch face with real watch-face screens that change through the day, and the Salah Qibla compass app with a turning compass demo, plus supported watches, privacy and contact. Dark animated product page with floating watches, in English and Turkish.">
 <meta name="description" content="Sparklework makes Garmin watch apps: Salah, a prayer-times watch face on a 24-hour ring, and Salah Qibla, a live qibla compass.">
 <link rel="icon" href="img/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,36 +86,24 @@ ul.f li:before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14
 .note{color:var(--mut);font-size:15px;margin:16px 0 0}
 @media(max-width:860px){.two{grid-template-columns:1fr}.q .two>.vis{order:-1}}
 
-/* live ring */
+.scr{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px #15191e,0 0 0 13px #2a3037,0 0 0 26px #0d1013,0 40px 100px #000}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 4s ease}
+.scr img.on{opacity:1;transform:none}
+.dots{position:relative;display:flex;justify-content:center;gap:10px;margin-top:40px;flex-wrap:wrap}
+.dots button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--mut);font:600 15px Figtree,sans-serif;cursor:pointer;transition:color .3s,border-color .3s}
+.dots button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.dots button.on{color:var(--ink);border-color:var(--c)}
 .vis{position:relative;width:100%;max-width:520px;justify-self:center}
 .s .vis:before,.q .vis:before{content:"";position:absolute;inset:8%;border-radius:50%;filter:blur(70px);opacity:.35}
 .s .vis:before{background:var(--dhuhr)}.q .vis:before{background:var(--gr);opacity:.22}
 .vis svg{position:relative;width:100%;height:auto;display:block;overflow:visible}
-.seg{fill:none;stroke-width:16;stroke-linecap:butt;stroke-dasharray:var(--l) var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)}
-.in .seg{stroke-dashoffset:0}
-.seg.now{stroke-width:24;filter:drop-shadow(0 0 10px currentColor)}
-.big{font:800 96px "Roboto Condensed",Figtree,sans-serif;fill:#fff}
-.mono{font-variant-numeric:tabular-nums}
 
+.mono{font-variant-numeric:tabular-nums}
 /* compass */
 
 #karrow,#kpulse{transition:fill .3s,stroke .3s}
 #kpulse{transform-origin:260px 260px}
 .ok #kpulse{animation:pulse 1.4s ease-out infinite}
-
-/* gallery */
-.gal{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 30px;scrollbar-width:thin;scrollbar-color:#2a3138 transparent}
-.gal figure{flex:0 0 clamp(220px,24vw,290px);margin:0;scroll-snap-align:start;text-align:center}
-.gal .r{aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px #14181d,0 0 0 9px #2a3037,0 24px 60px #000;transition:transform .4s,box-shadow .4s}
-.gal .r img{width:100%;height:100%;object-fit:cover}
-.gal figure:hover .r{transform:translateY(-8px) scale(1.03);box-shadow:0 0 0 7px #14181d,0 0 0 9px var(--c),0 30px 70px -10px var(--c)}
-.gal figcaption{color:var(--mut);font-size:15px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px}
-.gal figcaption i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.row h2{margin:0;font-size:clamp(28px,3.4vw,42px)}
-.arr{display:flex;gap:8px}
-.arr button{width:46px;height:46px;border-radius:50%;border:1px solid #2a3138;background:var(--surf);color:var(--ink);font-size:20px;cursor:pointer;transition:border-color .2s}
-.arr button:hover{border-color:var(--or)}
 
 /* devices */
 .devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;margin-top:34px}
@@ -159,7 +147,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.seg{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body class="nojs">
@@ -200,7 +188,8 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="s" id="salah"><div class="w two">
  <div class="vis rv" id="ringbox">
-  <svg id="ring" viewBox="0 0 520 520" role="img" aria-label="Live 24-hour prayer ring"></svg>
+  <div class="scr" id="scr"></div>
+  <div class="dots" id="dots"></div>
  </div>
  <div>
   <p class="tag rv"><span class="en">Prayer times watch face</span><span class="tr">Namaz vakitli kadran</span></p>
@@ -212,14 +201,8 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <li><span class="en">Hijri date, qibla, heart rate, Body Battery and more</span><span class="tr">Hicri tarih, kıble, nabız, Body Battery ve daha fazlası</span></li>
   </ul>
   <div class="btns rv d3"><span class="btn p"><span class="en">Coming soon to Connect IQ Store</span><span class="tr">Yakında Connect IQ Store'da</span></span></div>
-  <p class="note rv d3"><span class="en">Free · English and Turkish · the ring shows example times for Istanbul</span><span class="tr">Ücretsiz · İngilizce ve Türkçe · halkadaki vakitler İstanbul için örnektir</span></p>
+  <p class="note rv d3"><span class="en">Free · English and Turkish</span><span class="tr">Ücretsiz · İngilizce ve Türkçe</span></p>
  </div>
-</div></section>
-
-<section id="faces" style="padding-top:0"><div class="w">
- <div class="row rv"><h2><span class="en">The colors follow your day</span><span class="tr">Renkler gününüzle değişir</span></h2>
-  <div class="arr"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div></div>
- <div class="gal rv d1" id="gal" tabindex="0"></div>
 </div></section>
 
 <section class="q" id="qibla"><div class="w two">
@@ -294,7 +277,7 @@ const nav=$('nav');const ns=()=>nav.classList.toggle('on',scrollY>30);addEventLi
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv,#ringbox').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* hero parallax */
 const stage=$('stage'),par=$('par');
@@ -314,46 +297,18 @@ const cards=[['pin','#4F86F0','Location','Konum','Used only on the watch to calc
 $('cards').innerHTML=cards.map((c,i)=>`<div class="card rv d${i+1}" style="--c:${c[1]}"><svg viewBox="0 0 24 24">${ic[c[0]]}</svg><h3><span class="en">${c[2]}</span><span class="tr">${c[3]}</span></h3><p><span class="en">${c[4]}</span><span class="tr">${c[5]}</span></p></div>`).join('');
 document.querySelectorAll('#cards .rv').forEach(el=>io.observe(el));
 
-/* gallery */
-const faces=[['Asr','İkindi','#E8833A'],['Maghrib','Akşam','#D65A7E'],['Isha','Yatsı','#5A60D0'],['Fajr','İmsak','#4F86F0'],['Sunrise','Güneş','#8a9099'],['Always-on display','Her zaman açık ekran','#C8C8C8']];
-const gal=$('gal');
-gal.innerHTML=faces.map((f,i)=>`<figure style="--c:${f[2]}"><div class="r"><img src="img/face${i+1}.jpg" alt="Salah watch face at ${f[0]}" width="360" height="360" loading="lazy"></div><figcaption><i></i><span class="en">${f[0]}</span><span class="tr">${f[1]}</span></figcaption></figure>`).join('');
-const step=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:reduce?'auto':'smooth'});
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-gal.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
-
-/* live ring (example Istanbul times, 13 Dec) */
-const C=260,R=214;
-const P=[['Fajr','İmsak',6*60+37,'#4F86F0'],['Sunrise','Güneş',8*60+13,'#5A5F66'],['Dhuhr','Öğle',13*60+5,'#F2B33D'],['Asr','İkindi',15*60+26,'#E8833A'],['Maghrib','Akşam',17*60+37,'#D65A7E'],['Isha','Yatsı',19*60+6,'#5A60D0']];
-const pt=(m,r)=>{const a=(m/4-90)*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
-const arc=(m0,m1,r)=>{const[a,b]=pt(m0,r),[c,d]=pt(m1,r);return`M${a.toFixed(1)} ${b.toFixed(1)}A${r} ${r} 0 ${(m1-m0)>720?1:0} 1 ${c.toFixed(1)} ${d.toFixed(1)}`};
-const ring=$('ring');
-let h=`<circle cx="${C}" cy="${C}" r="248" fill="#0A0D10"/><circle cx="${C}" cy="${C}" r="190" fill="#07090C"/>`;
-for(let m=0;m<1440;m+=15){const[a,b]=pt(m,190),[c,d]=pt(m,m%180?198:206);h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${m%180?'#3a4148':'#8a9099'}" stroke-width="${m%180?2:3}"/>`}
-const segs=[[0,P[0][2],'#5A60D0',5]].concat(P.map((p,i)=>[p[2],i<5?P[i+1][2]:1440,p[3],i]));
-segs.forEach(([a,b,c,i],k)=>{const L=(R*Math.PI*2*(b-a)/1440).toFixed(0);h+=`<path class="seg" data-i="${i}" d="${arc(a,b,R)}" stroke="${c}" color="${c}" style="--l:${L};transition-delay:${k*.18}s"/>`});
-P.forEach(p=>{const[a,b]=pt(p[2],200),[c,d]=pt(p[2],246);h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#fff" stroke-width="3"/>`});
-h+=`<g id="ptr"><path d="M${C} ${C-166} l-10 -14 h20 z" fill="#FF6B3D"/></g>
-<text id="nx" x="${C}" y="${C-78}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="24"></text>
-<text id="cd" class="mono" x="${C}" y="${C-44}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="28"></text>
-<text id="tm" class="big mono" x="${C}" y="${C+46}" text-anchor="middle"></text>
-<text id="dt" x="${C}" y="${C+88}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="22" fill="#C8C8C8"></text>`;
-ring.innerHTML=h;
-const pad=n=>String(n).padStart(2,'0');
-const tick=()=>{
- const d=new Date(),mn=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
- $('ptr').setAttribute('transform',`rotate(${(mn/4).toFixed(2)} ${C} ${C})`);
- let ni=P.findIndex(p=>p[2]>mn);const tom=ni<0;if(tom)ni=0;
- let cur=-1;P.forEach((p,i)=>{if(p[2]<=mn)cur=i});if(cur<0)cur=5;
- ring.querySelectorAll('.seg').forEach(s=>s.classList.toggle('now',+s.dataset.i===cur));
- const n=P[ni],left=Math.round(((n[2]+(tom?1440:0))-mn)*60);
- const tr=root.lang==='tr';
- $('nx').textContent=`${(tr?n[1]:n[0]).toUpperCase()} ${pad(n[2]/60|0)}:${pad(n[2]%60)}`;$('nx').setAttribute('fill',n[3]);
- $('cd').textContent=`-${left/3600|0}:${pad((left%3600)/60|0)}:${pad(left%60)}`;$('cd').setAttribute('fill',n[3]);
- $('tm').innerHTML=`${pad(d.getHours())}<tspan fill="${P[cur][3]}">:${pad(d.getMinutes())}</tspan>`;
- $('dt').textContent=d.toLocaleDateString(tr?'tr-TR':'en-GB',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
-};
-tick();setInterval(tick,1000);
+/* real face screens, crossfading through the day */
+const scr=$('scr'),dots=$('dots');
+const sh=[['Asr','İkindi','#E8833A'],['Maghrib','Akşam','#D65A7E'],['Isha','Yatsı','#5A60D0'],['Fajr','İmsak','#4F86F0'],['Sunrise','Güneş','#8a9099']];
+scr.innerHTML=sh.map((f,i)=>`<img src="img/big${i+1}.jpg" alt="Salah watch face during ${f[0]}" width="454" height="454">`).join('');
+dots.innerHTML=sh.map(f=>`<button style="--c:${f[2]}"><i></i><span class="en">${f[0]}</span><span class="tr">${f[1]}</span></button>`).join('');
+const imgs=[...scr.children],btns=[...dots.children];
+const dn=new Date(),nm=dn.getHours()*60+dn.getMinutes();
+let cur=nm<397?2:nm<493?3:nm<926?4:nm<1057?0:nm<1146?1:2;
+const show=i=>{cur=i;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));btns.forEach((b,k)=>b.classList.toggle('on',k===i))};
+show(cur);
+let timer=reduce?null:setInterval(()=>show((cur+1)%5),3800);
+btns.forEach((b,i)=>b.onclick=()=>{show(i);clearInterval(timer);timer=null});
 
 /* compass */
 const dial=$('dial');let dh='';
