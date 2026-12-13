@@ -18,8 +18,9 @@ window.SW_PRODUCTS = [
     desc: { en: 'Count down to the new year, every second', tr: 'Yeni yıla saniye saniye geri sayım' },
     img: 'img/w-midnight.webp',
     store: 'https://apps.garmin.com/apps/2482e735-ebf1-47ea-a6af-a1f288f44e6e' },
-  { id: 'siyam', name: 'Siyâm', kind: 'face', status: 'soon', price: 'free', accent: '#35C9A0',
+  { id: 'siyam', name: 'Siyâm', kind: 'face', status: 'review', price: 'free', accent: '#35C9A0',
     cat: { en: 'Seasonal', tr: 'Dönemsel' },
     desc: { en: 'Ramadan fasting times on a 24-hour ring', tr: '24 saatlik halkada Ramazan oruç vakitleri' },
-    img: 'img/w-siyam.webp', store: null },
+    img: 'img/w-siyam.webp',
+    store: 'https://apps.garmin.com/apps/2ded598b-beb9-4c0a-a81d-e15da0f45a3d' },
 ];
