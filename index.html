@@ -86,9 +86,9 @@ ul.f li:before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14
 .note{color:var(--mut);font-size:15px;margin:16px 0 0}
 @media(max-width:860px){.two{grid-template-columns:1fr}.q .two>.vis{order:-1}}
 
-.scr{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px #15191e,0 0 0 13px #2a3037,0 0 0 26px #0d1013,0 40px 100px #000}
-.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 4s ease}
-.scr img.on{opacity:1;transform:none}
+.scr{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;transform:translateZ(0);box-shadow:0 0 0 10px #15191e,0 0 0 13px #2a3037,0 0 0 26px #0d1013,0 40px 100px #000}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;backface-visibility:hidden}
+.scr img.on{opacity:1}
 .dots{position:relative;display:flex;justify-content:center;gap:10px;margin-top:40px;flex-wrap:wrap}
 .dots button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--mut);font:600 15px Figtree,sans-serif;cursor:pointer;transition:color .3s,border-color .3s}
 .dots button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
