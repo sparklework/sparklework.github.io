@@ -48,4 +48,8 @@ window.SW_PRODUCTS = [
     desc: { en: 'Black and white, one 24-hour ring', tr: 'Siyah beyaz, tek 24 saatlik halka' },
     img: 'img/w-mono.webp',
     store: 'https://apps.garmin.com/apps/dd94a205-5e04-400a-a3e0-1e25194a6fa3' },
+  { id: 'summit', name: 'Summit', kind: 'face', status: 'soon', price: 'free', accent: '#8EDBFF',
+    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    desc: { en: 'Altitude, pressure and storm alert', tr: 'İrtifa, basınç ve fırtına uyarısı' },
+    img: 'img/w-summit.webp' },
 ];
