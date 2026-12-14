@@ -43,8 +43,9 @@ window.SW_PRODUCTS = [
     desc: { en: 'Your day in heart rate zones', tr: 'Gününüz nabız bölgelerinde' },
     img: 'img/w-zone.webp',
     store: 'https://apps.garmin.com/apps/e85d579f-fe17-486f-9d25-934aa29cc8d1' },
-  { id: 'mono', name: 'Mono', kind: 'face', status: 'soon', price: 'free', accent: '#F2F2F2',
+  { id: 'mono', name: 'Mono', kind: 'face', status: 'review', price: 'free', accent: '#F2F2F2',
     cat: { en: 'Minimal', tr: 'Minimal' },
     desc: { en: 'Black and white, one 24-hour ring', tr: 'Siyah beyaz, tek 24 saatlik halka' },
-    img: 'img/w-mono.webp' },
+    img: 'img/w-mono.webp',
+    store: 'https://apps.garmin.com/apps/dd94a205-5e04-400a-a3e0-1e25194a6fa3' },
 ];
