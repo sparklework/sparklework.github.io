@@ -33,8 +33,9 @@ window.SW_PRODUCTS = [
     desc: { en: 'Your heart rate, all day, on a 24-hour ring', tr: '24 saatlik halkada bütün günün nabzı' },
     img: 'img/w-heart.webp',
     store: 'https://apps.garmin.com/apps/d50eec18-b745-4aed-b8eb-21037ace5b33' },
-  { id: 'nowruz', name: 'Nowruz', kind: 'face', status: 'soon', price: 'free', accent: '#8EE06A',
+  { id: 'nowruz', name: 'Nowruz', kind: 'face', status: 'review', price: 'free', accent: '#8EE06A',
     cat: { en: 'Seasonal', tr: 'Dönemsel' },
     desc: { en: 'Day and night on one ring, counting down to spring', tr: 'Tek halkada gece ve gündüz, bahara geri sayım' },
-    img: 'img/w-nowruz.webp' },
+    img: 'img/w-nowruz.webp',
+    store: 'https://apps.garmin.com/apps/f39b662f-6bc5-4012-9f26-ecf6ce866a62' },
 ];
