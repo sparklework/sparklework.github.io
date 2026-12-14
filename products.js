@@ -38,4 +38,12 @@ window.SW_PRODUCTS = [
     desc: { en: 'Day and night on one ring, counting down to spring', tr: 'Tek halkada gece ve gündüz, bahara geri sayım' },
     img: 'img/w-nowruz.webp',
     store: 'https://apps.garmin.com/apps/f39b662f-6bc5-4012-9f26-ecf6ce866a62' },
+  { id: 'zone', name: 'Zone', kind: 'face', status: 'soon', price: 'free', accent: '#C8F03C',
+    cat: { en: 'Running', tr: 'Koşu' },
+    desc: { en: 'Your day in heart rate zones', tr: 'Gününüz nabız bölgelerinde' },
+    img: 'img/w-zone.webp' },
+  { id: 'mono', name: 'Mono', kind: 'face', status: 'soon', price: 'free', accent: '#F2F2F2',
+    cat: { en: 'Minimal', tr: 'Minimal' },
+    desc: { en: 'Black and white, one 24-hour ring', tr: 'Siyah beyaz, tek 24 saatlik halka' },
+    img: 'img/w-mono.webp' },
 ];
