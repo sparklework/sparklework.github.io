@@ -128,8 +128,6 @@ ul.f li:before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14
 #contact{text-align:center;overflow:hidden}
 #contact:before{content:"";position:absolute;left:50%;top:50%;width:min(900px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(var(--isha),var(--fajr),var(--sun),var(--dhuhr),var(--asr),var(--magh),var(--isha));filter:blur(110px);opacity:.16;animation:spin 30s linear infinite}
 #contact .w{position:relative}
-.mail{display:inline-block;font:900 clamp(19px,5.4vw,52px)/1.15 Figtree,sans-serif;text-decoration:none;background:linear-gradient(90deg,var(--dhuhr),var(--or),var(--magh));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
-.mail:hover{filter:brightness(1.2)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -297,12 +295,12 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="contact" style="border-top:1px solid var(--line)"><div class="w">
  <h2 class="rv"><span class="en">Questions or ideas?</span><span class="tr">Soru ya da öneriniz mi var?</span></h2>
  <p class="lead rv d1" style="margin:0 auto 14px"><span class="en">Write to us. We read every message.</span><span class="tr">Bize yazın. Her mesajı okuyoruz.</span></p>
- <a class="mail rv d2" href="mailto:sparklework.studio@gmail.com">sparklework.studio<wbr>@gmail.com</a>
+ <a class="btn p rv d2" href="mailto:sparklework.studio@gmail.com?subject=Sparklework%20support"><span class="en">Contact Support</span><span class="tr">Desteğe yaz</span></a>
 </div></section>
 
 <button id="top-btn" aria-label="Back to top"><svg viewBox="0 0 54 54" aria-hidden="true"><defs><linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A60D0"/><stop offset=".5" stop-color="#F2B33D"/><stop offset="1" stop-color="#D65A7E"/></linearGradient></defs><circle class="tk" cx="27" cy="27" r="24"/><circle class="pr" id="tbp" cx="27" cy="27" r="24"/></svg><i></i></button>
 
-<footer><div class="w"><span>© 2026 Sparklework</span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
+<footer><div class="w"><span>© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
 
 <script src="products.js"></script>
 <script>
