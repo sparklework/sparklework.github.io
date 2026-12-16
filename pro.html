@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparklework Pro · Garmin watch faces</title>
+<meta name="description" content="Sparklework Pro watch faces for Garmin: İstanbul, Pixel, Pilot, Heritage, Daylight, Recovery and Bold. Free core, 14-day Pro trial, one-time purchase.">
+<link rel="icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090C;--surf:#0f1317;--line:#1b2127;--ink:#F0F0F0;--soft:#C8C8C8;--mut:#969BA0;--or:#FF8A3D;
+--fajr:#4F86F0;--dhuhr:#F2B33D;--asr:#E8833A;--magh:#D65A7E;--isha:#5A60D0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",Avenir,Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Figtree,"Avenir Next",system-ui,sans-serif;letter-spacing:-.02em}
+a{color:var(--or)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font:900 21px Figtree,sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--isha),var(--fajr),var(--dhuhr),var(--asr),var(--magh),var(--isha));-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+nav a.l{color:var(--soft);text-decoration:none;font-weight:500}
+#lang{background:transparent;border:1px solid #2a3138;color:var(--ink);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 16px;height:40px;cursor:pointer}
+html[lang=en] .tr,html[lang=tr] .en{display:none}
+header{padding:72px 0 24px}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;margin:0 0 18px;font-weight:900}
+h1 .g{background:linear-gradient(90deg,var(--dhuhr),var(--asr),var(--magh),var(--isha));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--soft);max-width:36em;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pills span{border:1px solid #2a3138;border-radius:999px;padding:6px 16px;font:600 15px Figtree,sans-serif;color:var(--soft)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
+.faces{display:grid;gap:22px}
+.f{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:28px;align-items:center;background:linear-gradient(180deg,#11161b,#0b0e12);border:1px solid var(--line);border-radius:24px;padding:22px 28px;scroll-margin-top:90px;position:relative;overflow:hidden}
+.f:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-60px;top:-40px;background:var(--a);filter:blur(80px);opacity:.22}
+.f img{width:100%;height:auto;position:relative}
+.f h3{margin:0;font-size:30px}
+.f .k{color:var(--mut);font:600 14px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.f .pr{display:inline-block;margin:6px 0 10px;font:800 20px Figtree,sans-serif;color:var(--a)}
+.f p{margin:0 0 8px;color:var(--soft)}
+.f b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.st{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px}
+.st b{display:block;font:900 34px/1 Figtree,sans-serif;color:var(--or);margin-bottom:10px}
+.st p{margin:0;color:var(--soft)}
+.txt p,.txt li{color:var(--soft);max-width:48em}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+@media (max-width:640px){.f{grid-template-columns:1fr;text-align:left}.f img{max-width:220px}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+ <a class="logo" href="./"><i></i>Sparklework</a>
+ <a class="l" href="./#catalog"><span class="en">All apps</span><span class="tr">Tüm uygulamalar</span></a>
+ <a class="l" href="#support"><span class="en">Support</span><span class="tr">Destek</span></a>
+ <button id="lang" aria-label="Language">TR</button>
+</div></nav>
+
+<header><div class="w">
+ <h1><span class="en">Sparklework <span class="g">Pro</span> watch faces</span><span class="tr">Sparklework <span class="g">Pro</span> kadranlar</span></h1>
+ <p class="lead"><span class="en">Seven Garmin watch faces with a free core that never locks. Every Pro option is open for 14 days from the first launch; keep them with a single one-time purchase made on your phone.</span><span class="tr">Ücretsiz çekirdeği hiç kilitlenmeyen yedi Garmin kadranı. Tüm Pro seçenekleri ilk açılıştan itibaren 14 gün açıktır; kalıcı açmak için telefonunuzdan tek seferlik bir satın alma yeter.</span></p>
+ <div class="pills"><span class="en">Free core</span><span class="tr">Ücretsiz çekirdek</span><span class="en">14-day Pro trial</span><span class="tr">14 gün Pro deneme</span><span class="en">One-time purchase, no subscription</span><span class="tr">Tek seferlik, abonelik yok</span><span class="en">No account needed</span><span class="tr">Hesap gerekmez</span></div>
+</div></header>
+
+<section id="faces"><div class="w">
+ <h2><span class="en">The faces</span><span class="tr">Kadranlar</span></h2>
+ <p class="lead" style="margin:-8px 0 24px"><span class="en">Coming soon to the Garmin Connect IQ Store.</span><span class="tr">Yakında Garmin Connect IQ Store'da.</span></p>
+ <div class="faces">
+
+ <article class="f" id="istanbul" style="--a:#E05A4F"><img src="img/w-istanbul.webp" alt="İstanbul watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k"><span class="en">Cities</span><span class="tr">Şehirler</span></span><h3>İstanbul</h3><span class="pr">Pro 3.99 USD</span>
+  <p><span class="en">The Bosphorus on your wrist: photo-realistic day and night scenes on AMOLED watches, with the clock, the date and your data on top.</span><span class="tr">Boğaz bileğinizde: AMOLED saatlerde gerçekçi gündüz ve gece sahneleri, üstünde saat, tarih ve verileriniz.</span></p>
+  <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Bridge scene, Classic layout, always-on view.</span><span class="tr">Köprü sahnesi, Klasik düzen, always-on görünüm.</span></p>
+  <p><b>Pro:</b> <span class="en">Maiden's Tower, Galata, Seagull and Tile scenes; four colour themes; sky setting; choice of two data fields.</span><span class="tr">Kız Kulesi, Galata, Martı ve Çini sahneleri; dört renk teması; gökyüzü ayarı; iki veri alanının seçimi.</span></p>
+ </div></article>
+
+ <article class="f" id="pixel" style="--a:#7CE05A"><img src="img/w-pixel.webp" alt="Pixel watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k">Retro</span><h3>Pixel</h3><span class="pr">Pro 2.99 USD</span>
+  <p><span class="en">Giant 8-bit digits, your steps between them and an energy bar that fills as you walk.</span><span class="tr">Dev 8-bit rakamlar, aralarında adımlarınız ve yürüdükçe dolan enerji çubuğu.</span></p>
+  <p><b>Pro:</b> <span class="en">four more themes (Pocket, Amber CRT, Frost, Synthwave) and your choice of the two bottom data fields.</span><span class="tr">dört tema daha (Pocket, Amber CRT, Frost, Synthwave) ve alttaki iki veri alanının seçimi.</span></p>
+ </div></article>
+
+ <article class="f" id="pilot" style="--a:#4F86F0"><img src="img/w-pilot.webp" alt="Pilot watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k"><span class="en">Aviation</span><span class="tr">Havacılık</span></span><h3>Pilot</h3><span class="pr">Pro 2.99 USD</span>
+  <p><span class="en">An analog GMT instrument: local hands, a Zulu GMT hand and a 24-hour day and night bezel.</span><span class="tr">Analog GMT göstergesi: yerel akrep-yelkovan, Zulu GMT ibresi ve 24 saatlik gündüz-gece kadranı.</span></p>
+  <p><b>Pro:</b> <span class="en">a second time zone on the GMT hand (any UTC offset) and five dial colours.</span><span class="tr">GMT ibresinde ikinci saat dilimi (her UTC farkı) ve beş kadran rengi.</span></p>
+ </div></article>
+
+ <article class="f" id="heritage" style="--a:#C9A46A"><img src="img/w-heritage.webp" alt="Heritage watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k"><span class="en">Classic</span><span class="tr">Klasik</span></span><h3>Heritage</h3><span class="pr">Pro 2.99 USD</span>
+  <p><span class="en">A sunburst analog dial with subdials and a daylight register that follows the sun where you are.</span><span class="tr">Alt kadranlı, güneş ışınlı analog kadran; bulunduğunuz yerde güneşi izleyen gün ışığı göstergesi.</span></p>
+  <p><b>Pro:</b> <span class="en">four more dial colours and your choice of the subdial and the value under the 12.</span><span class="tr">dört kadran rengi daha, alt kadranın ve 12'nin altındaki değerin seçimi.</span></p>
+ </div></article>
+
+ <article class="f" id="daylight" style="--a:#F2B33D"><img src="img/w-daylight.webp" alt="Daylight watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k">Outdoor</span><h3>Daylight</h3><span class="pr">Pro 2.99 USD</span>
+  <p><span class="en">Today's sky as a ring: night, blue hour, golden hour and daylight, computed on the watch from your location.</span><span class="tr">Bugünün gökyüzü halkada: gece, mavi saat, altın saat ve gün ışığı, konumunuzdan saatte hesaplanır.</span></p>
+  <p><b>Pro:</b> <span class="en">Classic layout, the moon on the horizon, golden and blue hour lines, the bottom line choice and accent colours.</span><span class="tr">Klasik düzen, ufukta ay, altın ve mavi saat çizgileri, alt satır seçimi ve vurgu renkleri.</span></p>
+ </div></article>
+
+ <article class="f" id="recovery" style="--a:#35C9A0"><img src="img/w-recovery.webp" alt="Recovery watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k"><span class="en">Running</span><span class="tr">Koşu</span></span><h3>Recovery</h3><span class="pr">Pro 2.99 USD</span>
+  <p><span class="en">Your Body Battery in a big energy dial, with the last 24 hours of energy and stress around it.</span><span class="tr">Büyük enerji kadranında Body Battery, çevresinde son 24 saatin enerjisi ve stresi.</span></p>
+  <p><b>Pro:</b> <span class="en">Classic layout, five colour themes and your data at both ends of the dial.</span><span class="tr">Klasik düzen, beş renk teması ve kadranın iki ucunda seçtiğiniz veriler.</span></p>
+ </div></article>
+
+ <article class="f" id="bold" style="--a:#FF6B3D"><img src="img/w-bold.webp" alt="Bold watch face" width="682" height="900" loading="lazy"><div>
+  <span class="k">Minimal</span><h3>Bold</h3><span class="pr">Pro 2.99 USD</span>
+  <p><span class="en">Giant stacked digits and a 60-segment minute ring, readable from across the room.</span><span class="tr">Üst üste dev rakamlar ve 60 dilimli dakika halkası; odanın öbür ucundan okunur.</span></p>
+  <p><b>Pro:</b> <span class="en">four more colour themes, digit colours and your choice of the top and bottom data.</span><span class="tr">dört renk teması daha, rakam renkleri, üst ve alt verinin seçimi.</span></p>
+ </div></article>
+
+ </div>
+</div></section>
+
+<section id="buy"><div class="w">
+ <h2><span class="en">How buying works</span><span class="tr">Satın alma nasıl işler</span></h2>
+ <div class="steps">
+  <div class="st"><b>1</b><p><span class="en">Install the face free from the Garmin Connect IQ Store. All Pro options are open for 14 days.</span><span class="tr">Kadranı Garmin Connect IQ Store'dan ücretsiz yükleyin. Tüm Pro seçenekleri 14 gün açıktır.</span></p></div>
+  <div class="st"><b>2</b><p><span class="en">To keep Pro, open the buy screen on the watch and scan its QR code with your phone.</span><span class="tr">Pro'yu kalıcı açmak için saatte satın alma ekranını açın ve QR kodu telefonunuzla okutun.</span></p></div>
+  <div class="st"><b>3</b><p><span class="en">Pay once on your phone. Payments are processed by Polar (polar.sh), our merchant of record, which also handles sales tax and VAT.</span><span class="tr">Telefonunuzda bir kez ödeyin. Ödemeyi, satış vergisi ve KDV'yi de üstlenen satıcı kaydımız Polar (polar.sh) işler.</span></p></div>
+  <div class="st"><b>4</b><p><span class="en">Pro unlocks on that watch, usually within seconds. No account, no subscription.</span><span class="tr">Pro o saatte, genellikle saniyeler içinde açılır. Hesap yok, abonelik yok.</span></p></div>
+ </div>
+</div></section>
+
+<section id="terms"><div class="w txt">
+ <h2><span class="en">Refunds, privacy and terms</span><span class="tr">İade, gizlilik ve şartlar</span></h2>
+ <p><b><span class="en">Refunds.</span><span class="tr">İade.</span></b> <span class="en">If Pro does not work on your watch, or you change your mind, email us within 14 days of the purchase and we refund it in full. After a refund, Pro options return to their defaults; the free face keeps working.</span><span class="tr">Pro saatinizde çalışmazsa ya da fikrinizi değiştirirseniz satın almadan sonraki 14 gün içinde bize yazın, ücretin tamamını iade ederiz. İadeden sonra Pro ayarlar varsayılana döner; ücretsiz kadran çalışmaya devam eder.</span></p>
+ <p><b><span class="en">Privacy.</span><span class="tr">Gizlilik.</span></b> <span class="en">Location, heart rate and other watch data stay on the watch. To check a Pro purchase, the face sends an anonymous watch identifier to our licence service (WearCheckout). Polar receives the payment details you enter at checkout. We have no accounts, no ads and no tracking.</span><span class="tr">Konum, nabız ve diğer saat verileri saatte kalır. Pro satın almasını doğrulamak için kadran, lisans hizmetimize (WearCheckout) anonim bir saat kimliği gönderir. Ödeme bilgilerinizi yalnızca Polar alır. Hesap, reklam ve izleme yoktur.</span></p>
+ <p><b><span class="en">Licence.</span><span class="tr">Lisans.</span></b> <span class="en">A Pro purchase is a personal licence for one watch. The faces are provided as they are; the core features stay free.</span><span class="tr">Pro satın alması tek saat için kişisel lisanstır. Kadranlar olduğu gibi sunulur; temel özellikler ücretsiz kalır.</span></p>
+</div></section>
+
+<section id="support"><div class="w txt">
+ <h2><span class="en">Support</span><span class="tr">Destek</span></h2>
+ <p><span class="en">Questions, a purchase that did not unlock, or a refund: </span><span class="tr">Sorular, açılmayan bir satın alma ya da iade için: </span><a href="mailto:sparklework.studio@gmail.com">sparklework.studio@gmail.com</a>.</p>
+</div></section>
+
+<footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.github.io</a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'nin ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
+
+<script>
+const h=document.documentElement,b=document.getElementById('lang');
+const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
+let l;try{l=localStorage.getItem('lang')}catch(e){}
+set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
+b.onclick=()=>set(h.lang==='en'?'tr':'en');
+</script>
+</body>
+</html>

@@ -191,6 +191,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <a class="l" href="#salah">Salah</a>
  <a class="l" href="#qibla">Qibla</a>
  <a class="l" href="#devices"><span class="en">Watches</span><span class="tr">Saatler</span></a>
+ <a class="l" href="pro.html">Pro</a>
  <a class="l" href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
  <button id="lang" aria-label="Language">TR</button>
 </div></nav>
@@ -335,7 +336,7 @@ const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);cons
  return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>
  <div class="im"><img src="${p.img}" alt="${p.name}" width="682" height="900" loading="lazy"></div>
  <div class="bd"><span class="k">${sp(L[p.kind])} · ${sp(p.cat)}</span><h3>${p.name}</h3><p>${sp(p.desc)}</p>
- <span class="st">${sp(S[p.status])}${p.price==='free'?' · '+sp({en:'Free',tr:'Ücretsiz'}):''}</span></div></${tag}>`};
+ <span class="st">${sp(S[p.status])}${p.price==='free'?' · '+sp({en:'Free',tr:'Ücretsiz'}):p.price?' · '+sp({en:'Free + Pro '+p.price,tr:'Ücretsiz + Pro '+p.price}):''}</span></div></${tag}>`};
 $('cgrid').innerHTML=P.map(card).join('');
 const chips=$('cchips');
 chips.innerHTML=[{en:'All',tr:'Tümü'}].concat(cats).map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${i?c.en:''}">${sp(c)}</button>`).join('');
