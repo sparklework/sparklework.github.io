@@ -160,6 +160,8 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 .chip{background:transparent;border:1px solid #2a3138;color:var(--soft);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 18px;height:40px;cursor:pointer;transition:border-color .25s,color .25s}
 .chip:hover,.chip.on{border-color:var(--or);color:var(--ink)}
+.chip.pr{border-color:#3a4148}.chip.pr.on{border-color:var(--or);background:rgba(255,138,61,.12)}
+.chips .sep{width:1px;height:26px;background:#2a3138;align-self:center;margin:0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-bottom:34px}
 .pc{position:relative;isolation:isolate;display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .pc:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
@@ -331,16 +333,19 @@ const sp=o=>`<span class="en">${o.en}</span><span class="tr">${o.tr}</span>`;
 const cats=[];P.forEach(p=>{if(!cats.some(c=>c.en===p.cat.en))cats.push(p.cat)});
 const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);const tag=href?'a':'div';
  const ext=href&&href.startsWith('http')?' target="_blank" rel="noopener"':'';
- return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>
+ return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" data-pr="${p.price==='free'?'free':'pro'}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>
  <div class="im"><img src="${p.img}" alt="${p.name}" width="682" height="900" loading="lazy"></div>
  <div class="bd"><span class="k">${sp(L[p.kind])} · ${sp(p.cat)}</span><h3>${p.name}</h3><p>${sp(p.desc)}</p>
  <span class="st">${sp(S[p.status])}${p.price==='free'?' · '+sp({en:'Free',tr:'Ücretsiz'}):p.price?' · '+sp({en:'Free + Pro '+p.price,tr:'Ücretsiz + Pro '+p.price}):''}</span></div></${tag}>`};
 $('cgrid').innerHTML=P.map(card).join('');
 const chips=$('cchips');
-chips.innerHTML=[{en:'All',tr:'Tümü'}].concat(cats).map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${i?c.en:''}">${sp(c)}</button>`).join('');
-if(cats.length<2)chips.style.display='none';
-chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('#cgrid .pc').forEach(c=>c.style.display=!b.dataset.c||c.dataset.cat===b.dataset.c?'':'none')};
+const PR=[{k:'free',en:'Free',tr:'Ücretsiz'},{k:'pro',en:'Pro',tr:'Pro'}];
+chips.innerHTML=`<button class="chip on" data-all="1">${sp({en:'All',tr:'Tümü'})}</button>`+PR.map(c=>`<button class="chip pr" data-p="${c.k}">${sp(c)}</button>`).join('')+'<span class="sep" aria-hidden="true"></span>'+cats.map(c=>`<button class="chip" data-c="${c.en}">${sp(c)}</button>`).join('');
+const fl={p:'',c:''};
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.all){fl.p='';fl.c=''}else if(b.dataset.p!=null){fl.p=fl.p===b.dataset.p?'':b.dataset.p}else{fl.c=fl.c===b.dataset.c?'':b.dataset.c}
+ chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.all?!fl.p&&!fl.c:x.dataset.p!=null?x.dataset.p===fl.p:x.dataset.c===fl.c));
+ document.querySelectorAll('#cgrid .pc').forEach(c=>c.style.display=(!fl.p||c.dataset.pr===fl.p)&&(!fl.c||c.dataset.cat===fl.c)?'':'none')};
 document.querySelectorAll('[data-buy]').forEach(el=>{const p=P.find(x=>x.id===el.dataset.buy);if(p&&p.status==='live'&&p.store){
  const a=document.createElement('a');a.className=el.className;a.href=p.store;a.target='_blank';a.rel='noopener';a.innerHTML=sp({en:'Get it on Connect IQ Store',tr:"Connect IQ Store'dan yükle"});el.replaceWith(a)}});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));

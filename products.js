@@ -59,7 +59,7 @@ window.SW_PRODUCTS = [
     img: 'img/w-eid.webp',
     store: 'https://apps.garmin.com/apps/771bb37c-9138-44b4-b23e-4e300c901966' },
   { id: 'breathe', name: 'Breathe', kind: 'face', status: 'live', price: 'free', accent: '#B9A6F2',
-    cat: { en: 'Wellbeing', tr: 'İyi yaşam' },
+    cat: { en: 'Wellness', tr: 'İyi yaşam' },
     desc: { en: 'Your day of stress and rest', tr: 'Gününüzün stresi ve dinlenmesi' },
     img: 'img/w-breathe.webp',
     store: 'https://apps.garmin.com/apps/2787d111-a9c8-43a7-afbf-df5eb5cef4d5' },
