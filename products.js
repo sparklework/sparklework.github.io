@@ -197,7 +197,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Fitness', tr: 'Fitness' },
     desc: { en: 'Your daily step goal as laps, with a weekly streak', tr: 'Günlük adım hedefiniz turlarla, haftalık seriyle' },
     img: 'img/w-steps.webp', page: 'pro.html#steps' },
-  { id: 'clear', name: 'Clear', kind: 'face', status: 'soon', price: '$2.99', accent: '#F2C14E',
+  { id: 'clear', name: 'Clear', kind: 'face', status: 'soon', price: '$4.99', accent: '#F2C14E',
     cat: { en: 'Minimal', tr: 'Minimal' },
     desc: { en: 'Big, easy-to-read time with the full day name', tr: 'İri, kolay okunan saat ve tam gün adı' },
     img: 'img/w-clear.webp', page: 'pro.html#clear' },
