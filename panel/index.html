@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07090C">
+<title>Sparklework · Panel</title>
+<!-- Kilitli panel: sayfada veri yok. Veriler "Sparklework takip" tablosundan Apps Script ile,
+     yalnızca okuma anahtarıyla gelir (anahtar store/stats/panel.json, bu cihazda localStorage). -->
+<style>
+:root { --bg:#07090C; --panel:#10141A; --line:#1F262F; --fg:#EEF0F2; --mute:#8D959E; --acc:#FF8A3D;
+  --ok:#5CD68A; --warn:#F2B33D; --blue:#4F86F0; --pink:#D65A7E; --violet:#5A60D0; --r:14px;
+  --serif: "Iowan Old Style", "Palatino", Georgia, serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1180px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+h1, h2 { font-weight: 500; margin: 0; }
+h2 { font-size: 16px; }
+.mute { color: var(--mute); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+button, input { font: inherit; }
+.btn { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--acc); }
+.btn.pri { background: var(--acc); border-color: var(--acc); color: #160A02; font-weight: 600; }
+
+/* kilit */
+#lock { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.lock-card { width: min(380px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; text-align: center; }
+.ring { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; border: 6px solid var(--acc); border-right-color: var(--violet); border-bottom-color: var(--blue); }
+.lock-card input { width: 100%; margin: 16px 0 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); text-align: center; letter-spacing: .12em; font-size: 17px; }
+.lock-card input:focus { outline: 2px solid var(--acc); border-color: transparent; }
+.err { color: #FF7A7A; font-size: 13px; min-height: 1.4em; margin: 6px 0 0; }
+
+/* panel */
+.hero { position: relative; overflow: hidden; border-radius: 20px; padding: 24px 22px 20px;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(255,138,61,.28), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(92,96,208,.30), transparent 60%), #0A0D12; border: 1px solid var(--line); }
+.hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 9px solid rgba(255,255,255,.06); pointer-events: none; }
+.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); font-weight: 600; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5vw, 40px); margin: 6px 0 8px; }
+.lede { margin: 0; color: #C8CDD2; max-width: 62ch; }
+.lede b { color: #fff; font-weight: 600; }
+.bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 1; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(92,214,138,.18); display: inline-block; margin-right: 6px; }
+.bar .mute { margin-right: auto; }
+
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0; }
+.tile { position: relative; overflow: hidden; }
+.tile::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c, var(--acc)); }
+.label { color: var(--mute); font-size: 13px; }
+.big { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.sub { color: var(--mute); font-size: 13px; }
+.sub b { color: var(--fg); font-weight: 600; }
+.up { color: var(--ok) !important; }
+.spark { display: block; width: 100%; height: 30px; margin-top: 6px; }
+
+.cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; }
+.chart { position: relative; margin-top: 10px; }
+.chart svg { display: block; width: 100%; }
+.chart text { fill: var(--mute); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: #1A2028; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+
+.goal { margin-top: 12px; }
+.goal-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.track { height: 8px; border-radius: 99px; background: #1A2028; margin-top: 6px; overflow: hidden; }
+.fill { height: 100%; border-radius: 99px; background: var(--c, var(--acc)); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; margin-top: 12px; }
+.prod { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.prod:hover { border-color: var(--acc); }
+@media (prefers-reduced-motion: no-preference) { .prod:hover { transform: translateY(-2px); } }
+.prod-img { height: 150px; background: #050608; display: flex; justify-content: center; overflow: hidden; }
+.prod-img img { height: 100%; width: auto; display: block; }
+.prod-b { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+.prod-n { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-weight: 600; }
+.prod-m { color: var(--mute); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prod-s { display: flex; gap: 12px; font-size: 12px; color: var(--mute); margin-top: 2px; flex-wrap: wrap; }
+.prod-s b { color: var(--fg); font-size: 15px; font-weight: 600; }
+.pill { font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--mute); white-space: nowrap; font-weight: 400; }
+.pill.ok { color: var(--ok); border-color: currentColor; }
+.pill.wait { color: var(--warn); border-color: currentColor; }
+.pill.hot { color: var(--acc); border-color: currentColor; }
+
+.hbar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 8px; align-items: center; margin-top: 9px; font-size: 13px; }
+.hbar .track { margin: 0; height: 10px; }
+
+.ev { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ev:last-child { border-bottom: 0; }
+.ev-d { text-align: center; border-radius: 10px; background: #1A2028; padding: 6px 0; }
+.ev-d b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.ev-d span { font-size: 11px; color: var(--mute); }
+.ev.soon .ev-d { background: rgba(255,138,61,.16); color: var(--acc); }
+
+.rev { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rev:last-child { border-bottom: 0; }
+.rev p { margin: 4px 0 0; }
+.stars { color: var(--warn); letter-spacing: 1px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--mute); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+code { font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-all; user-select: all; }
+ol { margin: 6px 0 0; padding-left: 18px; color: var(--mute); font-size: 13px; }
+details { color: var(--mute); font-size: 13px; }
+.skel { color: transparent !important; background: linear-gradient(90deg, #141920, #1C232C, #141920); background-size: 200% 100%; border-radius: 8px; animation: sh 1.4s infinite; }
+@keyframes sh { to { background-position: -200% 0; } }
+
+@media (max-width: 960px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cols { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  main { padding-left: 12px; padding-right: 12px; gap: 12px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tiles > :first-child { grid-column: 1 / -1; }
+  .card { padding: 14px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .prod-img { height: 128px; }
+}
+</style>
+</head>
+<body>
+
+<section id="lock" hidden>
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="eyebrow">Sparklework</div>
+    <h1 style="font-family:var(--serif);font-weight:400;font-size:26px;margin:6px 0 4px">Mağaza paneli</h1>
+    <p class="mute" style="margin:0">Özel sayfa. Panel anahtarını gir; bu cihaz hatırlar.</p>
+    <input id="key" name="key" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx" aria-label="Panel anahtarı" required>
+    <button class="btn pri" type="submit" style="width:100%;padding:11px">Aç</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header class="hero">
+    <div class="eyebrow">Sparklework · Connect IQ Store</div>
+    <h1>Mağaza paneli</h1>
+    <p class="lede" id="lede">Yükleniyor…</p>
+    <div class="bar">
+      <span class="mute"><span class="dot"></span>Son ölçüm <span id="stamp">—</span> · ölçüm 3 saatte bir</span>
+      <button class="btn" id="refresh" type="button">Yenile</button>
+      <button class="btn" id="logout" type="button" title="Bu cihazda anahtarı unut">Kilitle</button>
+    </div>
+  </header>
+
+  <section class="tiles">
+    <div class="card tile" style="--c:var(--acc)"><div class="label">Toplam indirme</div><div class="big skel" id="kDl">0</div><div class="sub">Son 7 gün <b id="kChg">—</b></div><svg class="spark" id="spark" aria-hidden="true"></svg></div>
+    <div class="card tile" style="--c:var(--ok)"><div class="label">Yayında</div><div class="big skel" id="kLive">0</div><div class="sub"><b id="kAll">—</b> üründen · <b id="kWait">—</b> onay bekliyor</div></div>
+    <div class="card tile" style="--c:var(--warn)"><div class="label">Ortalama puan</div><div class="big skel" id="kRate">0</div><div class="sub"><b id="kRated">—</b> üründe puan · hedef 4,5+</div></div>
+    <div class="card tile" style="--c:var(--blue)"><div class="label">Yorum</div><div class="big skel" id="kRev">0</div><div class="sub" id="kRevSub">48 saatte cevapla</div></div>
+    <div class="card tile" style="--c:var(--pink)"><div class="label">Satış</div><div class="big skel" id="kQty">0</div><div class="sub">Ciro <b id="kUsd">—</b></div></div>
+  </section>
+
+  <section class="cols">
+    <div class="card">
+      <h2>Günlük toplam indirme</h2>
+      <p class="mute" style="margin:4px 0 0">Garmin sayıyı kademeli verir (0, 1, 10, 100…); çizgi basamak basamak yükselir.</p>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="card">
+      <h2>90 günlük hedef</h2>
+      <p class="mute" style="margin:4px 0 0" id="goalLeft">Strateji 18 Ara 2026 · bitiş 18 Mar 2027</p>
+      <div id="goals"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ürünler</h2><span class="mute">İndirmeye göre · karta dokununca mağaza sayfası</span></div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section class="cols">
+    <div class="card">
+      <h2>Dönem takvimi</h2>
+      <p class="mute" style="margin:4px 0 0">Dönemsel kadranları 2–3 hafta önce güncelle, görselleri öne al.</p>
+      <div id="events" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h2>Kategoriye göre indirme</h2>
+      <div id="cats"></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="card">
+      <h2>Son yorumlar</h2>
+      <div id="reviews"></div>
+    </div>
+    <div class="card">
+      <h2>Satışlar · ürün başına</h2>
+      <div id="sales"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Telefona bildirim</h2>
+    <p class="mute" style="margin:4px 0 0">Her sabah 09:00'da günlük özet; yeni yorumda ve onayda anında uyarı. Bildirime dokununca bu panel açılır.</p>
+    <ol>
+      <li>Telefona ücretsiz <b>ntfy</b> uygulamasını kur (App Store / Google Play).</li>
+      <li><b>+</b> ile abone ol, sunucu ntfy.sh, konu: <code id="topic">—</code></li>
+      <li>Panel bu telefonda ilk açılışta anahtarı ister; bir kez gir, hatırlar.</li>
+      <li>Konu adı ve panel anahtarı gizlidir; paylaşma.</li>
+    </ol>
+  </section>
+
+  <details>
+    <summary>Veriler nereden geliyor</summary>
+    <p>Kaynak "Sparklework takip" Google Sheets tablosu; Mac'teki store_watch.py her 3 saatte bir Connect IQ Store'u okuyup yazar. Bu sayfa yalnızca bir kabuktur: veriyi Apps Script'ten panel anahtarıyla ister, anahtarsız hiçbir şey gelmez. Arama motorlarına kapalıdır.</p>
+  </details>
+</main>
+
+<script>
+(() => {
+  const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
+  const LS = 'sw-panel-key';
+  const $ = (id) => document.getElementById(id);
+  const nf = new Intl.NumberFormat('tr-TR');
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const DAY = 864e5;
+  const START = Date.UTC(2026, 11, 18), END = Date.UTC(2027, 2, 18);
+  const EVENTS = [
+    { d: '2027-01-01', n: 'Yılbaşı', f: 'Midnight · Sparkler' },
+    { d: '2027-02-06', n: 'Ay Yeni Yılı', f: 'Lunar' },
+    { d: '2027-02-08', n: 'Ramazan başlangıcı', f: 'Siyâm · Salah', a: true },
+    { d: '2027-02-14', n: 'Sevgililer Günü', f: 'Heart' },
+    { d: '2027-03-10', n: 'Ramazan Bayramı', f: 'Eid', a: true },
+    { d: '2027-03-20', n: 'Nevruz', f: 'Nowruz' },
+    { d: '2027-05-16', n: 'Kurban Bayramı', f: 'Eid', a: true },
+    { d: '2027-12-31', n: 'Yılbaşı', f: 'Midnight · Sparkler' },
+  ];
+
+  const num = (v) => {
+    let s = String(v ?? '').replace(/[^\d,.-]/g, '');
+    if (!s) return null;
+    if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, '');
+    const n = Number(s); return Number.isFinite(n) ? n : null;
+  };
+  const rows = (t) => { if (!t || t.length < 2) return []; const h = t[0]; return t.slice(1).filter((r) => r.some((c) => c !== '')).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]]))); };
+  const signed = (v) => v == null ? '—' : (v > 0 ? '+' : '') + nf.format(v);
+  const fmtD = (iso) => { const [y, m, d] = String(iso).split('-'); return d && m ? `${d}.${m}.${y}` : iso; };
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const thumb = (name) => 'https://sparklework.github.io/img/w-' + name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/salah qibla/, 'qibla').replace(/[^a-z0-9]+/g, '') + '.webp';
+
+  async function load(key) {
+    const res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'read', key }), redirect: 'follow', cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  function showLock(msg) {
+    $('app').hidden = true; $('lock').hidden = false; $('err').textContent = msg || ''; $('key').focus();
+  }
+
+  let data = null;
+  async function open(key, fromForm) {
+    try {
+      const r = await load(key);
+      if (!r.ok) { localStorage.removeItem(LS); return showLock(fromForm ? 'Anahtar yanlış.' : ''); }
+      localStorage.setItem(LS, key);
+      data = r; $('lock').hidden = true; $('app').hidden = false; render();
+    } catch (e) {
+      if (fromForm || $('app').hidden) showLock('Bağlanılamadı: ' + e.message);
+    }
+  }
+
+  function render() {
+    const T = data.tabs || {};
+    const prods = rows(T['Ürünler']), daily = rows(T['Günlük']), revs = rows(T['Yorumlar']), sales = rows(T['Satışlar']);
+    prods.forEach((p) => { p.dl = num(p['İndirme']); p.rate = num(p['Puan']); });
+
+    // günlük toplamlar ve ürün geçmişi
+    const byDate = new Map(), hist = new Map();
+    daily.forEach((r) => {
+      const v = num(r['İndirme']); if (v == null || !r.Tarih) return;
+      byDate.set(r.Tarih, (byDate.get(r.Tarih) || 0) + v);
+      if (!hist.has(r['Ürün'])) hist.set(r['Ürün'], new Map());
+      hist.get(r['Ürün']).set(r.Tarih, v);
+    });
+    const totals = [...byDate].sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => ({ d, t: Date.parse(d + 'T00:00:00Z'), v }));
+    const last = totals.at(-1);
+    const ago = (series, t) => { let best = null; for (const p of series) if (p.t <= t - 7 * DAY) best = p; return best || series[0]; };
+    const chg7 = last ? last.v - ago(totals, last.t).v : null;
+    const change = (name) => {
+      const h = hist.get(name); if (!h || !last) return null;
+      const s = [...h].sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => ({ t: Date.parse(d + 'T00:00:00Z'), v }));
+      return s.at(-1).v - ago(s, s.at(-1).t).v;
+    };
+
+    const live = prods.filter((p) => p.Durum === 'Yayında').length;
+    const wait = prods.filter((p) => /bekl/i.test(p.Durum || '')).length;
+    const dl = prods.reduce((a, p) => a + (p.dl || 0), 0);
+    const rated = prods.filter((p) => p.rate > 0);
+    const rating = rated.length ? rated.reduce((a, p) => a + p.rate, 0) / rated.length : null;
+    const qty = sales.reduce((a, s) => a + (num(s.Adet) || 0), 0);
+    const rev$ = sales.reduce((a, s) => a + (num(s['Ciro (USD)']) || 0), 0);
+    const reviewCount = revs.length;
+
+    const set = (id, txt) => { const e = $(id); e.textContent = txt; e.classList.remove('skel'); };
+    set('kDl', nf.format(dl)); set('kChg', signed(chg7)); $('kChg').classList.toggle('up', chg7 > 0);
+    set('kLive', nf.format(live)); set('kAll', nf.format(prods.length)); set('kWait', nf.format(wait));
+    set('kRate', rating == null ? '—' : rating.toFixed(1).replace('.', ',')); set('kRated', nf.format(rated.length));
+    set('kRev', nf.format(reviewCount)); set('kQty', nf.format(qty)); set('kUsd', usd.format(rev$));
+    const lastRev = revs.map((r) => r.Tarih).sort().at(-1);
+    $('kRevSub').textContent = lastRev ? 'Son yorum ' + fmtD(lastRev) + ' · 48 saatte cevapla' : '48 saatte cevapla';
+    $('stamp').textContent = last ? fmtD(last.d) : '—';
+    $('topic').textContent = data.ntfy || '—';
+
+    const top = prods.filter((p) => change(p.Ad) > 0).sort((a, b) => change(b.Ad) - change(a.Ad)).slice(0, 3).map((p) => p.Ad);
+    const lede = $('lede'); lede.replaceChildren();
+    const b = (t) => el('b', null, t);
+    lede.append(b(nf.format(live)), ' ürün yayında; toplam ', b(nf.format(dl)), ' indirme, son 7 günde ', b(signed(chg7)), '. ');
+    if (top.length) lede.append('Yükselen: ', b(top.join(', ')), '. ');
+    lede.append('Yorum ', b(nf.format(reviewCount)), ', satış ', b(nf.format(qty)), ' adet.');
+
+    spark(totals); chart(totals); goals(dl, reviewCount, rating, qty); products(prods, change); events(); cats(prods); reviews(revs); salesTable(sales);
+  }
+
+  function spark(s) {
+    const svg = $('spark'); svg.replaceChildren(); if (s.length < 2) return;
+    const W = 200, H = 30, max = Math.max(...s.map((p) => p.v)) || 1;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+    const pts = s.map((p, i) => [2 + i * (W - 4) / (s.length - 1), H - 3 - (p.v / max) * (H - 6)]);
+    const d = 'M' + pts.map((p) => p.join(',')).join('L');
+    svg.append(svgEl('path', { d: d + `L${W - 2},${H}L2,${H}Z`, fill: 'rgba(255,138,61,.15)' }), svgEl('path', { d, fill: 'none', stroke: '#FF8A3D', 'stroke-width': 1.8, 'vector-effect': 'non-scaling-stroke' }));
+  }
+
+  function chart(s) {
+    const box = $('chart'); box.replaceChildren();
+    if (!s.length) { box.append(el('p', 'mute', 'Henüz günlük kayıt yok.')); return; }
+    const W = box.clientWidth || 600, H = W < 480 ? 190 : 240, m = { t: 16, r: 12, b: 26, l: 34 };
+    const t0 = s[0].t, t1 = Math.max(s.at(-1).t, t0 + DAY);
+    const max = Math.max(...s.map((p) => p.v)) || 1;
+    const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), tick = [1, 2, 5, 10].map((f) => f * mag).find((v) => v >= raw), top = Math.max(1, Math.ceil(max / tick)) * tick;
+    const x = (t) => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r), y = (v) => H - m.b - v / top * (H - m.t - m.b);
+    const svg = svgEl('svg', { width: W, height: H, role: 'img', 'aria-label': 'Günlük toplam indirme' });
+    const defs = svgEl('defs', {}), g = svgEl('linearGradient', { id: 'sg', x1: 0, x2: 0, y1: 0, y2: 1 });
+    g.append(svgEl('stop', { offset: '0%', 'stop-color': '#FF8A3D', 'stop-opacity': .32 }), svgEl('stop', { offset: '100%', 'stop-color': '#FF8A3D', 'stop-opacity': 0 }));
+    defs.append(g); svg.append(defs);
+    for (let v = 0; v <= top + 1e-9; v += tick) {
+      const yy = y(v);
+      svg.append(svgEl('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: '#1C232C' }));
+      const tx = svgEl('text', { x: m.l - 6, y: yy + 4, 'text-anchor': 'end' }); tx.textContent = nf.format(Math.round(v)); svg.append(tx);
+    }
+    const every = Math.max(1, Math.ceil(s.length / Math.max(2, Math.floor(W / 70))));
+    s.forEach((p, i) => { if (i % every && i !== s.length - 1) return; const tx = svgEl('text', { x: x(p.t), y: H - 8, 'text-anchor': 'middle' }); tx.textContent = fmtD(p.d).slice(0, 5); svg.append(tx); });
+    const d = 'M' + s.map((p) => `${x(p.t)},${y(p.v)}`).join('L');
+    svg.append(svgEl('path', { d: d + `L${x(s.at(-1).t)},${H - m.b}L${x(t0)},${H - m.b}Z`, fill: 'url(#sg)' }));
+    svg.append(svgEl('path', { d, fill: 'none', stroke: '#FF8A3D', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+    const dots = s.map((p) => { const c = svgEl('circle', { cx: x(p.t), cy: y(p.v), r: 3.5, fill: '#FF8A3D', stroke: '#10141A', 'stroke-width': 2 }); svg.append(c); return c; });
+    const tip = el('div', 'tip'); tip.hidden = true;
+    const show = (ev) => {
+      const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+      let k = 0; s.forEach((p, i) => { if (Math.abs(x(p.t) - px) < Math.abs(x(s[k].t) - px)) k = i; });
+      tip.hidden = false; tip.textContent = fmtD(s[k].d) + ' · ' + nf.format(s[k].v) + ' indirme';
+      tip.style.left = Math.max(0, Math.min(x(s[k].t) - 70, W - 170)) + 'px'; tip.style.top = Math.max(0, y(s[k].v) - 36) + 'px';
+      dots.forEach((c, i) => c.setAttribute('r', i === k ? 6 : 3.5));
+    };
+    svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show);
+    svg.addEventListener('pointerleave', () => { tip.hidden = true; dots.forEach((c) => c.setAttribute('r', 3.5)); });
+    box.append(svg, tip);
+  }
+
+  function goals(dl, revCount, rating, qty) {
+    const now = Date.now(), left = Math.max(0, Math.ceil((END - now) / DAY)), pass = Math.min(1, Math.max(0, (now - START) / (END - START)));
+    $('goalLeft').textContent = `Bitiş 18.03.2027 · ${left} gün kaldı · sürenin %${Math.round(pass * 100)}'i geçti`;
+    const box = $('goals'); box.replaceChildren();
+    [
+      { n: 'İndirme (Lite hedefi 10 bin)', v: dl, g: 10000, f: nf.format(dl) + ' / 10.000', c: 'var(--acc)' },
+      { n: 'Amiralde yorum', v: revCount, g: 20, f: revCount + ' / 20', c: 'var(--blue)' },
+      { n: 'Puan', v: rating || 0, g: 4.5, f: (rating ? rating.toFixed(1).replace('.', ',') : '—') + ' / 4,5', c: 'var(--warn)' },
+      { n: 'İlk Pass satışı', v: qty, g: 1, f: qty ? 'Başladı' : 'Ödeme bağlanınca', c: 'var(--pink)' },
+    ].forEach((x) => {
+      const w = el('div', 'goal'), t = el('div', 'goal-top');
+      t.append(el('span', null, x.n), el('span', 'mute num', x.f));
+      const tr = el('div', 'track'), f = el('div', 'fill'); f.style.width = Math.min(100, x.v / x.g * 100) + '%'; f.style.setProperty('--c', x.c);
+      tr.append(f); w.append(t, tr); box.append(w);
+    });
+  }
+
+  function products(prods, change) {
+    const box = $('products'); box.replaceChildren();
+    prods.slice().sort((a, b) => (b.dl || 0) - (a.dl || 0) || String(a.Ad).localeCompare(String(b.Ad), 'tr')).forEach((p) => {
+      const link = p['Mağaza linki'];
+      const card = el(/^https:\/\//.test(link || '') ? 'a' : 'div', 'prod');
+      if (card.tagName === 'A') { card.href = link; card.target = '_blank'; card.rel = 'noopener noreferrer'; }
+      const im = el('div', 'prod-img'), img = el('img'); img.src = thumb(p.Ad); img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); im.append(img);
+      const body = el('div', 'prod-b'), n = el('div', 'prod-n');
+      const st = p.Durum || '';
+      n.append(el('span', null, p.Ad), el('span', 'pill' + (st === 'Yayında' ? ' ok' : /bekl/i.test(st) ? ' wait' : ''), st));
+      const meta = [p.Kategori, p.Fiyat, p['Sürüm'] && 'v' + p['Sürüm'], p['Cihaz sayısı'] && p['Cihaz sayısı'] + ' saat'].filter(Boolean).join(' · ');
+      const s = el('div', 'prod-s');
+      const c = change(p.Ad);
+      const a = el('span'); a.append(el('b', 'num', p.dl == null ? '—' : nf.format(p.dl)), ' indirme'); s.append(a);
+      if (c) { const u = el('span', 'up', signed(c) + ' / 7 gün'); s.append(u); }
+      const r = el('span'); r.append(el('b', null, p.rate ? '★ ' + p.rate.toFixed(1).replace('.', ',') : '—'), p.rate ? '' : ' puan'); s.append(r);
+      body.append(n, el('div', 'prod-m', meta), s);
+      if (p.Trend === 'Evet') n.lastChild.after(el('span', 'pill hot', 'Trend'));
+      if (p['Son güncelleme']) body.append(el('div', 'prod-m', 'Güncelleme ' + fmtD(p['Son güncelleme'])));
+      card.append(im, body); box.append(card);
+    });
+  }
+
+  function events() {
+    const box = $('events'); box.replaceChildren();
+    const today = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    EVENTS.map((e) => ({ ...e, t: Date.parse(e.d + 'T00:00:00Z') })).filter((e) => e.t >= today).slice(0, 5).forEach((e) => {
+      const days = Math.round((e.t - today) / DAY);
+      const row = el('div', 'ev' + (days <= 21 ? ' soon' : '')), d = el('div', 'ev-d');
+      d.append(el('b', null, String(days)), el('span', null, 'gün'));
+      const t = el('div'); t.append(el('div', null, e.n + ' · ' + fmtD(e.d) + (e.a ? ' (±1 gün)' : '')), el('div', 'mute', e.f + (days <= 21 ? ' · güncelleme zamanı' : '')));
+      row.append(d, t); box.append(row);
+    });
+  }
+
+  function cats(prods) {
+    const box = $('cats'); box.replaceChildren();
+    const m = new Map(); prods.forEach((p) => m.set(p.Kategori || '—', (m.get(p.Kategori || '—') || 0) + (p.dl || 0)));
+    const list = [...m].sort((a, b) => b[1] - a[1]), max = Math.max(1, ...list.map((x) => x[1]));
+    list.forEach(([k, v]) => {
+      const r = el('div', 'hbar'), tr = el('div', 'track'), f = el('div', 'fill');
+      f.style.width = (v / max * 100) + '%'; tr.append(f);
+      r.append(el('span', null, k), tr, el('span', 'num mute', nf.format(v))); box.append(r);
+    });
+  }
+
+  function reviews(revs) {
+    const box = $('reviews'); box.replaceChildren();
+    if (!revs.length) { box.append(el('p', 'mute', 'Henüz yorum yok. Yeni yorum gelince telefona bildirim düşer ve burada görünür; 48 saat içinde cevapla.')); return; }
+    revs.slice().sort((a, b) => String(b.Tarih).localeCompare(String(a.Tarih))).slice(0, 12).forEach((r) => {
+      const a = el('article', 'rev'), h = el('div'), n = Math.round(num(r['Yıldız']) || 0);
+      const s = el('span', 'stars', '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n))); s.setAttribute('aria-label', n + ' yıldız');
+      h.append(s, ' ', el('span', 'mute', [r['Ürün'], fmtD(r.Tarih), r.Yazan, r.Dil].filter(Boolean).join(' · ')));
+      a.append(h);
+      if (r['Başlık']) a.append(el('strong', null, r['Başlık']));
+      if (r.Yorum) a.append(el('p', null, r.Yorum));
+      box.append(a);
+    });
+  }
+
+  function salesTable(sales) {
+    const box = $('sales'); box.replaceChildren();
+    if (!sales.length) { box.append(el('p', 'mute', 'Henüz satış yok. Pro kadranlar için ödeme (WearCheckout + Polar) bağlanınca her satış tablonun Satışlar sekmesine yazılır, burada ürün başına adet ve ciro görünür.')); return; }
+    const m = new Map();
+    sales.forEach((s) => { const k = s['Ürün'] || '—', o = m.get(k) || { q: 0, u: 0 }; o.q += num(s.Adet) || 0; o.u += num(s['Ciro (USD)']) || 0; m.set(k, o); });
+    const t = el('table'), hd = t.createTHead().insertRow();
+    [['Ürün', ''], ['Adet', 'r'], ['Ciro', 'r']].forEach(([x, c]) => hd.append(el('th', c, x)));
+    const tb = t.createTBody();
+    [...m].sort((a, b) => b[1].u - a[1].u).forEach(([k, o]) => { const tr = tb.insertRow(); tr.insertCell().textContent = k; const a = tr.insertCell(); a.className = 'r'; a.textContent = nf.format(o.q); const c = tr.insertCell(); c.className = 'r'; c.textContent = usd.format(o.u); });
+    box.append(t);
+  }
+
+  // anahtar: #k=... ile gelirse al, adres çubuğundan sil
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get('k')) { localStorage.setItem(LS, hash.get('k')); history.replaceState(null, '', location.pathname); }
+
+  $('lockForm').addEventListener('submit', (e) => { e.preventDefault(); $('err').textContent = 'Kontrol ediliyor…'; open($('key').value.trim(), true); });
+  $('logout').addEventListener('click', () => { localStorage.removeItem(LS); data = null; $('key').value = ''; showLock(''); });
+  $('refresh').addEventListener('click', () => { const k = localStorage.getItem(LS); if (k) open(k); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => data && render(), 200); });
+  document.addEventListener('visibilitychange', () => { const k = localStorage.getItem(LS); if (!document.hidden && k && data) open(k); });
+
+  const k = localStorage.getItem(LS);
+  if (k) { $('app').hidden = false; open(k); } else showLock('');
+})();
+</script>
+</body>
+</html>
