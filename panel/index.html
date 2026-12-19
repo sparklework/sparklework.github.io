@@ -7,6 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#07090C">
 <title>Sparklework · Panel</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <!-- Kilitli panel: sayfada veri yok. Veriler "Sparklework takip" tablosundan Apps Script ile,
      yalnızca okuma anahtarıyla gelir (anahtar store/stats/panel.json, bu cihazda localStorage). -->
 <style>
@@ -124,7 +127,7 @@ details { color: var(--mute); font-size: 13px; }
 <section id="lock" hidden>
   <form class="lock-card" id="lockForm" autocomplete="off">
     <div class="ring" aria-hidden="true"></div>
-    <div class="eyebrow">Sparklework</div>
+    <div class="eyebrow"><img src="../img/mark.svg" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:8px">Sparklework</div>
     <h1 style="font-family:var(--serif);font-weight:400;font-size:26px;margin:6px 0 4px">Mağaza paneli</h1>
     <p class="mute" style="margin:0">Özel sayfa. Panel anahtarını gir; bu cihaz hatırlar.</p>
     <input id="key" name="key" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx" aria-label="Panel anahtarı" required>
@@ -135,7 +138,7 @@ details { color: var(--mute); font-size: 13px; }
 
 <main id="app" hidden>
   <header class="hero">
-    <div class="eyebrow">Sparklework · Connect IQ Store</div>
+    <div class="eyebrow"><img src="../img/mark.svg" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:8px">Sparklework · Connect IQ Store</div>
     <h1>Mağaza paneli</h1>
     <p class="lede" id="lede">Yükleniyor…</p>
     <div class="bar">

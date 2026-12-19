@@ -6,7 +6,9 @@
 <title>Sparklework</title>
 <meta name="claude:search" content="Website of Sparklework, a small studio making Garmin watch apps. It presents the Salah prayer-times watch face with real watch-face screens that change through the day, and the Salah Qibla compass app with a turning compass demo, plus supported watches, privacy and contact. Dark animated product page with floating watches, in English and Turkish.">
 <meta name="description" content="Sparklework makes Garmin watch faces and apps: Salah prayer times, Salah Qibla compass, Midnight New Year countdown and more.">
-<link rel="icon" href="img/icon.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +28,7 @@ nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-co
 nav.on{background:rgba(7,9,12,.78);backdrop-filter:blur(14px);border-color:var(--line)}
 nav .w{display:flex;align-items:center;gap:24px;height:68px}
 .logo{font:900 21px Figtree,system-ui,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo i{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--isha),var(--fajr),var(--sun),var(--dhuhr),var(--asr),var(--magh),var(--isha));animation:spin 8s linear infinite;-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+.logo i{position:relative;width:28px;height:28px;flex:none}.logo i:before,.logo i:after{content:"";position:absolute;inset:0;background:center/contain no-repeat}.logo i:before{background-image:url(img/mark-ring.svg);animation:spin 8s linear infinite}.logo i:after{background-image:url(img/mark-spark.svg)}
 nav a.l{text-decoration:none;color:var(--soft);font-weight:500;position:relative}
 nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--or);transform:scaleX(0);transition:transform .3s}
 nav a.l:hover:after{transform:scaleX(1)}

@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Refund policy · Sparklework</title>
 <meta name="description" content="Full refund within 14 days of a Pro purchase, for any reason.">
-<link rel="icon" href="img/icon.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +21,7 @@ a{color:var(--or)}
 nav{position:sticky;top:0;z-index:5;background:rgba(7,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;gap:20px;height:68px}
 .logo{font:900 21px Figtree,sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo i{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--isha),var(--fajr),var(--dhuhr),var(--asr),var(--magh),var(--isha));-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+.logo i{width:28px;height:28px;flex:none;background:url(img/mark.svg) center/contain no-repeat}
 nav a.l{color:var(--soft);text-decoration:none;font-weight:500}
 #lang{background:transparent;border:1px solid #2a3138;color:var(--ink);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 16px;height:40px;cursor:pointer}
 html[lang=en] .tr,html[lang=tr] .en{display:none}
@@ -51,6 +53,15 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .cta:hover{filter:brightness(1.08)}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 @media (max-width:640px){.f{grid-template-columns:1fr;text-align:left}.f img{max-width:220px}}
+/* back to top */
+#top-btn{position:fixed;right:max(2.4vw,16px);bottom:max(2.4vw,16px);z-index:30;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(15,19,23,.82);backdrop-filter:blur(10px);color:var(--ink);display:grid;place-items:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+#top-btn.on{opacity:1;transform:none;pointer-events:auto}
+#top-btn:hover{background:#1a2027}
+#top-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#top-btn .tk{fill:none;stroke:#2a3138;stroke-width:2.5}
+#top-btn .pr{fill:none;stroke:url(#tbg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8}
+#top-btn i{width:12px;height:12px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:translateY(3px) rotate(45deg);transition:transform .3s}
+#top-btn:hover i{transform:translateY(0) rotate(45deg)}
 </style>
 </head>
 <body>
@@ -82,6 +93,11 @@ const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
+const tb=document.getElementById('top-btn'),tbp=document.getElementById('tbp'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+tb.setAttribute('aria-label',h.lang==='tr'?'Başa dön':'Back to top');
+const onTop=()=>{const max=h.scrollHeight-h.clientHeight,y=h.scrollTop;tb.classList.toggle('on',y>600);tbp.style.strokeDashoffset=(150.8*(1-(max>0?y/max:0))).toFixed(1)};
+addEventListener('scroll',onTop,{passive:true});onTop();
+tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 </script>
 </body>
 </html>
