@@ -141,6 +141,16 @@ html { scroll-behavior: smooth; }
 #top-btn .pr{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8}
 #top-btn i{width:12px;height:12px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:translateY(3px) rotate(45deg);transition:transform .3s}
 #top-btn:hover i{transform:translateY(0) rotate(45deg)}
+/* ciro: varsayılan gizli (göz üstü çizili); gösterince 30 sn sonra ya da sekmeden çıkınca yeniden gizlenir */
+.money .m-v { display: none; }
+body.show-money .money .m-v { display: inline; }
+body.show-money .money .m-x { display: none; }
+.m-x { letter-spacing: .12em; color: var(--mute); }
+.eye { all: unset; cursor: pointer; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 6px; vertical-align: -8px; border-radius: 50%; color: var(--mute); position: relative; z-index: 1; }
+.eye:hover { color: var(--fg); background: rgba(255,255,255,.06); }
+.eye:focus-visible { outline: 2px solid var(--acc); }
+.eye svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.show-money .eye .slash { display: none; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; color: var(--mute); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -193,7 +203,7 @@ details { color: var(--mute); font-size: 13px; }
     <a class="card tile link" href="#prodCard" style="--c:var(--ok)" title="Ürünler"><div class="label">Yayında ›</div><div class="big skel" id="kLive">0</div><div class="sub"><b id="kAll">—</b> üründen · <b id="kWait">—</b> onay bekliyor</div></a>
     <a class="card tile link" href="#prodCard" style="--c:var(--warn)" title="Ürünler"><div class="label">Ortalama puan ›</div><div class="big skel" id="kRate">0</div><div class="sub"><b id="kRated">—</b> üründe puan · hedef 4,5+</div></a>
     <a class="card tile link" href="#reviewsCard" style="--c:var(--blue)" title="Son yorumlar"><div class="label">Yorum ›</div><div class="big skel" id="kRev">0</div><div class="sub" id="kRevSub">48 saatte cevapla</div></a>
-    <a class="card tile link" href="#salesCard" style="--c:var(--pink)" title="Satışlar"><div class="label">Satış ›</div><div class="big skel" id="kQty">0</div><div class="sub">Ciro <b id="kUsd">—</b></div></a>
+    <a class="card tile link" href="#salesCard" style="--c:var(--pink)" title="Satışlar"><div class="label">Satış ›</div><div class="big skel" id="kQty">0</div><div class="sub">Ciro <b id="kUsd" class="money">—</b><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="Ciroyu göster" title="Ciroyu göster (30 sn sonra yeniden gizlenir)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg></button></div></a>
   </section>
 
   <section class="cols">
@@ -297,6 +307,8 @@ details { color: var(--mute); font-size: 13px; }
   };
   const rows = (t) => { if (!t || t.length < 2) return []; const h = t[0]; return t.slice(1).filter((r) => r.some((c) => c !== '')).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]]))); };
   const signed = (v) => v == null ? '—' : (v > 0 ? '+' : '') + nf.format(v);
+  // gizlenebilir tutar: maske + gerçek değer (body.show-money gösterir)
+  const money = (node, txt) => { node.replaceChildren(el('span', 'm-x', '•••'), el('span', 'm-v', txt)); node.classList.add('money'); node.classList.remove('skel'); };
   const fmtD = (iso) => { const [y, m, d] = String(iso).split('-'); return d && m ? `${d}.${m}.${y}` : iso; };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
@@ -363,7 +375,7 @@ details { color: var(--mute); font-size: 13px; }
     const waitNames = prods.filter((p) => /bekl/i.test(p.Durum || '')).map((p) => p.Ad);
     if (waitNames.length) $('kWait').parentElement.title = 'Onay bekleyen: ' + waitNames.join(', ');
     set('kRate', rating == null ? '—' : rating.toFixed(1).replace('.', ',')); set('kRated', nf.format(rated.length));
-    set('kRev', nf.format(reviewCount)); set('kQty', nf.format(qty)); set('kUsd', usd.format(rev$));
+    set('kRev', nf.format(reviewCount)); set('kQty', nf.format(qty)); money($('kUsd'), usd.format(rev$));
     const lastRev = revs.map((r) => r.Tarih).sort().at(-1);
     $('kRevSub').textContent = lastRev ? 'Son yorum ' + fmtD(lastRev) + ' · 48 saatte cevapla' : '48 saatte cevapla';
     $('stamp').textContent = last ? fmtD(last.d) : '—';
@@ -580,7 +592,7 @@ details { color: var(--mute); font-size: 13px; }
     const t = el('table'), hd = t.createTHead().insertRow();
     [['Ürün', ''], ['Adet', 'r'], ['Ciro', 'r']].forEach(([x, c]) => hd.append(el('th', c, x)));
     const tb = t.createTBody();
-    [...m].sort((a, b) => b[1].u - a[1].u).forEach(([k, o]) => { const tr = tb.insertRow(); tr.insertCell().textContent = k; const a = tr.insertCell(); a.className = 'r'; a.textContent = nf.format(o.q); const c = tr.insertCell(); c.className = 'r'; c.textContent = usd.format(o.u); });
+    [...m].sort((a, b) => b[1].u - a[1].u).forEach(([k, o]) => { const tr = tb.insertRow(); tr.insertCell().textContent = k; const a = tr.insertCell(); a.className = 'r'; a.textContent = nf.format(o.q); const c = tr.insertCell(); c.className = 'r'; money(c, usd.format(o.u)); });
     box.append(t);
   }
 
@@ -590,6 +602,17 @@ details { color: var(--mute); font-size: 13px; }
 
   $('lockForm').addEventListener('submit', (e) => { e.preventDefault(); $('err').textContent = 'Kontrol ediliyor…'; open($('key').value.trim(), true); });
   $('logout').addEventListener('click', () => { localStorage.removeItem(LS); data = null; $('key').value = ''; showLock(''); });
+  // göz: ciroyu göster/gizle; kartın bağlantısını tetiklemez
+  let hideT;
+  const showMoney = (on) => {
+    document.body.classList.toggle('show-money', on);
+    const e = $('eye'); e.setAttribute('aria-pressed', on); e.setAttribute('aria-label', on ? 'Ciroyu gizle' : 'Ciroyu göster');
+    clearTimeout(hideT); if (on) hideT = setTimeout(() => showMoney(false), 30000);
+  };
+  $('eye').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); showMoney(!document.body.classList.contains('show-money')); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) showMoney(false); });
+  addEventListener('blur', () => showMoney(false));
+
   // Yenile: sayfanın kendisi de yenilenir (yeni panel sürümü gelsin); ?v= önbelleği atlatır, anahtar localStorage'da kalır
   $('refresh').addEventListener('click', () => { location.replace(location.pathname + '?v=' + Date.now()); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => data && render(), 200); });
