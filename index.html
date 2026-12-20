@@ -38,10 +38,11 @@ nav a.l:hover:after{transform:scaleX(1)}
 @media(max-width:700px){nav a.l{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:min(100vh,940px);display:flex;align-items:center;overflow:hidden;padding:110px 0 60px}
+@property --hc{syntax:'<color>';inherits:true;initial-value:#FF8A3D}
+.hero{--hc:#FF8A3D;transition:--hc 1.2s ease;position:relative;min-height:min(100vh,940px);display:flex;align-items:center;overflow:hidden;padding:110px 0 60px}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;width:100%}
 .aur{position:absolute;inset:-20%;pointer-events:none;background:
- radial-gradient(35% 40% at 72% 45%,#F2B33D2e,transparent 70%),
+ radial-gradient(35% 40% at 72% 45%,color-mix(in srgb,var(--hc) 20%,transparent),transparent 70%),
  radial-gradient(30% 35% at 88% 20%,#5A60D040,transparent 70%),
  radial-gradient(30% 40% at 60% 85%,#D65A7E2a,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
 .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff5,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff5,transparent),radial-gradient(1px 1px at 55% 40%,#fff4,transparent);animation:twinkle 6s ease-in-out infinite alternate}
@@ -56,10 +57,24 @@ h1 .g{background:linear-gradient(90deg,var(--dhuhr),var(--asr),var(--magh),var(-
 .btn.g{background:var(--gr);color:#04140a;border-color:var(--gr);box-shadow:0 10px 30px -10px var(--gr)}
 .btn.o:hover{border-color:var(--ink)}
 .stage{position:relative;aspect-ratio:1/1.02;width:100%;max-width:620px;justify-self:center;perspective:1200px}
-.halo{position:absolute;inset:4% 2%;border-radius:50%;background:conic-gradient(from 0deg,var(--isha),var(--fajr),var(--sun),var(--dhuhr),var(--asr),var(--magh),var(--isha));filter:blur(60px);opacity:.38;animation:spin 24s linear infinite}
+.halo{position:absolute;inset:4% 2%;border-radius:50%;background:conic-gradient(from 0deg,var(--hc),var(--isha),var(--hc),var(--magh),var(--fajr),var(--hc));filter:blur(60px);opacity:.38;animation:spin 24s linear infinite}
 .orbit{position:absolute;inset:0;width:100%;height:100%;animation:spin 120s linear infinite}
 .par{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
-.wt{position:absolute;filter:drop-shadow(0 30px 40px #000c)}
+.wt{position:absolute;height:auto;filter:drop-shadow(0 30px 40px #000c);transition:opacity .38s ease}
+.wt.f{cursor:pointer}
+.stage.sw .wt{opacity:0!important}
+.cap{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;align-items:center;gap:10px;z-index:4}
+.cap a{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;border:1px solid #2a3138;background:#0f1317cc;backdrop-filter:blur(8px);color:var(--ink);font:700 15px Figtree,sans-serif;text-decoration:none;transition:border-color .3s}
+.cap a:hover{border-color:var(--hc)}
+.cap i{width:8px;height:8px;border-radius:50%;background:var(--hc);box-shadow:0 0 10px var(--hc)}
+.cap small{color:var(--mut);font-weight:600}
+.cap button{width:34px;height:34px;border-radius:50%;border:1px solid #2a3138;background:#0f1317cc;color:var(--soft);font:700 16px Figtree,sans-serif;cursor:pointer}
+.cap button:hover{color:var(--ink);border-color:var(--hc)}
+.prog{position:absolute;left:32%;right:32%;bottom:0;height:2px;border-radius:2px;background:#1b2127;overflow:hidden;z-index:4}
+.prog b{display:block;height:100%;width:0;background:var(--hc)}
+.prog b.run{animation:prog 3.6s linear forwards}
+@media(hover:hover){.stage:hover .prog b.run{animation-play-state:paused}}
+@keyframes prog{to{width:100%}}
 .wt.f{width:58%;left:21%;top:2%;animation:float 7s ease-in-out infinite;z-index:3}
 .wt.b1{width:44%;left:-2%;top:16%;opacity:.55;filter:blur(1.5px) drop-shadow(0 20px 30px #000);animation:float 9s ease-in-out -2s infinite}
 .wt.b2{width:44%;right:-2%;top:16%;opacity:.55;filter:blur(1.5px) drop-shadow(0 20px 30px #000);animation:float 8s ease-in-out -4s infinite}
@@ -226,10 +241,12 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <div class="halo"></div>
    <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#ffffff14" stroke-width=".2" stroke-dasharray=".4 1.6"/></svg>
    <div class="par" id="par">
-    <img class="wt b1" src="img/w-salah2.webp" alt="" width="682" height="900">
-    <img class="wt b2" src="img/w-salah3.webp" alt="" width="682" height="900">
-    <img class="wt f" src="img/w-salah.webp" alt="Salah watch face on a dark Garmin watch with a brown leather strap" width="682" height="900">
+    <img class="wt b1" id="hb1" src="img/w-salah2.webp" alt="" width="682" height="900">
+    <img class="wt b2" id="hb2" src="img/w-salah3.webp" alt="" width="682" height="900">
+    <img class="wt f" id="hf" src="img/w-salah.webp" alt="Salah watch face on a dark Garmin watch with a brown leather strap" width="682" height="900">
    </div>
+   <div class="cap"><button type="button" id="hprev" aria-label="Previous">‹</button><a id="hcap" href="#salah" aria-live="polite"><i></i><span id="hname">Salah</span></a><button type="button" id="hnext" aria-label="Next">›</button></div>
+   <div class="prog"><b id="hprog"></b></div>
   </div>
  </div>
  <a class="cue" href="#salah" aria-label="Scroll"></a>
@@ -397,6 +414,29 @@ tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 /* hero parallax */
 const stage=$('stage'),par=$('par');
 if(!reduce)addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;par.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) translate(${x*14}px,${y*10}px)`},{passive:true});
+
+/* hero vitrini: mağazadaki kadran ve uygulamalar sırayla öne gelir; ışıma ürünün rengini alır */
+(()=>{const hero=$('top'),f=$('hf'),b1=$('hb1'),b2=$('hb2'),cap=$('hcap'),nm=$('hname'),pg=$('hprog');
+const Ls=(window.SW_PRODUCTS||[]).filter(p=>(p.status==='live'||p.status==='review')&&p.img);
+const L=[...Ls.filter(p=>p.id==='salah'),...Ls.filter(p=>p.id!=='salah')];if(L.length<2)return;
+let i=0,t=0,hov=false;const pre=new Set(),DUR=3600;
+const load=k=>{const s=L[(k+L.length)%L.length].img;if(!pre.has(s)){pre.add(s);new Image().src=s}};
+const paint=()=>{const c=L[i],p=L[(i-1+L.length)%L.length],n=L[(i+1)%L.length];
+ f.src=c.img;f.alt=c.name+(c.kind==='app'?' app':' watch face');b1.src=p.img;b2.src=n.img;nm.textContent=c.name;
+ const href=c.status==='live'&&c.store?c.store:(c.page||'#catalog');cap.href=href;
+ if(href.startsWith('http')){cap.target='_blank';cap.rel='noopener'}else{cap.removeAttribute('target')}
+ hero.style.setProperty('--hc',c.accent||'#FF8A3D');load(i+2)};
+const bar=()=>{if(reduce)return;pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')};
+const go=d=>{i=(i+d+L.length)%L.length;if(reduce){paint();return}stage.classList.add('sw');setTimeout(()=>{paint();stage.classList.remove('sw')},380);bar()};
+const tick=()=>{clearTimeout(t);if(reduce||document.hidden||hov)return;t=setTimeout(()=>{go(1);tick()},DUR)};
+stage.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;hov=true;clearTimeout(t)});
+stage.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hov=false;bar();tick()});
+$('hnext').onclick=()=>{go(1);tick()};$('hprev').onclick=()=>{go(-1);tick()};
+f.onclick=()=>cap.click();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!hov){bar();tick()}});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(dx<0?1:-1);tick()}sx=null});
+paint();load(i+1);bar();tick()})();
 
 /* marquee */
 const fam=['fēnix 7','fēnix 8','fēnix 9','fēnix E','epix Pro','Enduro 3','Enduro 4','Forerunner 165','Forerunner 170','Forerunner 255','Forerunner 265','Forerunner 570','Forerunner 955','Forerunner 965','Forerunner 970','Venu 2','Venu 3','Venu 4','vívoactive 5','vívoactive 6','MARQ','quatix','tactix','D2 Mach','Descent Mk3','Approach S70','Instinct 3 AMOLED'];
