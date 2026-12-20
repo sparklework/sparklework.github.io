@@ -63,6 +63,14 @@ h1 .g{background-size:200% 100%!important;animation:flow 8s linear infinite}
 h1{font-size:clamp(40px,6vw,76px);line-height:1.02;margin:0 0 18px;font-weight:900}
 h1 .g{background:linear-gradient(90deg,var(--dhuhr),var(--asr),var(--magh),var(--isha),var(--fajr),var(--dhuhr));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(18px,1.7vw,21px);color:var(--soft);max-width:36em;margin:0}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;max-width:600px}
+.pk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid #232a31;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#0f1317),#0f1317cc 70%);backdrop-filter:blur(6px);transition:border-color .3s,transform .3s}
+.pk:hover{border-color:color-mix(in srgb,var(--c) 55%,#232a31);transform:translateY(-2px)}
+.pk i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:0 0 18px -6px var(--c)}
+.pk svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pk b{display:block;font:800 16px/1.2 Figtree,sans-serif;color:var(--ink)}
+.pk small{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);margin-top:2px}
+@media(max-width:420px){.perks{grid-template-columns:1fr}}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .pills span{border:1px solid #2a3138;border-radius:999px;padding:6px 16px;font:600 15px Figtree,sans-serif;color:var(--soft)}
 section{padding:48px 0;border-top:1px solid var(--line)}
@@ -100,6 +108,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .f:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-60px;top:-40px;background:var(--a);filter:blur(80px);opacity:.22}
 .f img{width:100%;height:auto;position:relative}
 .f h3{margin:0;font-size:30px}
+.gl{font:600 .55em Figtree,sans-serif;color:var(--mut);letter-spacing:0;margin-left:.5em;vertical-align:.12em}
 .f .k{color:var(--mut);font:600 14px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .f .pr{display:inline-block;margin:6px 0 10px;font:800 20px Figtree,sans-serif;color:var(--a)}
 .f p{margin:0 0 8px;color:var(--soft)}
@@ -136,7 +145,12 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 <header class="hero" id="hero"><div class="aur"></div><div class="stars"></div><div class="w"><div>
  <h1><span class="en">Sparklework <span class="g">Pro</span> watch faces</span><span class="tr">Sparklework <span class="g">Pro</span> kadranlar</span></h1>
  <p class="lead"><span class="en">Forty Garmin watch faces whose core features stay free forever. Every Pro option is open for 14 days from the first launch; keep them with a single one-time purchase made on your phone.</span><span class="tr">Temel özellikleri hep ücretsiz kalan 40 Garmin kadranı. Bütün Pro özellikleri ilk açılıştan sonra 14 gün açık; kalıcı olarak açmak için telefonunuzdan bir kez ödemeniz yeterli.</span></p>
- <div class="pills"><span class="en">Free core</span><span class="tr">Temeli ücretsiz</span><span class="en">14-day Pro trial</span><span class="tr">14 gün Pro deneme</span><span class="en">One-time purchase, no subscription</span><span class="tr">Tek seferlik, abonelik yok</span><span class="en">No account needed</span><span class="tr">Hesap gerekmez</span></div>
+ <div class="perks">
+  <div class="pk" style="--c:#8EDB5A"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></i><div><b><span class="en">Free to start</span><span class="tr">Ücretsiz başlayın</span></b><small><span class="en">Core features stay free</span><span class="tr">Temel özellikler hep ücretsiz</span></small></div></div>
+  <div class="pk" style="--c:#F2B33D"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></i><div><b><span class="en">14 days of Pro</span><span class="tr">14 gün Pro</span></b><small><span class="en">No card needed to try</span><span class="tr">Denemek için kart gerekmez</span></small></div></div>
+  <div class="pk" style="--c:#E8833A"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></i><div><b><span class="en">Pay once</span><span class="tr">Bir kez ödeyin</span></b><small><span class="en">No subscription</span><span class="tr">Abonelik yok</span></small></div></div>
+  <div class="pk" style="--c:#B9A6F2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b><span class="en">No account</span><span class="tr">Hesap gerekmez</span></b><small><span class="en">Your data stays on the watch</span><span class="tr">Verileriniz saatte kalır</span></small></div></div>
+ </div>
  </div>
  <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Pro watch faces">
   <div class="halo"></div>
@@ -179,7 +193,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  </div></article>
 
  <article class="f" id="pixel" style="--a:#7CE05A"><img src="img/w-pixel.webp" alt="Pixel watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Retro</span><h3>Pixel</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Retro</span><span class="tr">Retro</span></span><h3>Pixel</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Giant 8-bit digits, your steps between them and an energy bar that fills as you walk.</span><span class="tr">Dev 8-bit rakamlar, aralarında adımlarınız ve yürüdükçe dolan enerji çubuğu.</span></p>
   <p><b>Pro:</b> <span class="en">four more themes (Pocket, Amber CRT, Frost, Synthwave) and your choice of the two bottom data fields.</span><span class="tr">dört tema daha (Pocket, Amber CRT, Frost, Synthwave) ve alttaki iki veri alanını seçme.</span></p>
  </div></article>
@@ -197,7 +211,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  </div></article>
 
  <article class="f" id="daylight" style="--a:#F2B33D"><img src="img/w-daylight.webp" alt="Daylight watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Outdoor</span><h3>Daylight</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Outdoor</span><span class="tr">Doğa</span></span><h3>Daylight</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Today's sky as a ring: night, blue hour, golden hour and daylight, computed on the watch from your location.</span><span class="tr">Bugünün gökyüzü halkada: gece, mavi saat, altın saat ve gün ışığı; hepsi konumunuza göre saatte hesaplanır.</span></p>
   <p><b>Pro:</b> <span class="en">Classic layout, the moon on the horizon, golden and blue hour lines, the bottom line choice and accent colours.</span><span class="tr">Klasik düzen, ufukta ay, altın ve mavi saat çizgileri, alt satır seçimi ve vurgu renkleri.</span></p>
  </div></article>
@@ -209,13 +223,13 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  </div></article>
 
  <article class="f" id="bold" style="--a:#FF6B3D"><img src="img/w-bold.webp" alt="Bold watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Minimal</span><h3>Bold</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Minimal</span><span class="tr">Minimal</span></span><h3>Bold</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Giant stacked digits and a 60-segment minute ring, readable from across the room.</span><span class="tr">Üst üste dev rakamlar ve 60 dilimli dakika halkası; odanın öbür ucundan okunur.</span></p>
   <p><b>Pro:</b> <span class="en">four more colour themes, digit colours and your choice of the top and bottom data.</span><span class="tr">dört renk teması daha, rakam renkleri, üst ve alt verinin seçimi.</span></p>
  </div></article>
 
  <article class="f" id="word" style="--a:#6FD3E8"><img src="img/w-word.webp" alt="Word watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Minimal</span><h3>Word</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Minimal</span><span class="tr">Minimal</span></span><h3>Word</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Your watch tells the time in words, in English or Turkish: "twenty past ten", "onu yirmi geçiyor". A thin arc follows the minutes.</span><span class="tr">Saatiniz zamanı sözcüklerle söyler, İngilizce ya da Türkçe: "twenty past ten", "onu yirmi geçiyor". İnce bir yay dakikaları izler.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Five-minute wording, date, steps and battery, optional small digital clock, always-on view.</span><span class="tr">Beş dakikalık adımlarla söyleyiş, tarih, adım ve pil, isteğe bağlı küçük dijital saat, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">five themes, a typewriter typeface, centred or stepped alignment, exact-minute and casual wording, your choice of data.</span><span class="tr">beş tema, daktilo yazısı, ortalı ya da basamaklı hiza, dakikası dakikasına söyleyiş ve gündelik dil, veri seçimi.</span></p>
@@ -223,20 +237,20 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
  <article class="f" id="shift" style="--a:#FFB000"><img src="img/w-shift.webp" alt="Shift watch face" width="682" height="900" loading="lazy"><div>
   <span class="k"><span class="en">Work shifts</span><span class="tr">Vardiya</span></span><h3>Shift</h3><span class="pr">Pro 2.99 USD</span>
-  <p><span class="en">Made for shift workers: a big countdown to the end of your shift, a ring with one block per hour worked and a strip of the coming days.</span><span class="tr">Vardiyalı çalışanlar için: vardiya bitimine büyük geri sayım, her saat bir dilimi dolan halka ve önümüzdeki günlerin şeridi.</span></p>
+  <p><span class="en">Made for shift workers: a big countdown to the end of your shift, a ring with one block per hour worked and a strip of the coming days.</span><span class="tr">Vardiyalı çalışanlar için: vardiya bitişine büyük geri sayım, her saat bir dilimi dolan halka ve önümüzdeki günlerin şeridi.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Countdown, 12 ready rotations or your own pattern, 7-day strip, date and battery, always-on view.</span><span class="tr">Geri sayım, 12 hazır düzen ya da kendi düzeniniz, 7 günlük şerit, tarih ve pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">four themes, break marker and countdown, 14-day strip, time worked or percent, your choice of data.</span><span class="tr">dört tema, mola işareti ve sayacı, 14 günlük şerit, çalıştığınız süre ya da yüzdesi, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="chrono" style="--a:#FFD21F"><img src="img/w-chrono.webp" alt="Chrono watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Analog</span><h3>Chrono</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Analog</span><span class="tr">Analog</span></span><h3>Chrono</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A sporty analog dial with three big subdials for steps, battery and heart rate. The ring is your pulse over the last hour, one bar per minute.</span><span class="tr">Adım, pil ve nabız için üç büyük alt kadranlı spor analog. Halka son bir saatin nabzını gösterir, her dakika bir çubuk.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Signal theme, three subdials, one-hour pulse trace, seconds hand, always-on view.</span><span class="tr">Signal teması, üç alt kadran, bir saatlik nabız izi, saniye ibresi, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">four dial themes, solid or arrow hands, a 12-hour pulse trace and eight data choices for each subdial.</span><span class="tr">dört kadran teması, dolu ya da ok ibre, 12 saatlik nabız izi ve her alt kadran için sekiz veri.</span></p>
  </div></article>
 
  <article class="f" id="moon" style="--a:#9DB7E8"><img src="img/w-moon.webp" alt="Moon watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Outdoor</span><h3>Moon</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Outdoor</span><span class="tr">Doğa</span></span><h3>Moon</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A large, realistic moon in tonight's real phase, lit from the right side for your hemisphere. The ring is the whole lunar cycle.</span><span class="tr">Ay bu geceki evresiyle, büyük ve gerçekçi; bulunduğunuz yarıküreye göre doğru yanından aydınlanır. Halka bütün ay döngüsünü gösterir.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Silver tone, illumination, next moonrise or moonset, days to the full or new moon, always-on view.</span><span class="tr">Gümüş ton, aydınlanma oranı, sıradaki ay doğuşu ya da batışı, dolunaya ya da yeni aya kalan gün, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">four tones, close-up layout, the real tilt in the sky, moon height, direction and distance, your choice of data.</span><span class="tr">dört ton, yakın plan, ayın gökyüzündeki gerçek eğimi, ayın yüksekliği, yönü ve uzaklığı, veri seçimi.</span></p>
@@ -292,14 +306,14 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  </div></article>
 
  <article class="f" id="nordic" style="--a:#5CF2B0"><img src="img/w-nordic.webp" alt="Nordic watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Outdoor</span><h3>Nordic</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Outdoor</span><span class="tr">Doğa</span></span><h3>Nordic</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A calm Scandinavian face: the ring is today's real daylight at your location, from a hairline at night to a snow-white band by day; above the clock an aurora curtain, new every day.</span><span class="tr">Sakin bir İskandinav kadranı: halka bulunduğunuz yerde bugünün gerçek gün ışığını gösterir, gece kıl inceliğinde, gündüz kar beyazı; saatin üstünde her gün yenilenen bir kutup ışığı perdesi.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Daylight ring, aurora, sunrise and sunset, always-on view.</span><span class="tr">Gün ışığı halkası, kutup ışığı, gün doğumu ve batımı, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">more themes, twilight and sunlight options, your data choice.</span><span class="tr">daha fazla tema, alacakaranlık ve gün ışığı seçenekleri, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="dot" style="--a:#45E0B0"><img src="img/w-dot.webp" alt="Dot watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Minimal</span><h3>Dot</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Minimal</span><span class="tr">Minimal</span></span><h3>Dot</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A quiet dot-matrix face in its own dot font; a ring of 60 dots counts the minutes of the hour.</span><span class="tr">Kendine özgü nokta yazı tipiyle sakin bir nokta matris kadranı; 60 noktalı halka saatin dakikalarını sayar.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Dot clock, minute ring, date and data, always-on view.</span><span class="tr">Noktalı saat, dakika halkası, tarih ve veri, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">Line and Clock layouts, themes, a seconds ring, your data choice.</span><span class="tr">Çizgi ve Saat düzenleri, temalar, saniye halkası, veri seçimi.</span></p>
@@ -313,7 +327,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  </div></article>
 
  <article class="f" id="piste" style="--a:#5CC8FF"><img src="img/w-piste.webp" alt="Piste watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Outdoor</span><h3>Piste</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Outdoor</span><span class="tr">Doğa</span></span><h3>Piste</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">For skiers and snowboarders: a slope drawn from your elevation history, today's vertical descent, altitude and daylight left.</span><span class="tr">Kayakçılar ve snowboardcular için: rakım geçmişinizden çizilen yamaç, bugünkü iniş, irtifa ve kalan gün ışığı.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Slope, vertical, altitude, daylight left, always-on view.</span><span class="tr">Yamaç, iniş, irtifa, kalan gün ışığı, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">themes, ascent or descent, units, your data choice.</span><span class="tr">temalar, tırmanış ya da iniş, birimler, veri seçimi.</span></p>
@@ -348,98 +362,98 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  </div></article>
 
  <article class="f" id="quest" style="--a:#FFC93C"><img src="img/w-quest.webp" alt="Quest watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Fitness</span><h3>Quest</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Fitness</span><span class="tr">Fitness</span></span><h3>Quest</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Four crests for steps, floors, intensity and distance fill as you move and become badges at your goal; the ring is a trail of the hours you moved.</span><span class="tr">Adım, kat, yoğun dakika ve mesafe için dört arma hareket ettikçe dolar, hedefte rozete dönüşür; halka gün içinde hareket ettiğiniz saatleri gösterir.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Four quests with Garmin goals, movement trail, summary, always-on view.</span><span class="tr">Garmin hedefleriyle dört görev, hareket izi, özet, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">four themes, quest choice, your own goals, progress ring, your data choice.</span><span class="tr">dört tema, görev seçimi, kendi hedefleriniz, ilerleme halkası, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="meridian" style="--a:#F2C14E"><img src="img/w-meridian.webp" alt="Meridian watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Seasonal</span><h3>Meridian</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Seasonal</span><span class="tr">Dönemsel</span></span><h3>Meridian</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A ring of the world's 38 UTC offsets turns gold as each reaches midnight; the next city and your own new year count down.</span><span class="tr">Halka dünyanın 38 saat diliminden oluşur; gece yarısına ulaşan her dilim altın rengine döner. Sıradaki şehre ve kendi yılbaşınıza geri sayım.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Gold theme, your own zone on the ring, New Year mode on 31 Dec – 1 Jan, steps and battery, always-on view.</span><span class="tr">Altın tema, halkada kendi diliminiz, 31 Ara – 1 Oca yılbaşı modu, adım ve pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">home city from 38, New Year mode all December, four themes, your data choice.</span><span class="tr">38 şehir arasından kendi şehriniz, Aralık boyunca yılbaşı modu, dört tema, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="twelve" style="--a:#E8B04A"><img src="img/w-twelve.webp" alt="Twelve watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Seasonal</span><h3>Twelve</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Seasonal</span><span class="tr">Dönemsel</span></span><h3>Twelve</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Twelve beads show the months; on the last day each becomes two hours, and in the final twelve seconds they strike one by one.</span><span class="tr">On iki boncuk yılın aylarını gösterir; son gün her biri iki saati temsil eder ve son on iki saniyede tek tek çalar.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Gold theme, month beads, last-day hours and the twelve strikes, countdown, steps, heart rate and battery, always-on view.</span><span class="tr">Altın tema, ay boncukları, son gün saatleri ve on iki vuruş, geri sayım, adım, nabız ve pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">three more themes, strike effects, day or hour beads, hourly chime, your own countdown date, your data choice.</span><span class="tr">üç tema daha, vuruş efektleri, gün ya da saat boncukları, saat başı vuruş, kendi geri sayım tarihiniz, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="marathon" style="--a:#FF5A36"><img src="img/w-marathon.webp" alt="Marathon watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Running</span><h3>Marathon</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Running</span><span class="tr">Koşu</span></span><h3>Marathon</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">The ring is a race course where one lap is your weekly goal; each day adds a segment and the arrow is you.</span><span class="tr">Halka bir koşu pisti, bir tur haftalık hedefiniz; her gün bir parça ekler, ok sizi gösterir.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Track theme, weekly goal and unit, week start, seven-day bars, distance left, steps and battery, always-on view.</span><span class="tr">Track teması, haftalık hedef ve birim, hafta başı, yedi günlük çubuklar, kalan mesafe, adım ve pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">four more themes, pace marker, heat ring, ahead/behind line, your data choice.</span><span class="tr">dört tema daha, tempo işareti, ısı halkası, hedefin önünde mi gerisinde mi olduğunuzu gösteren satır, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="steps" style="--a:#FF7A3D"><img src="img/w-steps.webp" alt="Steps watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Fitness</span><h3>Steps</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Fitness</span><span class="tr">Fitness</span></span><h3>Steps</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A bold ring fills to your step goal and keeps lapping; below, time to goal and a chained seven-day streak.</span><span class="tr">Kalın halka adım hedefinize kadar dolar, hedefi geçince yeni turlara başlar; altında hedefe kalan süre ve yedi günlük seriniz.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Ring layout, Ember theme, laps, time to goal, seven days and streak, distance and battery, always-on view.</span><span class="tr">Halka düzeni, Ember tema, turlar, hedefe kalan süre, yedi gün ve seri, mesafe ve pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">Focus layout, four more themes, your own goal and pace, ten-segment ring, your data choice.</span><span class="tr">Odak düzeni, dört tema daha, kendi hedefiniz ve temponuz, on dilimli halka, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="horizon" style="--a:#F5C451"><img src="img/w-horizon.webp" alt="Horizon watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Data</span><h3>Horizon</h3><span class="pr">Pro 4.99 USD</span>
+  <span class="k"><span class="en">Data</span><span class="tr">Veri</span></span><h3>Horizon</h3><span class="pr">Pro 4.99 USD</span>
   <p><span class="en">A 24-hour sky ring coloured by the real sun, midnight on top; a sun or moon rides it, today's sun path arcs over a horizon line.</span><span class="tr">Gerçek güneşe göre renklenen 24 saatlik gökyüzü halkası, gece yarısı tepede; üstünde güneş ya da ay gezer, ufuk çizgisinde bugünün güneş yolu.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Sky ring, sunrise/sunset countdown, sun path, day length, six data, touch zones, always-on view.</span><span class="tr">Gökyüzü halkası, doğuş/batış geri sayımı, güneş yolu, gün uzunluğu, altı veri, dokunma bölgeleri, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">all six data from 38, heart-rate or altitude landscape, sky-coloured minutes, looks and colours.</span><span class="tr">altı verinin her biri 38 seçenekten, nabız ya da irtifa manzarası, gökyüzü renginde dakikalar, görünümler ve renkler.</span></p>
  </div></article>
 
  <article class="f" id="clear" style="--a:#F2C14E"><img src="img/w-clear.webp" alt="Clear watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Minimal</span><h3>Clear</h3><span class="pr">Pro 4.99 USD</span>
+  <span class="k"><span class="en">Minimal</span><span class="tr">Minimal</span></span><h3>Clear</h3><span class="pr">Pro 4.99 USD</span>
   <p><span class="en">One line of giant time, the full day name on a label and a quiet day/night ring.</span><span class="tr">Tek satırda dev saat, etiket içinde günün tam adı ve sakin bir gündüz/gece halkası.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Calm theme, big time, day/night ring, steps and heart rate, always-on view.</span><span class="tr">Sakin tema, büyük saat, gündüz/gece halkası, adım ve nabız, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">high-contrast themes, extra-large time, low-battery alert, your data choice.</span><span class="tr">yüksek kontrast temalar, çok büyük saat, düşük pil uyarısı, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="fajr" style="--a:#D65A7E"><img src="img/w-fajr.webp" alt="Fajr watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Sky & faith</span><h3>Fajr</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Sky & faith</span><span class="tr">Gökyüzü & maneviyat</span></span><h3>Fajr</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">The next prayer and its countdown fill the face; one open arc shows the time between prayers.</span><span class="tr">Sıradaki vakit ve ona kalan süre bütün kadranı kaplar; tek bir yay iki vakit arasında nerede olduğunuzu gösterir.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Countdown-first layout, all prayer settings (14 methods, madhab, per-prayer minutes), makruh-time warning, battery, always-on view.</span><span class="tr">Geri sayımın önde olduğu düzen, bütün vakit ayarları (14 yöntem, mezhep, her vakit için dakika ayarı), kerahat uyarısı, pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">clock-first layout, arc styles, Hijri date, your data choice.</span><span class="tr">saatin önde olduğu düzen, yay biçimleri, hicri tarih, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="duo" style="--a:#F2766B"><img src="img/w-duo.webp" alt="Duo watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Minimal</span><h3>Duo</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Minimal</span><span class="tr">Minimal</span></span><h3>Duo</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Hour and minute each have their own colour and ring; even the colon is split in two.</span><span class="tr">Saat ve dakikanın kendi rengi ve halkası var; iki nokta bile ikiye bölünmüş.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Coral and teal pair, side-by-side layout, hour and minute rings, date, steps, heart rate and battery, always-on view.</span><span class="tr">Mercan ve turkuaz çifti, yan yana düzen, saat ve dakika halkaları, tarih, adım, nabız ve pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">seven more pairs or your own, swap colours, stacked layout, 24-hour ring, your data choice.</span><span class="tr">yedi çift daha ya da kendi çiftiniz, renklerin yerini değiştirme, dikey düzen, 24 saatlik halka, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="lcd" style="--a:#9DB07A"><img src="img/w-lcd.webp" alt="LCD watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Retro</span><h3>LCD</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Retro</span><span class="tr">Retro</span></span><h3>LCD</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Our own seven-segment digits on a lit LCD panel, with faint unlit segments and a 24-hour segment ring.</span><span class="tr">Aydınlık LCD panelde kendi tasarımımız yedi segmentli rakamlar, hafifçe görünen sönük segmentler ve 24 saatlik segment halka.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Grey-green LCD, positive display, day ring, day labels, date and seconds, battery, steps and heart rate, always-on view.</span><span class="tr">Gri-yeşil LCD, pozitif ekran, gün halkası, gün etiketleri, tarih ve saniye, pil, adım ve nabız, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">blue or amber backlight, negative display, ring data, ghost and slant options, your data choice.</span><span class="tr">mavi ya da kehribar arka ışık, negatif ekran, halka verisi, sönük segment ve eğim seçenekleri, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="diver" style="--a:#FF7A2E"><img src="img/w-diver.webp" alt="Diver watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Analog</span><h3>Diver</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Analog</span><span class="tr">Analog</span></span><h3>Diver</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Lumed sword hands and a 60-minute bezel that turns itself to your target and lights the minutes left.</span><span class="tr">Fosforlu kılıç ibreler ve hedefinize göre kendiliğinden dönüp kalan dakikaları ışıklandıran 60 dakikalık bezel.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">sunrise/sunset and elapsed bezel, Abyss dial, wave texture, steps, heart rate and date, always-on view.</span><span class="tr">gün doğumu/batımı ve geçen süre bezeli, Abyss kadran, dalga dokusu, adım, nabız ve tarih, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">countdown and interval bezel, four more dials, sonar texture, your data choice.</span><span class="tr">geri sayım ve aralık bezeli, dört kadran daha, sonar dokusu, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="gmt" style="--a:#E8B04A"><img src="img/w-gmt.webp" alt="GMT watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Analog</span><h3>GMT</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Analog</span><span class="tr">Analog</span></span><h3>GMT</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">A 24-hour hand reads your second zone on a bezel lit for its day and night; an arc bridges your time and theirs.</span><span class="tr">24 saat ibresi ikinci saat dilimini gösterir; bezel o dilimde gündüz mü gece mi olduğuna göre aydınlanır. Bir yay iki saati birbirine bağlar.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Dune bezel, second zone and city code, offset bridge, date, battery and steps, always-on view.</span><span class="tr">Dune bezel, ikinci saat dilimi ve şehir kodu, aradaki farkı gösteren yay, tarih, pil ve adım, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">four more bezels, hand styles, your data choice.</span><span class="tr">dört bezel daha, ibre biçimleri, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="topo" style="--a:#D98A4E"><img src="img/w-topo.webp" alt="Topo watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Outdoor</span><h3>Topo</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Outdoor</span><span class="tr">Doğa</span></span><h3>Topo</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">Contour lines behind your coordinates and altitude; the ring shows today's light in three lines.</span><span class="tr">Koordinat ve irtifanızın arkasında eş yükselti eğrileri; halka bugünün ışığını üç çizgiyle gösterir.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Survey theme, map layout, decimal coordinates, altitude, daylight ring, next sunrise/sunset, battery, always-on view.</span><span class="tr">Survey teması, harita düzeni, ondalık koordinat, irtifa, gün ışığı halkası, sıradaki gün doğumu/batımı, pil, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">DMS, UTM and MGRS, waypoint layout, two more terrains, your climb contour, four themes, your data choice.</span><span class="tr">derece-dakika-saniye, UTM ve MGRS, rota noktası düzeni, iki arazi daha, tırmanış eğriniz, dört tema, veri seçimi.</span></p>
  </div></article>
 
  <article class="f" id="calm" style="--a:#B8A9E8"><img src="img/w-calm.webp" alt="Calm watch face" width="682" height="900" loading="lazy"><div>
-  <span class="k">Minimal</span><h3>Calm</h3><span class="pr">Pro 2.99 USD</span>
+  <span class="k"><span class="en">Minimal</span><span class="tr">Minimal</span></span><h3>Calm</h3><span class="pr">Pro 2.99 USD</span>
   <p><span class="en">The ring is today's sky from your real sunrise and sunset, with fine line numerals and one gentle word for your energy.</span><span class="tr">Halka gerçek gün doğumu ve batımınıza göre bugünün göğü; ince rakamlar ve enerjinizi anlatan tek, yumuşak bir kelime.</span></p>
   <p><b><span class="en">Free:</span><span class="tr">Ücretsiz:</span></b> <span class="en">Mist palette, all-day sky ring, fine numerals, Body Battery word, date, always-on view.</span><span class="tr">Sis paleti, bütün gün gök halkası, ince rakamlar, Body Battery'yi anlatan kelime, tarih, sürekli açık ekran.</span></p>
   <p><b>Pro:</b> <span class="en">season palettes, quiet hours, word or data choice, ring styles, numeral weight.</span><span class="tr">mevsim paletleri, sessiz saatler, kelime ya da veri seçimi, halka biçimleri, rakam kalınlığı.</span></p>
@@ -476,7 +490,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.github.io</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
-<script src="products.js?v=1797794829"></script>
+<script src="products.js?v=1797795255"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
 const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
@@ -484,6 +498,8 @@ const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
+/* Türkçe karşılık: adın yanında yalnızca TR modda */
+(()=>{const G=window.SW_GLOSS||{};document.querySelectorAll('.faces .f').forEach(a=>{const g=G[a.id],h=a.querySelector('h3');if(g&&h&&!h.querySelector('.gl'))h.insertAdjacentHTML('beforeend',`<span class="tr gl">${g}</span>`)})})();
 /* özellik kartları: görününce sırayla belirir */
 (()=>{const fs=[...document.querySelectorAll('.ft')];fs.forEach((f,i)=>f.style.setProperty('--d',(i%4)*.07+'s'));
 if(!('IntersectionObserver' in window)){fs.forEach(f=>f.classList.add('in'));return}

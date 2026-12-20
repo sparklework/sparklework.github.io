@@ -49,7 +49,7 @@ window.SW_PRODUCTS = [
     img: 'img/w-mono.webp',
     store: 'https://apps.garmin.com/apps/dd94a205-5e04-400a-a3e0-1e25194a6fa3' },
   { id: 'summit', name: 'Summit', kind: 'face', status: 'live', price: 'free', accent: '#8EDBFF',
-    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Altitude, pressure and storm alert', tr: 'İrtifa, basınç ve fırtına uyarısı' },
     img: 'img/w-summit.webp',
     store: 'https://apps.garmin.com/apps/3feee6a1-a2d3-4d7c-b930-ab8c8d26e101' },
@@ -85,7 +85,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'Sunburst analog with a daylight subdial', tr: 'Gün ışığı alt kadranlı güneş ışınlı analog' },
     img: 'img/w-heritage.webp', page: 'pro.html#heritage' },
   { id: 'daylight', name: 'Daylight', kind: 'face', status: 'soon', price: '$2.99', accent: '#F2B33D',
-    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Golden hour, blue hour and the light left today', tr: 'Altın saat, mavi saat ve günün kalan ışığı' },
     img: 'img/w-daylight.webp', page: 'pro.html#daylight' },
   { id: 'recovery', name: 'Recovery', kind: 'face', status: 'soon', price: '$2.99', accent: '#35C9A0',
@@ -109,7 +109,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'Sporty analog with three live subdials; the minute hand writes your pulse', tr: 'Üç canlı alt kadranlı spor analog; yelkovan nabzınızı yazar' },
     img: 'img/w-chrono.webp', page: 'pro.html#chrono' },
   { id: 'moon', name: 'Moon', kind: 'face', status: 'soon', price: '$2.99', accent: '#9DB7E8',
-    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Tonight\'s real moon, with moonrise, moonset and days to the full moon', tr: 'Bu gecenin gerçek ayı; ay doğuşu, batışı ve dolunaya kalan gün' },
     img: 'img/w-moon.webp', page: 'pro.html#moon' },
   { id: 'sleep', name: 'Sleep', kind: 'face', status: 'soon', price: '$2.99', accent: '#FFB56E',
@@ -141,7 +141,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'Your swim, bike and run week on one ring, with weekly goals', tr: 'Yüzme, bisiklet ve koşu haftanız tek halkada, haftalık hedeflerle' },
     img: 'img/w-triathlon.webp', page: 'pro.html#triathlon' },
   { id: 'nordic', name: 'Nordic', kind: 'face', status: 'soon', price: '$2.99', accent: '#5CF2B0',
-    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Today\'s real daylight under a drawn aurora curtain', tr: 'Bugünün gerçek gün ışığı, çizilmiş bir kutup ışığı perdesinin altında' },
     img: 'img/w-nordic.webp', page: 'pro.html#nordic' },
   { id: 'dot', name: 'Dot', kind: 'face', status: 'soon', price: '$2.99', accent: '#45E0B0',
@@ -153,7 +153,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'The Hijri month around your wrist, with the next notable date', tr: 'Hicri ay bileğinizde, sıradaki önemli güne geri sayımla' },
     img: 'img/w-hijri.webp', page: 'pro.html#hijri' },
   { id: 'piste', name: 'Piste', kind: 'face', status: 'soon', price: '$2.99', accent: '#5CC8FF',
-    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Your ski day: slope from your elevation, vertical and daylight left', tr: 'Kayak gününüz: rakımınızdan çizilen yamaç, iniş ve kalan gün ışığı' },
     img: 'img/w-piste.webp', page: 'pro.html#piste' },
   { id: 'trader', name: 'Trader', kind: 'face', status: 'soon', price: '$2.99', accent: '#3BE48F',
@@ -231,7 +231,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'A second time zone on a day-and-night bezel', tr: 'Gündüz-gece bezelinde ikinci saat dilimi' },
     img: 'img/w-gmt.webp', page: 'pro.html#gmt' },
   { id: 'topo', name: 'Topo', kind: 'face', status: 'soon', price: '$2.99', accent: '#D98A4E',
-    cat: { en: 'Outdoor', tr: 'Outdoor' },
+    cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Coordinates and altitude over contour lines', tr: 'Eş yükselti eğrileri üzerinde koordinat ve irtifa' },
     img: 'img/w-topo.webp', page: 'pro.html#topo' },
   { id: 'calm', name: 'Calm', kind: 'face', status: 'soon', price: '$2.99', accent: '#B8A9E8',
@@ -358,3 +358,6 @@ window.SW_TERMS = function (id) {
   for (var k in T) if (T[k].p.indexOf(id) >= 0) out.push(T[k].t);
   return out.join(' ');
 };
+
+// Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Ufuk", "horizonlite": "Ufuk, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Kayak pisti", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };

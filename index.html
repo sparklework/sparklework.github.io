@@ -206,6 +206,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pc .bd{padding:4px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pc .k{font:700 13px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
 .pc h3{margin:0;font-size:26px;font-weight:800}
+.gl{font:600 .55em Figtree,sans-serif;color:var(--mut);letter-spacing:0;margin-left:.45em;vertical-align:.12em}
 .pc p{margin:0;color:var(--mut);font-size:16px;line-height:1.45;flex:1}
 .pc .st{margin-top:12px;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font:600 14px Figtree,sans-serif;color:var(--soft);border:1px solid #2a3138;border-radius:999px;padding:6px 14px}
 .pc .st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a)}
@@ -338,7 +339,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="w"><span>© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
 
-<script src="products.js?v=1797794829"></script>
+<script src="products.js?v=1797795255"></script>
 <script>
 {
 document.body.classList.remove('nojs');
@@ -374,7 +375,7 @@ const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);cons
  const ext=href&&href.startsWith('http')?' target="_blank" rel="noopener"':'';
  return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" data-pr="${p.price==='free'?'free':'pro'}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>
  <div class="im"><img src="${p.img}" alt="${p.name}" width="682" height="900" loading="lazy"></div>
- <div class="bd"><span class="k">${sp(L[p.kind])} · ${sp(p.cat)}</span><h3>${p.name}</h3><p>${sp(p.desc)}</p>
+ <div class="bd"><span class="k">${sp(L[p.kind])} · ${sp(p.cat)}</span><h3>${p.name}${(window.SW_GLOSS||{})[p.id]?`<span class="tr gl">${window.SW_GLOSS[p.id]}</span>`:''}</h3><p>${sp(p.desc)}</p>
  <span class="st">${sp(S[p.status])}${p.price==='free'?' · '+sp({en:'Free',tr:'Ücretsiz'}):p.price?' · '+sp({en:'Free + Pro '+p.price,tr:'Ücretsiz + Pro '+p.price}):''}</span></div></${tag}>`};
 $('cgrid').innerHTML=P.map(card).join('');
 document.querySelectorAll('#cgrid .pc').forEach((c,i)=>c.dataset.s=hay(P[i]));
