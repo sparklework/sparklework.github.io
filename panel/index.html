@@ -524,7 +524,8 @@ details { color: var(--mute); font-size: 13px; }
 
   $('lockForm').addEventListener('submit', (e) => { e.preventDefault(); $('err').textContent = 'Kontrol ediliyor…'; open($('key').value.trim(), true); });
   $('logout').addEventListener('click', () => { localStorage.removeItem(LS); data = null; $('key').value = ''; showLock(''); });
-  $('refresh').addEventListener('click', () => { const k = localStorage.getItem(LS); if (k) open(k); });
+  // Yenile: sayfanın kendisi de yenilenir (yeni panel sürümü gelsin); ?v= önbelleği atlatır, anahtar localStorage'da kalır
+  $('refresh').addEventListener('click', () => { location.replace(location.pathname + '?v=' + Date.now()); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => data && render(), 200); });
   document.addEventListener('visibilitychange', () => { const k = localStorage.getItem(LS); if (!document.hidden && k && data) open(k); });
 
