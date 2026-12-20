@@ -64,7 +64,18 @@ button, input { font: inherit; }
 .chart { position: relative; margin-top: 10px; }
 .chart svg { display: block; width: 100%; }
 .chart text { fill: var(--mute); font-size: 11px; }
-.tip { position: absolute; pointer-events: none; background: #1A2028; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+.tip { position: absolute; pointer-events: none; background: #1A2028; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 12px; white-space: nowrap; z-index: 3; }
+.tip .tl { color: var(--mute); }
+.dot.stale { background: var(--warn); box-shadow: 0 0 0 3px rgba(242,179,61,.18); }
+a.tile.link:focus-visible, #moves th button:focus-visible, #moves td a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+#moves th button { all: unset; cursor: pointer; }
+#moves th button:hover { color: var(--fg); }
+#moves th[aria-sort] button::after { content: ' ↓'; }
+#moves th[aria-sort="ascending"] button::after { content: ' ↑'; }
+#moves td a { color: inherit; text-decoration: none; }
+#moves td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#reviewsCard, #salesCard { scroll-margin-top: 16px; }
+@media (max-width: 620px) { #moves .opt { display: none; } #moves table { font-size: 13px; } }
 
 .goal { margin-top: 12px; }
 .goal-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
@@ -171,7 +182,7 @@ details { color: var(--mute); font-size: 13px; }
     <h1>Mağaza paneli</h1>
     <p class="lede" id="lede">Yükleniyor…</p>
     <div class="bar">
-      <span class="mute"><span class="dot"></span>Son ölçüm <span id="stamp">—</span> · ölçüm 3 saatte bir</span>
+      <span class="mute"><span class="dot" id="dot"></span>Son ölçüm <span id="stamp">—</span> · ölçüm 3 saatte bir</span>
       <button class="btn" id="refresh" type="button">Yenile</button>
       <button class="btn" id="logout" type="button" title="Bu cihazda anahtarı unut">Kilitle</button>
     </div>
@@ -180,9 +191,9 @@ details { color: var(--mute); font-size: 13px; }
   <section class="tiles">
     <a class="card tile link" href="#movesCard" style="--c:var(--acc)" title="Ürün başına indirmeler"><div class="label">Toplam indirme ›</div><div class="big skel" id="kDl">0</div><div class="sub">Son 7 gün <b id="kChg">—</b></div><svg class="spark" id="spark" aria-hidden="true"></svg></a>
     <a class="card tile link" href="#prodCard" style="--c:var(--ok)" title="Ürünler"><div class="label">Yayında ›</div><div class="big skel" id="kLive">0</div><div class="sub"><b id="kAll">—</b> üründen · <b id="kWait">—</b> onay bekliyor</div></a>
-    <div class="card tile" style="--c:var(--warn)"><div class="label">Ortalama puan</div><div class="big skel" id="kRate">0</div><div class="sub"><b id="kRated">—</b> üründe puan · hedef 4,5+</div></div>
-    <div class="card tile" style="--c:var(--blue)"><div class="label">Yorum</div><div class="big skel" id="kRev">0</div><div class="sub" id="kRevSub">48 saatte cevapla</div></div>
-    <div class="card tile" style="--c:var(--pink)"><div class="label">Satış</div><div class="big skel" id="kQty">0</div><div class="sub">Ciro <b id="kUsd">—</b></div></div>
+    <a class="card tile link" href="#prodCard" style="--c:var(--warn)" title="Ürünler"><div class="label">Ortalama puan ›</div><div class="big skel" id="kRate">0</div><div class="sub"><b id="kRated">—</b> üründe puan · hedef 4,5+</div></a>
+    <a class="card tile link" href="#reviewsCard" style="--c:var(--blue)" title="Son yorumlar"><div class="label">Yorum ›</div><div class="big skel" id="kRev">0</div><div class="sub" id="kRevSub">48 saatte cevapla</div></a>
+    <a class="card tile link" href="#salesCard" style="--c:var(--pink)" title="Satışlar"><div class="label">Satış ›</div><div class="big skel" id="kQty">0</div><div class="sub">Ciro <b id="kUsd">—</b></div></a>
   </section>
 
   <section class="cols">
@@ -199,7 +210,7 @@ details { color: var(--mute); font-size: 13px; }
   </section>
 
   <section class="card" id="movesCard">
-    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ne indirildi?</h2><span class="mute">Ürün başına artış · en son artan üstte</span></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ne indirildi?</h2><span class="mute">Ürün başına artış · başlığa tıklayınca sıralanır · ada tıklayınca mağaza sayfası</span></div>
     <div id="moves"></div>
   </section>
 
@@ -221,11 +232,11 @@ details { color: var(--mute); font-size: 13px; }
   </section>
 
   <section class="cols">
-    <div class="card">
+    <div class="card" id="reviewsCard">
       <h2>Son yorumlar</h2>
       <div id="reviews"></div>
     </div>
-    <div class="card">
+    <div class="card" id="salesCard">
       <h2>Satışlar · ürün başına</h2>
       <div id="sales"></div>
     </div>
@@ -349,11 +360,17 @@ details { color: var(--mute); font-size: 13px; }
     const set = (id, txt) => { const e = $(id); e.textContent = txt; e.classList.remove('skel'); };
     set('kDl', nf.format(dl)); set('kChg', signed(chg7)); $('kChg').classList.toggle('up', chg7 > 0);
     set('kLive', nf.format(live)); set('kAll', nf.format(prods.length)); set('kWait', nf.format(wait));
+    const waitNames = prods.filter((p) => /bekl/i.test(p.Durum || '')).map((p) => p.Ad);
+    if (waitNames.length) $('kWait').parentElement.title = 'Onay bekleyen: ' + waitNames.join(', ');
     set('kRate', rating == null ? '—' : rating.toFixed(1).replace('.', ',')); set('kRated', nf.format(rated.length));
     set('kRev', nf.format(reviewCount)); set('kQty', nf.format(qty)); set('kUsd', usd.format(rev$));
     const lastRev = revs.map((r) => r.Tarih).sort().at(-1);
     $('kRevSub').textContent = lastRev ? 'Son yorum ' + fmtD(lastRev) + ' · 48 saatte cevapla' : '48 saatte cevapla';
     $('stamp').textContent = last ? fmtD(last.d) : '—';
+    // ölçüm 3 saatte bir: son kayıt dünden eskiyse Mac ya da store_watch durmuş olabilir
+    const stale = last && Date.now() - last.t > 2 * DAY;
+    $('dot').classList.toggle('stale', !!stale);
+    $('dot').parentElement.title = stale ? 'Veri eski: Mac kapalı ya da store_watch çalışmıyor olabilir' : '';
     $('topic').textContent = data.ntfy || '—';
 
     const top = prods.filter((p) => change(p.Ad) > 0).sort((a, b) => change(b.Ad) - change(a.Ad)).slice(0, 3).map((p) => p.Ad);
@@ -362,8 +379,18 @@ details { color: var(--mute); font-size: 13px; }
     lede.append(b(nf.format(live)), ' ürün yayında; toplam ', b(nf.format(dl)), ' indirme, son 7 günde ', b(signed(chg7)), '. ');
     if (top.length) lede.append('Yükselen: ', b(top.join(', ')), '. ');
     lede.append('Yorum ', b(nf.format(reviewCount)), ', satış ', b(nf.format(qty)), ' adet.');
+    const dayMoves = dayDiff(hist, totals.length > 1 ? totals.at(-2).d : null, last && last.d);
+    if (dayMoves.length) lede.append(' Son gün: ', b(dayMoves.map(([n, v]) => n + ' ' + signed(v)).join(', ')), '.');
 
-    spark(totals); chart(totals); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
+    spark(totals); chart(totals, hist); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
+  }
+
+  // iki gün arasında artan ürünler: [[ad, fark], …] (büyükten küçüğe)
+  function dayDiff(hist, d0, d1) {
+    if (!d1) return [];
+    const out = [];
+    hist.forEach((h, name) => { const a = d0 ? (h.get(d0) || 0) : 0, v = h.get(d1); if (v != null && v - a > 0) out.push([name, v - a]); });
+    return out.sort((x, y) => y[1] - x[1]);
   }
 
   function spark(s) {
@@ -375,7 +402,7 @@ details { color: var(--mute); font-size: 13px; }
     svg.append(svgEl('path', { d: d + `L${W - 2},${H}L2,${H}Z`, fill: 'rgba(255,138,61,.15)' }), svgEl('path', { d, fill: 'none', stroke: '#FF8A3D', 'stroke-width': 1.8, 'vector-effect': 'non-scaling-stroke' }));
   }
 
-  function chart(s) {
+  function chart(s, hist) {
     const box = $('chart'); box.replaceChildren();
     if (!s.length) { box.append(el('p', 'mute', 'Henüz günlük kayıt yok.')); return; }
     const W = box.clientWidth || 600, H = W < 480 ? 190 : 240, m = { t: 16, r: 12, b: 26, l: 34 };
@@ -402,8 +429,12 @@ details { color: var(--mute); font-size: 13px; }
     const show = (ev) => {
       const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
       let k = 0; s.forEach((p, i) => { if (Math.abs(x(p.t) - px) < Math.abs(x(s[k].t) - px)) k = i; });
-      tip.hidden = false; tip.textContent = fmtD(s[k].d) + ' · ' + nf.format(s[k].v) + ' indirme';
-      tip.style.left = Math.max(0, Math.min(x(s[k].t) - 70, W - 170)) + 'px'; tip.style.top = Math.max(0, y(s[k].v) - 36) + 'px';
+      tip.hidden = false; tip.replaceChildren();
+      tip.append(el('div', null, fmtD(s[k].d) + ' · ' + nf.format(s[k].v) + ' indirme'));
+      const mv = dayDiff(hist, k ? s[k - 1].d : null, s[k].d);
+      if (mv.length) tip.append(el('div', 'tl', mv.slice(0, 5).map(([n, v]) => n + ' ' + signed(v)).join(' · ') + (mv.length > 5 ? ' …' : '')));
+      const tw = tip.offsetWidth || 170;
+      tip.style.left = Math.max(0, Math.min(x(s[k].t) - tw / 2, W - tw)) + 'px'; tip.style.top = Math.max(0, y(s[k].v) - 30 - tip.offsetHeight) + 'px';
       dots.forEach((c, i) => c.setAttribute('r', i === k ? 6 : 3.5));
     };
     svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show);
@@ -499,23 +530,37 @@ details { color: var(--mute); font-size: 13px; }
       for (let i = 1; i < s.length; i++) if (s[i].v > s[i - 1].v) up = s[i].d;
       const day = s.length > 1 ? lastP.v - s.at(-2).v : null;
       let base = s[0]; for (const q of s) if (lastP && q.t <= lastP.t - 7 * DAY) base = q;
-      return { name: p.Ad, total: p.dl || 0, day, week: lastP ? lastP.v - base.v : null, up };
+      return { name: p.Ad, link: p['Mağaza linki'], total: p.dl || 0, day, week: lastP ? lastP.v - base.v : null, up };
     }).filter((o) => o.total > 0);
     if (!out.length) { box.append(el('p', 'mute', 'Henüz indirme yok.')); return; }
-    out.sort((a, b) => (b.up || '').localeCompare(a.up || '') || (b.week || 0) - (a.week || 0) || b.total - a.total);
+    // sütun başlığına tıklayınca sıralanır (seçim bu oturumda kalır)
+    const COLS = [['name', 'Ürün', ''], ['day', 'Son gün', 'r'], ['week', '7 gün', 'r'], ['total', 'Toplam', 'r'], ['up', 'Son artış', 'r opt']];
+    const srt = moves.sort || { k: 'up', dir: -1 };
+    const val = (o, k) => k === 'name' ? String(o.name) : k === 'up' ? (o.up || '') : (o[k] || 0);
+    out.sort((a, b) => {
+      const x = val(a, srt.k), y = val(b, srt.k);
+      const c = typeof x === 'string' ? x.localeCompare(y, 'tr') : x - y;
+      return c * srt.dir || (b.week || 0) - (a.week || 0) || b.total - a.total;
+    });
     const t = el('table'), hd = t.createTHead().insertRow();
-    [['Ürün', ''], ['Son gün', 'r'], ['7 gün', 'r'], ['Toplam', 'r'], ['Son artış', 'r']].forEach(([x, c]) => hd.append(el('th', c, x)));
+    COLS.forEach(([k, x, c]) => {
+      const th = el('th', c), bt = el('button', null, x); bt.type = 'button';
+      if (srt.k === k) th.setAttribute('aria-sort', srt.dir > 0 ? 'ascending' : 'descending');
+      bt.onclick = () => { moves.sort = { k, dir: srt.k === k ? -srt.dir : (k === 'name' ? 1 : -1) }; moves(prods, hist); };
+      th.append(bt); hd.append(th);
+    });
     const tb = t.createTBody();
     out.forEach((o) => {
-      const tr = tb.insertRow(); tr.insertCell().textContent = o.name;
+      const tr = tb.insertRow(), nc = tr.insertCell();
+      if (/^https:\/\//.test(o.link || '')) { const a = el('a', null, o.name); a.href = o.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = 'Mağaza sayfası'; nc.append(a); } else nc.textContent = o.name;
       tr.className = o.day > 0 ? 'today' : (o.week > 0 ? 'week' : 'idle');
-      [[signed(o.day), o.day > 0], [signed(o.week), o.week > 0], [nf.format(o.total), false], [o.up ? fmtD(o.up) : '—', false]].forEach(([x, up]) => {
-        const c = tr.insertCell(); c.className = 'r' + (up ? ' up' : ''); c.textContent = x;
+      [[signed(o.day), o.day > 0], [signed(o.week), o.week > 0], [nf.format(o.total), false], [o.up ? fmtD(o.up) : '—', false, ' opt']].forEach(([x, up, opt]) => {
+        const c = tr.insertCell(); c.className = 'r' + (up ? ' up' : '') + (opt || ''); c.textContent = x;
       });
     });
     const sum = (k) => out.reduce((a, o) => a + (o[k] || 0), 0);
     const ft = t.createTFoot().insertRow();
-    [['Toplam', ''], [signed(sum('day')), 'r'], [signed(sum('week')), 'r'], [nf.format(sum('total')), 'r'], ['', 'r']].forEach(([x, c]) => {
+    [['Toplam', ''], [signed(sum('day')), 'r'], [signed(sum('week')), 'r'], [nf.format(sum('total')), 'r'], ['', 'r opt']].forEach(([x, c]) => {
       const td = ft.insertCell(); td.className = c; td.textContent = x;
     });
     box.append(t);
