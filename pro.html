@@ -404,7 +404,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.github.io</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
-<script src="products.js"></script>
+<script src="products.js?v=1797793494"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
 const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
@@ -420,7 +420,7 @@ tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 // arama: kart metni (iki dil) + products.js arama sözcükleri; Türkçe harfler ve aksanlar fark etmez
 const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const KW=window.SW_KW||{},arts=[...document.querySelectorAll('.faces .f')];
-arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(KW[a.id]||'')));
+arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(window.SW_TERMS?window.SW_TERMS(a.id):(KW[a.id]||''))));
 const qi=document.getElementById('q'),sr=document.getElementById('srch'),nr=document.getElementById('nores');
 const setQ=v=>{if(qi.value!==v)qi.value=v;const w=norm(v).split(/\s+/).filter(Boolean);let n=0;
  arts.forEach(a=>{const ok=w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});

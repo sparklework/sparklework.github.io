@@ -321,7 +321,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="w"><span>© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
 
-<script src="products.js"></script>
+<script src="products.js?v=1797793494"></script>
 <script>
 {
 document.body.classList.remove('nojs');
@@ -352,7 +352,7 @@ const cats=[];P.forEach(p=>{if(!cats.some(c=>c.en===p.cat.en))cats.push(p.cat)})
 // arama: büyük/küçük harf, Türkçe harfler ve aksanlar fark etmez (İ/ı, â, ş…)
 const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const KW=window.SW_KW||{};
-const hay=p=>norm([p.name,p.id,p.cat.en,p.cat.tr,p.desc.en,p.desc.tr,L[p.kind].en,L[p.kind].tr,p.price==='free'?'free ücretsiz':'pro',KW[p.id]].join(' '));
+const hay=p=>norm([p.name,p.id,p.cat.en,p.cat.tr,p.desc.en,p.desc.tr,L[p.kind].en,L[p.kind].tr,p.price==='free'?'free ücretsiz':'pro',window.SW_TERMS?window.SW_TERMS(p.id):KW[p.id]].join(' '));
 const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);const tag=href?'a':'div';
  const ext=href&&href.startsWith('http')?' target="_blank" rel="noopener"':'';
  return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" data-pr="${p.price==='free'?'free':'pro'}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>

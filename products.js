@@ -298,3 +298,63 @@ window.SW_KW = {
   topo: 'topographic topografik map harita coordinates koordinat utm mgrs gps hiking yürüyüş',
   calm: 'calm sakin minimal soft yumuşak'
 };
+
+// Konu grupları: bir konunun bütün sözcükleri (EN, TR, Arapça kökenli, Endonezce/Malayca) o konuyu gerçekten gösteren her ürüne verilir.
+// "oruç" yazan Siyâm'ı da, Ramazan'da iftar/sahur sayan Eid'i de, imsakı gösteren Salah'ı da bulur. Yeni ürün: ilgili konuların p listesine ekle.
+window.SW_TOPICS = {
+  prayer:   { t: 'prayer prayers prayer times salah salat namaz vakit vakitleri ezan adhan azan sholat waktu solat imsak fajr dhuhr asr maghrib isha sabah öğle ikindi akşam yatsı',
+              p: ['salah', 'siyam', 'eid', 'fajr', 'salahanalog', 'qibla'] },
+  ramadan:  { t: 'ramadan ramazan ramadhan oruç fasting fast sawm siyam puasa iftar sahur suhur sehri imsak',
+              p: ['siyam', 'eid', 'salah', 'fajr', 'hijri'] },
+  eid:      { t: 'eid bayram bayramı ramazan bayramı şeker bayramı kurban bayramı eid al-fitr eid al-adha eid mubarak lebaran hari raya',
+              p: ['eid', 'hijri'] },
+  islam:    { t: 'islam islamic islami muslim müslüman dini religious faith maneviyat hijri hicri hijriyah',
+              p: ['salah', 'qibla', 'siyam', 'eid', 'fajr', 'salahanalog', 'hijri'] },
+  qibla:    { t: 'qibla kıble kible kiblat kaaba kabe kâbe mecca mekke makkah compass pusula',
+              p: ['qibla', 'salah'] },
+  hijri:    { t: 'hijri hicri hijriyah islamic calendar hicri takvim kameri ay lunar month',
+              p: ['hijri', 'salah', 'siyam', 'eid'] },
+  newyear:  { t: 'new year newyear yılbaşı yeni yıl nye silvester nochevieja réveillon fireworks havai fişek december 31 aralık',
+              p: ['midnight', 'sparkler', 'twelve', 'meridian'] },
+  countdown:{ t: 'countdown geri sayım timer sayaç days left kalan gün',
+              p: ['midnight', 'sparkler', 'twelve', 'meridian', 'lunar', 'nowruz', 'eid', 'siyam', 'raceday', 'shift', 'fast', 'sleep', 'fajr'] },
+  seasonal: { t: 'holiday holidays seasonal dönemsel tatil special day özel gün celebration kutlama',
+              p: ['midnight', 'sparkler', 'twelve', 'meridian', 'lunar', 'heart', 'nowruz', 'eid', 'siyam'] },
+  heartrate:{ t: 'heart rate nabız hr bpm pulse kalp atışı',
+              p: ['heart', 'zone', 'horizon', 'horizonlite', 'chrono', 'synthwave', 'recovery'] },
+  running:  { t: 'running run koşu runner koşucu training antrenman pace tempo race yarış marathon maraton',
+              p: ['zone', 'marathon', 'raceday', 'triathlon', 'recovery'] },
+  fitness:  { t: 'fitness spor sport activity aktivite steps adım goal hedef',
+              p: ['steps', 'quest', 'zone', 'marathon', 'triathlon', 'horizon', 'horizonlite'] },
+  wellness: { t: 'wellness sağlık iyi yaşam stress stres body battery rest dinlenme recovery toparlanma relax rahatlama',
+              p: ['breathe', 'recovery', 'sleep', 'horizon', 'horizonlite'] },
+  sleep:    { t: 'sleep uyku bedtime yatış night gece sleep score uyku puanı',
+              p: ['sleep', 'recovery'] },
+  outdoor:  { t: 'outdoor doğa hiking yürüyüş trekking mountain dağ adventure macera',
+              p: ['summit', 'topo', 'piste', 'nordic', 'daylight', 'moon', 'horizon', 'stroke'] },
+  altitude: { t: 'altitude irtifa elevation yükseklik barometer barometre pressure basınç storm fırtına',
+              p: ['summit', 'topo', 'piste', 'horizon'] },
+  sky:      { t: 'sun güneş sunrise sunset gün doğumu gün batımı daylight gün ışığı moon ay moon phase ay evresi sky gökyüzü',
+              p: ['horizon', 'horizonlite', 'daylight', 'nowruz', 'moon', 'nordic', 'synthwave', 'salah', 'marrakesh', 'heritage'] },
+  water:    { t: 'water su rowing kürek kayak kano canoe paddle sup swim yüzme dive dalış wind rüzgâr rüzgar',
+              p: ['stroke', 'triathlon', 'diver'] },
+  timezone: { t: 'time zone time zones saat dilimi saat dilimleri utc gmt world time dünya saati travel seyahat dual time iki saat',
+              p: ['worldtime', 'gmt', 'duo', 'meridian', 'pilot'] },
+  analog:   { t: 'analog analogue ibreli akrep yelkovan hands classic klasik',
+              p: ['heritage', 'chrono', 'diver', 'gmt', 'pilot', 'salahanalog'] },
+  minimal:  { t: 'minimal minimalist sade simple basit clean temiz',
+              p: ['mono', 'dot', 'calm', 'clear', 'twelve', 'duo', 'bold', 'word'] },
+  data:     { t: 'data veri full data tam veri info bilgi dashboard many fields çok veri',
+              p: ['horizon', 'horizonlite', 'trader'] },
+  retro:    { t: 'retro vintage nostalji 80s 8-bit digital dijital',
+              p: ['pixel', 'lcd', 'synthwave', 'terminal'] },
+};
+// Ürünün bütün arama metni: ad, kategori, açıklama, kendi sözcükleri ve konuları
+window.SW_TERMS = function (id) {
+  var P = (window.SW_PRODUCTS || []).find(function (x) { return x.id === id; }), out = [];
+  if (P) out.push(P.name, P.id, P.cat.en, P.cat.tr, P.desc.en, P.desc.tr, P.kind === 'app' ? 'app uygulama' : 'watch face kadran', P.price === 'free' ? 'free ücretsiz' : 'pro');
+  out.push((window.SW_KW || {})[id] || '');
+  var T = window.SW_TOPICS || {};
+  for (var k in T) if (T[k].p.indexOf(id) >= 0) out.push(T[k].t);
+  return out.join(' ');
+};

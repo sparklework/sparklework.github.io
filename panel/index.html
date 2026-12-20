@@ -291,7 +291,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js"></script>
+<script src="../products.js?v=1797793494"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -602,7 +602,7 @@ details { color: var(--mute); font-size: 13px; }
   // ---- ürün arama ----
   const norm = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   const SP = window.SW_PRODUCTS || [], KW = window.SW_KW || {};
-  const kwOf = (name) => { const p = SP.find((x) => norm(x.name) === norm(name)); return p ? [p.id, p.cat.en, p.cat.tr, p.desc.en, p.desc.tr, KW[p.id]].join(' ') : ''; };
+  const kwOf = (name) => { const p = SP.find((x) => norm(x.name) === norm(name)); return p ? (window.SW_TERMS ? window.SW_TERMS(p.id) : [p.id, p.cat.en, p.cat.tr, p.desc.en, p.desc.tr, KW[p.id]].join(' ')) : ''; };
   function applyQ() {
     const q = $('pq').value, w = norm(q).split(/\s+/).filter(Boolean);
     const hit = (txt) => { const s = norm(txt); return w.every((x) => s.includes(x)); };
