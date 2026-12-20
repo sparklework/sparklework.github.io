@@ -313,14 +313,14 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section id="devices" style="border-top:1px solid var(--line)"><div class="w">
- <h2 class="rv"><span class="en">Made for Garmin round-screen watches</span><span class="tr">Garmin yuvarlak ekranlı saatler için</span></h2>
+ <h2 class="rv"><span class="en">Made for round and square Garmin watches</span><span class="tr">Yuvarlak ve kare ekranlı Garmin saatleri için</span></h2>
  <div class="stat rv d1">
-  <div id="ndev">69<small><span class="en">watch models</span><span class="tr">saat modeli</span></small></div>
+  <div id="ndev">116<small><span class="en">watch models, by app</span><span class="tr">saat modeli, uygulamaya göre</span></small></div>
   <div>AMOLED<small><span class="en">and MIP screens</span><span class="tr">ve MIP ekranlar</span></small></div>
-  <div>5.0+<small>Connect IQ API</small></div>
+  <div>3.2+<small><span class="en">Connect IQ, older watches too</span><span class="tr">Connect IQ, eski saatler de</span></small></div>
  </div>
  <div class="devs rv d2" id="devs"></div>
- <p class="note rv"><span class="en">Salah Qibla needs a built-in compass; some vívoactive and Venu models may only show the angle.</span><span class="tr">Salah Qibla dahili pusula ister; bazı vívoactive ve Venu modellerinde yalnızca açı görünebilir.</span></p>
+ <p class="note rv"><span class="en">The exact list differs by app and is on each store page. Salah Qibla needs Connect IQ 5 and a built-in compass; some vívoactive and Venu models only show the angle. Instinct 2, 3 Solar and E get a one-colour version of Horizon Lite.</span><span class="tr">Tam liste uygulamaya göre değişir ve her mağaza sayfasında yazar. Salah Qibla Connect IQ 5 ve dahili pusula ister; bazı vívoactive ve Venu modellerinde yalnızca açı görünür. Instinct 2, 3 Solar ve E, Horizon Lite'ın tek renkli sürümünü kullanır.</span></p>
 </div></section>
 
 <section id="privacy" style="border-top:1px solid var(--line)"><div class="w">
@@ -339,7 +339,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="w"><span>© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
 
-<script src="products.js?v=1797795255"></script>
+<script src="products.js?v=1797795756"></script>
 <script>
 {
 document.body.classList.remove('nojs');
@@ -440,11 +440,11 @@ stage.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouch
 paint();load(i+1);bar();tick()})();
 
 /* marquee */
-const fam=['fēnix 7','fēnix 8','fēnix 9','fēnix E','epix Pro','Enduro 3','Enduro 4','Forerunner 165','Forerunner 170','Forerunner 255','Forerunner 265','Forerunner 570','Forerunner 955','Forerunner 965','Forerunner 970','Venu 2','Venu 3','Venu 4','vívoactive 5','vívoactive 6','MARQ','quatix','tactix','D2 Mach','Descent Mk3','Approach S70','Instinct 3 AMOLED'];
+const fam=['fēnix 6','fēnix 7','fēnix 8','fēnix 9','fēnix E','epix Pro','Enduro 3','Enduro 4','Forerunner 165','Forerunner 170','Forerunner 255','Forerunner 265','Forerunner 570','Forerunner 955','Forerunner 965','Forerunner 970','Venu 2','Venu 3','Venu 4','Venu X1','Venu Sq 2','vívoactive 4','vívoactive 5','vívoactive 6','MARQ','quatix','tactix','D2 Mach','Descent Mk3','Approach S70','Instinct 2','Instinct 3'];
 const ms=fam.map(f=>`<span>${f}</span>`).join('');$('mq').innerHTML=ms+ms;
 
 /* device groups */
-const groups=[['fēnix','7 · 7 Pro · 8 · 8 Pro · 8 Solar · 9 · 9 Pro · E'],['epix','Gen 2 · Pro 42 / 47 / 51 mm'],['Forerunner','165 · 170 · 255 · 265 · 570 · 955 · 965 · 970 · 70'],['Venu','2 · 2 Plus · 2S · 3 · 3S · 4'],['vívoactive','5 · 6'],['Enduro','3 · 4'],['MARQ','Gen 2 · Gen 3'],['quatix · tactix','7 · 8'],['D2','Mach 1 · Mach 2 · Air X10'],['Descent','G2 · Mk3'],['Approach','S50 · S70 · S72'],['Instinct','3 AMOLED 45 / 50 mm']];
+const groups=[['fēnix','5 Plus · 6 · 6 Pro · 7 · 7 Pro · 8 · 8 Pro · 8 Solar · 9 · 9 Pro · E'],['epix','Gen 2 · Pro 42 / 47 / 51 mm'],['Forerunner','55 · 70 · 165 · 170 · 245 · 255 · 265 · 570 · 645 M · 745 · 945 · 955 · 965 · 970'],['Venu','Venu · D · 2 · 2 Plus · 2S · 3 · 3S · 4 · X1 (<span class="en">square</span><span class="tr">kare</span>)'],['Venu Sq','Sq Music · Sq 2 · Sq 2 Music (<span class="en">square</span><span class="tr">kare</span>)'],['vívoactive','3 Music · 4 · 4S · 5 · 6'],['Enduro','Enduro · 3 · 4'],['MARQ','Gen 1 · Gen 2 · Gen 3'],['quatix · tactix','7 · 8'],['D2','Air · Air X10 · Mach 1 · Mach 2'],['Descent','Mk2 · Mk2S · Mk3 · G2'],['Approach','S50 · S70 · S72'],['Instinct','2 · 2S · 2X · 3 AMOLED · 3 Solar · E'],['Legacy','Hero · Saga']];
 $('devs').innerHTML=groups.map(g=>`<div class="dv"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('');
 
 /* privacy cards */

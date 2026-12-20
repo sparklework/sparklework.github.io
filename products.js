@@ -152,7 +152,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Sky & faith', tr: 'Gökyüzü & maneviyat' },
     desc: { en: 'The Hijri month around your wrist, with the next notable date', tr: 'Hicri ay bileğinizde, sıradaki önemli güne geri sayımla' },
     img: 'img/w-hijri.webp', page: 'pro.html#hijri' },
-  { id: 'piste', name: 'Piste', kind: 'face', status: 'soon', price: '$2.99', accent: '#5CC8FF',
+  { id: 'piste', name: 'Powder', kind: 'face', status: 'soon', price: '$2.99', accent: '#5CC8FF',
     cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Your ski day: slope from your elevation, vertical and daylight left', tr: 'Kayak gününüz: rakımınızdan çizilen yamaç, iniş ve kalan gün ışığı' },
     img: 'img/w-piste.webp', page: 'pro.html#piste' },
@@ -276,7 +276,7 @@ window.SW_KW = {
   nordic: 'nordic ski kayak cross-country winter kış',
   dot: 'dot nokta minimal matrix',
   hijri: 'hijri hicri calendar takvim islamic islami month ay',
-  piste: 'ski kayak snowboard piste pist slope weather hava',
+  piste: 'ski kayak snowboard powder piste pist slope weather hava',
   trader: 'stock market borsa trading exchange piyasa nyse nasdaq bist open close açılış kapanış',
   fast: 'intermittent fasting aralıklı oruç diet diyet 16:8',
   kyoto: 'japan japonya zen kyoto',
@@ -360,4 +360,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Ufuk", "horizonlite": "Ufuk, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Kayak pisti", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Ufuk", "horizonlite": "Ufuk, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
