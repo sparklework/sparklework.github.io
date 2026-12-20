@@ -197,11 +197,11 @@ window.SW_PRODUCTS = [
     cat: { en: 'Fitness', tr: 'Fitness' },
     desc: { en: 'Your daily step goal as laps, with a weekly streak', tr: 'Günlük adım hedefiniz turlarla, haftalık seriyle' },
     img: 'img/w-steps.webp', page: 'pro.html#steps' },
-  { id: 'horizon', name: 'Horizon', kind: 'face', status: 'soon', price: '$4.99', accent: '#F5C451',
+  { id: 'horizon', name: 'Skywheel', kind: 'face', status: 'soon', price: '$4.99', accent: '#F5C451',
     cat: { en: 'Data', tr: 'Veri' },
     desc: { en: 'Your day under the real sky, with all your data', tr: 'Gününüz gerçek gökyüzünün altında, tüm verilerle' },
     img: 'img/w-horizon.webp', page: 'pro.html#horizon' },
-  { id: 'horizonlite', name: 'Horizon Lite', kind: 'face', status: 'review', price: 'free', accent: '#F5C451',
+  { id: 'horizonlite', name: 'Skywheel Lite', kind: 'face', status: 'review', price: 'free', accent: '#F5C451',
     cat: { en: 'Data', tr: 'Veri' },
     desc: { en: 'Your day under the real sky: sun path and six data', tr: 'Gününüz gerçek gökyüzünün altında: güneş yolu ve altı veri' },
     img: 'img/w-horizonlite.webp',
@@ -287,8 +287,8 @@ window.SW_KW = {
   twelve: 'twelve on iki beads boncuk minimal',
   marathon: 'marathon maraton running koşu weekly distance haftalık mesafe',
   steps: 'steps adım walking yürüyüş goal hedef',
-  horizon: 'horizon ufuk full data tam veri sun moon güneş ay body battery steps adım heart rate nabız',
-  horizonlite: 'horizon ufuk free ücretsiz data veri sun moon güneş ay body battery steps adım sunrise sunset gün doğumu full lite',
+  horizon: 'skywheel horizon ufuk gök çarkı full data tam veri sun moon güneş ay body battery steps adım heart rate nabız',
+  horizonlite: 'skywheel horizon ufuk gök çarkı free ücretsiz data veri sun moon güneş ay body battery steps adım sunrise sunset gün doğumu full lite',
   clear: 'clear sade elegant zarif minimal calendar takvim big numbers large font high contrast büyük yazı',
   fajr: 'fajr sabah namazı prayer namaz dawn şafak',
   duo: 'duo two time zones iki saat dilimi dual',
@@ -360,4 +360,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Ufuk", "horizonlite": "Ufuk, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
