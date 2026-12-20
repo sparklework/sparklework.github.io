@@ -101,6 +101,11 @@ button, input { font: inherit; }
 .rev:last-child { border-bottom: 0; }
 .rev p { margin: 4px 0 0; }
 .stars { color: var(--warn); letter-spacing: 1px; }
+a.tile.link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+a.tile.link:hover, a.tile.link:focus-visible { border-color: var(--acc); }
+#movesCard { scroll-margin-top: 16px; }
+tfoot td { font-weight: 600; border-top: 1px solid rgba(255,255,255,.18); }
+html { scroll-behavior: smooth; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; color: var(--mute); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -149,7 +154,7 @@ details { color: var(--mute); font-size: 13px; }
   </header>
 
   <section class="tiles">
-    <div class="card tile" style="--c:var(--acc)"><div class="label">Toplam indirme</div><div class="big skel" id="kDl">0</div><div class="sub">Son 7 gün <b id="kChg">—</b></div><svg class="spark" id="spark" aria-hidden="true"></svg></div>
+    <a class="card tile link" href="#movesCard" style="--c:var(--acc)" title="Ürün başına indirmeler"><div class="label">Toplam indirme ›</div><div class="big skel" id="kDl">0</div><div class="sub">Son 7 gün <b id="kChg">—</b></div><svg class="spark" id="spark" aria-hidden="true"></svg></a>
     <div class="card tile" style="--c:var(--ok)"><div class="label">Yayında</div><div class="big skel" id="kLive">0</div><div class="sub"><b id="kAll">—</b> üründen · <b id="kWait">—</b> onay bekliyor</div></div>
     <div class="card tile" style="--c:var(--warn)"><div class="label">Ortalama puan</div><div class="big skel" id="kRate">0</div><div class="sub"><b id="kRated">—</b> üründe puan · hedef 4,5+</div></div>
     <div class="card tile" style="--c:var(--blue)"><div class="label">Yorum</div><div class="big skel" id="kRev">0</div><div class="sub" id="kRevSub">48 saatte cevapla</div></div>
@@ -169,7 +174,7 @@ details { color: var(--mute); font-size: 13px; }
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="movesCard">
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ne indirildi?</h2><span class="mute">Ürün başına artış · en son artan üstte</span></div>
     <div id="moves"></div>
   </section>
@@ -472,6 +477,11 @@ details { color: var(--mute); font-size: 13px; }
       [[signed(o.day), o.day > 0], [signed(o.week), o.week > 0], [nf.format(o.total), false], [o.up ? fmtD(o.up) : '—', false]].forEach(([x, up]) => {
         const c = tr.insertCell(); c.className = 'r' + (up ? ' up' : ''); c.textContent = x;
       });
+    });
+    const sum = (k) => out.reduce((a, o) => a + (o[k] || 0), 0);
+    const ft = t.createTFoot().insertRow();
+    [['Toplam', ''], [signed(sum('day')), 'r'], [signed(sum('week')), 'r'], [nf.format(sum('total')), 'r'], ['', 'r']].forEach(([x, c]) => {
+      const td = ft.insertCell(); td.className = c; td.textContent = x;
     });
     box.append(t);
     box.append(el('p', 'mute', 'Garmin indirme sayısını ürün başına kademeli verir; küçük artışlar birkaç gün gecikmeli görünebilir.'));
