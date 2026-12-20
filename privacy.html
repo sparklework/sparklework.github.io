@@ -35,6 +35,19 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
 h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .faces{display:grid;gap:22px}
+/* arama */
+.srch{position:relative;max-width:520px;margin:0 0 22px}
+.srch input{width:100%;height:48px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--ink);font:500 16px Figtree,sans-serif;padding:0 46px 0 48px;outline:none;transition:border-color .25s}
+.srch input:focus{border-color:var(--or)}
+.srch input::placeholder{color:var(--mut)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch svg{position:absolute;left:17px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.srch .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.srch .x:hover{color:var(--ink);background:#ffffff10}
+.srch kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 12px Figtree,sans-serif;color:var(--mut);border:1px solid #2a3138;border-radius:6px;padding:1px 7px}
+.srch.has kbd,.srch:not(.has) .x{display:none}
+.nores{color:var(--mut)}
+.nores button{background:none;border:0;color:var(--or);font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .f{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:28px;align-items:center;background:linear-gradient(180deg,#11161b,#0b0e12);border:1px solid var(--line);border-radius:24px;padding:22px 28px;scroll-margin-top:90px;position:relative;overflow:hidden}
 .f:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-60px;top:-40px;background:var(--a);filter:blur(80px);opacity:.22}
 .f img{width:100%;height:auto;position:relative}
@@ -80,7 +93,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  <h3><span class="en">Data the apps use on your watch</span><span class="tr">Uygulamaların saatinizde kullandığı veriler</span></h3>
  <p><span class="en">Depending on the face and the permissions Garmin shows you before installing, our apps read location (prayer, sunrise and sunset times, Qibla), heart rate, steps, Body Battery, stress, barometer and similar sensor history, and profile values such as heart rate zones. They use these only to draw what you see. The calculations run on the watch. Settings and the last known location are stored on the watch, and the data is not sent to us.</span><span class="tr">Kadrana ve Garmin'in yüklemeden önce gösterdiği izinlere göre uygulamalarımız konumu (namaz, gün doğumu ve batımı vakitleri, kıble), nabız, adım, Body Battery, stres, barometre gibi sensör geçmişini ve nabız bölgeleri gibi profil değerlerini okur. Bunlar yalnızca ekranda gördüğünüzü çizmek için kullanılır. Hesaplar saatte yapılır. Ayarlar ve son bilinen konum saatte saklanır; veriler bize gönderilmez.</span></p>
  <h3><span class="en">Pro purchases</span><span class="tr">Pro satın alma</span></h3>
- <p><span class="en">Pro purchases are not open yet. When they open, the face will send an anonymous watch identifier to our licence service (WearCheckout) to check whether Pro was bought for that watch. Payment is handled by Polar (polar.sh) as merchant of record: Polar receives your e-mail address and payment details, and shares order details such as your e-mail address and country with us so that we can help with the purchase or a refund. We never see your card number.</span><span class="tr">Pro satın alma henüz açılmadı. Açıldığında kadran, Pro'nun o saat için alınıp alınmadığını öğrenmek üzere lisans hizmetimize (WearCheckout) anonim bir saat kimliği gönderecek. Ödemeyi satıcı kaydı olarak Polar (polar.sh) işler: e-posta adresinizi ve ödeme bilgilerinizi Polar alır; satın alma ya da iadede yardımcı olabilmemiz için e-posta adresiniz ve ülkeniz gibi sipariş bilgilerini bizimle paylaşır. Kart numaranızı hiçbir zaman görmeyiz.</span></p>
+ <p><span class="en">Pro purchases are not open yet. When they open, the face will send an anonymous watch identifier to our licence service (WearCheckout) to check whether Pro was bought for that watch. Payment is handled by Polar (polar.sh) as merchant of record: Polar receives your e-mail address and payment details, and shares order details such as your e-mail address and country with us so that we can help with the purchase or a refund. We never see your card number.</span><span class="tr">Pro satın alma henüz açılmadı. Açıldığında kadran, Pro'nun o saat için alınıp alınmadığını öğrenmek üzere lisans hizmetimize (WearCheckout) anonim bir saat kimliği gönderecek. Ödemeyi kayıtlı satıcı olarak Polar (polar.sh) işler: e-posta adresinizi ve ödeme bilgilerinizi Polar alır; satın alma ya da iadede yardımcı olabilmemiz için e-posta adresiniz ve ülkeniz gibi sipariş bilgilerini bizimle paylaşır. Kart numaranızı hiçbir zaman görmeyiz.</span></p>
  <h3><span class="en">This website</span><span class="tr">Bu site</span></h3>
  <p><span class="en">We use no analytics and no advertising cookies. Your language choice is saved in your own browser. The site is hosted on GitHub Pages and loads its typeface from Google Fonts, so GitHub and Google receive your IP address as part of serving the page.</span><span class="tr">Analiz aracı ve reklam çerezi kullanmıyoruz. Dil seçiminiz kendi tarayıcınızda saklanır. Site GitHub Pages üzerinde barınır ve yazı tipini Google Fonts'tan yükler; bu yüzden sayfa sunulurken IP adresinizi GitHub ve Google alır.</span></p>
  <h3><span class="en">When you write to us</span><span class="tr">Bize yazdığınızda</span></h3>
@@ -93,7 +106,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 <footer><div class="w">© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></div></footer>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
-const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
+const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
+ const q=document.getElementById('q');q.placeholder=l==='tr'?'Kadran ara: ad ya da işlev (koşu, uyku, borsa…)':'Search faces: name or feature (running, sleep, stocks…)';q.setAttribute('aria-label',l==='tr'?'Kadran ara':'Search watch faces')};
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
@@ -102,6 +116,21 @@ tb.setAttribute('aria-label',h.lang==='tr'?'Başa dön':'Back to top');
 const onTop=()=>{const max=h.scrollHeight-h.clientHeight,y=h.scrollTop;tb.classList.toggle('on',y>600);tbp.style.strokeDashoffset=(150.8*(1-(max>0?y/max:0))).toFixed(1)};
 addEventListener('scroll',onTop,{passive:true});onTop();
 tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+// arama: kart metni (iki dil) + products.js arama sözcükleri; Türkçe harfler ve aksanlar fark etmez
+const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const KW=window.SW_KW||{},arts=[...document.querySelectorAll('.faces .f')];
+arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(KW[a.id]||'')));
+const qi=document.getElementById('q'),sr=document.getElementById('srch'),nr=document.getElementById('nores');
+const setQ=v=>{if(qi.value!==v)qi.value=v;const w=norm(v).split(/\s+/).filter(Boolean);let n=0;
+ arts.forEach(a=>{const ok=w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});
+ nr.hidden=n>0;sr.classList.toggle('has',!!v);
+ const u=new URL(location.href);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)};
+qi.addEventListener('input',()=>setQ(qi.value));
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'){setQ('');qi.blur()}});
+document.getElementById('qx').onclick=()=>{setQ('');qi.focus()};
+document.getElementById('qreset').onclick=()=>{setQ('');qi.focus()};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus();qi.select();qi.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}});
+const q0=new URLSearchParams(location.search).get('q');if(q0){setQ(q0);document.getElementById('faces').scrollIntoView()}
 </script>
 </body>
 </html>

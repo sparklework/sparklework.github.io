@@ -470,7 +470,7 @@ details { color: var(--mute); font-size: 13px; }
 
   function goals(dl, revCount, rating, qty) {
     const now = Date.now(), left = Math.max(0, Math.ceil((END - now) / DAY)), pass = Math.min(1, Math.max(0, (now - START) / (END - START)));
-    $('goalLeft').textContent = `Bitiş 18.03.2027 · ${left} gün kaldı · sürenin %${Math.round(pass * 100)}'i geçti`;
+    $('goalLeft').textContent = `Bitiş 18.03.2027 · ${left} gün kaldı · geçen süre %${Math.round(pass * 100)}`;
     const box = $('goals'); box.replaceChildren();
     [
       { n: 'İndirme (Lite hedefi 10 bin)', v: dl, g: 10000, f: nf.format(dl) + ' / 10.000', c: 'var(--acc)' },

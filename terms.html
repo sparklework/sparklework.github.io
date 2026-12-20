@@ -35,6 +35,19 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
 h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .faces{display:grid;gap:22px}
+/* arama */
+.srch{position:relative;max-width:520px;margin:0 0 22px}
+.srch input{width:100%;height:48px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--ink);font:500 16px Figtree,sans-serif;padding:0 46px 0 48px;outline:none;transition:border-color .25s}
+.srch input:focus{border-color:var(--or)}
+.srch input::placeholder{color:var(--mut)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch svg{position:absolute;left:17px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.srch .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.srch .x:hover{color:var(--ink);background:#ffffff10}
+.srch kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 12px Figtree,sans-serif;color:var(--mut);border:1px solid #2a3138;border-radius:6px;padding:1px 7px}
+.srch.has kbd,.srch:not(.has) .x{display:none}
+.nores{color:var(--mut)}
+.nores button{background:none;border:0;color:var(--or);font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .f{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:28px;align-items:center;background:linear-gradient(180deg,#11161b,#0b0e12);border:1px solid var(--line);border-radius:24px;padding:22px 28px;scroll-margin-top:90px;position:relative;overflow:hidden}
 .f:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-60px;top:-40px;background:var(--a);filter:blur(80px);opacity:.22}
 .f img{width:100%;height:auto;position:relative}
@@ -78,20 +91,21 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  <h3><span class="en">The apps</span><span class="tr">Uygulamalar</span></h3>
  <p><span class="en">You may use our apps on your own Garmin watches for personal use. Please do not copy, resell or redistribute them or their artwork.</span><span class="tr">Uygulamalarımızı kendi Garmin saatlerinizde kişisel amaçla kullanabilirsiniz. Lütfen uygulamaları ya da görsellerini kopyalamayın, satmayın, yeniden dağıtmayın.</span></p>
  <h3><span class="en">Free and Pro</span><span class="tr">Ücretsiz ve Pro</span></h3>
- <p><span class="en">Free apps and the free core of Pro faces cost nothing. Pro is a one-time purchase, not a subscription, and is a personal licence for one watch. Prices are shown before you pay. Polar (polar.sh) is the merchant of record for the sale.</span><span class="tr">Ücretsiz uygulamalar ve Pro kadranların ücretsiz çekirdeği için bir şey ödemezsiniz. Pro, abonelik değil tek seferlik satın almadır ve tek saat için kişisel lisanstır. Fiyat ödemeden önce gösterilir. Satışın satıcı kaydı Polar'dır (polar.sh).</span></p>
+ <p><span class="en">Free apps and the free core of Pro faces cost nothing. Pro is a one-time purchase, not a subscription, and is a personal licence for one watch. Prices are shown before you pay. Polar (polar.sh) is the merchant of record for the sale.</span><span class="tr">Ücretsiz uygulamalar ve Pro kadranların ücretsiz çekirdeği için bir şey ödemezsiniz. Pro, abonelik değil tek seferlik satın almadır ve tek saat için kişisel lisanstır. Fiyat ödemeden önce gösterilir. Satışta kayıtlı satıcı Polar'dır (polar.sh).</span></p>
  <h3><span class="en">What not to rely on</span><span class="tr">Neye güvenmemelisiniz</span></h3>
  <p><span class="en">Heart rate, stress, sleep and similar values come from the watch and are for general information, not medical advice. Prayer times, Qibla, Hijri dates and sun and moon times are calculated estimates; follow your local official timetable. Altitude, pressure, wind and time-zone displays are not for flight, marine or mountain navigation or for emergencies.</span><span class="tr">Nabız, stres, uyku ve benzeri değerler saatten gelir; genel bilgi içindir, tıbbi tavsiye değildir. Namaz vakitleri, kıble, hicri tarih, güneş ve ay saatleri hesaplanmış tahminlerdir; yerel resmî takvimi esas alın. İrtifa, basınç, rüzgâr ve saat dilimi göstergeleri uçuş, denizcilik ya da dağcılıkta yön bulmak veya acil durumlar için değildir.</span></p>
  <h3><span class="en">As they are</span><span class="tr">Olduğu gibi</span></h3>
  <p><span class="en">We work to keep the apps correct and running, but we provide them as they are and cannot promise that they will be free of errors or work on every future watch or software version. Nothing here limits rights that the law does not allow to be limited.</span><span class="tr">Uygulamaların doğru ve çalışır kalması için uğraşırız; yine de olduğu gibi sunulurlar, hatasız olacaklarına ya da gelecekteki her saat ve yazılım sürümünde çalışacaklarına söz veremeyiz. Buradaki hiçbir madde, yasanın sınırlanmasına izin vermediği haklarınızı sınırlamaz.</span></p>
  <h3><span class="en">Trademarks</span><span class="tr">Ticari markalar</span></h3>
- <p><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd. Sparklework is not affiliated with Garmin or with any religious authority.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'nin ticari markalarıdır. Sparklework, Garmin'e ya da herhangi bir dinî kuruma bağlı değildir.</span></p>
+ <p><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd. Sparklework is not affiliated with Garmin or with any religious authority.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır. Sparklework, Garmin'e ya da herhangi bir dinî kuruma bağlı değildir.</span></p>
  <p style="color:var(--mut)"><span class="en">Last updated: 16 December 2026</span><span class="tr">Son güncelleme: 16 Aralık 2026</span></p>
  <p><a class="cta" href="mailto:sparklework.studio@gmail.com?subject=Sparklework%20support"><span class="en">Contact Support</span><span class="tr">Desteğe yaz</span></a></p>
 </div></section>
 <footer><div class="w">© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></div></footer>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
-const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
+const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
+ const q=document.getElementById('q');q.placeholder=l==='tr'?'Kadran ara: ad ya da işlev (koşu, uyku, borsa…)':'Search faces: name or feature (running, sleep, stocks…)';q.setAttribute('aria-label',l==='tr'?'Kadran ara':'Search watch faces')};
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
@@ -100,6 +114,21 @@ tb.setAttribute('aria-label',h.lang==='tr'?'Başa dön':'Back to top');
 const onTop=()=>{const max=h.scrollHeight-h.clientHeight,y=h.scrollTop;tb.classList.toggle('on',y>600);tbp.style.strokeDashoffset=(150.8*(1-(max>0?y/max:0))).toFixed(1)};
 addEventListener('scroll',onTop,{passive:true});onTop();
 tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+// arama: kart metni (iki dil) + products.js arama sözcükleri; Türkçe harfler ve aksanlar fark etmez
+const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const KW=window.SW_KW||{},arts=[...document.querySelectorAll('.faces .f')];
+arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(KW[a.id]||'')));
+const qi=document.getElementById('q'),sr=document.getElementById('srch'),nr=document.getElementById('nores');
+const setQ=v=>{if(qi.value!==v)qi.value=v;const w=norm(v).split(/\s+/).filter(Boolean);let n=0;
+ arts.forEach(a=>{const ok=w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});
+ nr.hidden=n>0;sr.classList.toggle('has',!!v);
+ const u=new URL(location.href);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)};
+qi.addEventListener('input',()=>setQ(qi.value));
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'){setQ('');qi.blur()}});
+document.getElementById('qx').onclick=()=>{setQ('');qi.focus()};
+document.getElementById('qreset').onclick=()=>{setQ('');qi.focus()};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus();qi.select();qi.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}});
+const q0=new URLSearchParams(location.search).get('q');if(q0){setQ(q0);document.getElementById('faces').scrollIntoView()}
 </script>
 </body>
 </html>
