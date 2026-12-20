@@ -35,6 +35,19 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
 h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .faces{display:grid;gap:22px}
+/* arama */
+.srch{position:relative;max-width:520px;margin:0 0 22px}
+.srch input{width:100%;height:48px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--ink);font:500 16px Figtree,sans-serif;padding:0 46px 0 48px;outline:none;transition:border-color .25s}
+.srch input:focus{border-color:var(--or)}
+.srch input::placeholder{color:var(--mut)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch svg{position:absolute;left:17px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.srch .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.srch .x:hover{color:var(--ink);background:#ffffff10}
+.srch kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 12px Figtree,sans-serif;color:var(--mut);border:1px solid #2a3138;border-radius:6px;padding:1px 7px}
+.srch.has kbd,.srch:not(.has) .x{display:none}
+.nores{color:var(--mut)}
+.nores button{background:none;border:0;color:var(--or);font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .f{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:28px;align-items:center;background:linear-gradient(180deg,#11161b,#0b0e12);border:1px solid var(--line);border-radius:24px;padding:22px 28px;scroll-margin-top:90px;position:relative;overflow:hidden}
 .f:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-60px;top:-40px;background:var(--a);filter:blur(80px);opacity:.22}
 .f img{width:100%;height:auto;position:relative}
@@ -82,6 +95,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  <h2><span class="en">The faces</span><span class="tr">Kadranlar</span></h2>
  <p class="lead" style="margin:-8px 0 24px"><span class="en">Coming soon to the Garmin Connect IQ Store.</span><span class="tr">Yakında Garmin Connect IQ Store'da.</span></p>
  <p class="lead" style="margin:-12px 0 24px"><span class="en">Every Pro face also includes: 38 data fields (smart field, sleep score, VO2 max, race predictor, calendar, second time zone, countdown), 10 ready-made colour looks, 40 named colours or your own hex code, clock fonts, night colours, status icons and battery saver. Settings work from the phone and on the watch.</span><span class="tr">Her Pro kadranda ayrıca: 38 veri (akıllı alan, uyku skoru, VO2 maks, yarış tahmini, takvim, ikinci saat dilimi, geri sayım), 10 hazır renk görünümü, 40 adlı renk ya da kendi hex kodunuz, saat yazı tipleri, gece renkleri, durum ikonları ve pil tasarrufu. Ayarlar telefondan da saatten de yapılır.</span></p>
+ <div class="srch" id="srch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search watch faces"><kbd aria-hidden="true">/</kbd><button class="x" id="qx" type="button" aria-label="Clear">×</button></div>
+ <p class="nores" id="nores" hidden><span class="en">No watch face matches.</span><span class="tr">Eşleşen kadran yok.</span> <button type="button" id="qreset"><span class="en">Show all</span><span class="tr">Hepsini göster</span></button></p>
  <div class="faces">
 
  <article class="f" id="istanbul" style="--a:#E05A4F"><img src="img/w-istanbul.webp" alt="İstanbul watch face" width="682" height="900" loading="lazy"><div>
@@ -389,9 +404,11 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.github.io</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'nin ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
+<script src="products.js"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
-const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
+const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
+ const q=document.getElementById('q');q.placeholder=l==='tr'?'Kadran ara: ad ya da işlev (koşu, uyku, borsa…)':'Search faces: name or feature (running, sleep, stocks…)';q.setAttribute('aria-label',l==='tr'?'Kadran ara':'Search watch faces')};
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
@@ -400,6 +417,21 @@ tb.setAttribute('aria-label',h.lang==='tr'?'Başa dön':'Back to top');
 const onTop=()=>{const max=h.scrollHeight-h.clientHeight,y=h.scrollTop;tb.classList.toggle('on',y>600);tbp.style.strokeDashoffset=(150.8*(1-(max>0?y/max:0))).toFixed(1)};
 addEventListener('scroll',onTop,{passive:true});onTop();
 tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+// arama: kart metni (iki dil) + products.js arama sözcükleri; Türkçe harfler ve aksanlar fark etmez
+const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const KW=window.SW_KW||{},arts=[...document.querySelectorAll('.faces .f')];
+arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(KW[a.id]||'')));
+const qi=document.getElementById('q'),sr=document.getElementById('srch'),nr=document.getElementById('nores');
+const setQ=v=>{if(qi.value!==v)qi.value=v;const w=norm(v).split(/\s+/).filter(Boolean);let n=0;
+ arts.forEach(a=>{const ok=w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});
+ nr.hidden=n>0;sr.classList.toggle('has',!!v);
+ const u=new URL(location.href);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)};
+qi.addEventListener('input',()=>setQ(qi.value));
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'){setQ('');qi.blur()}});
+document.getElementById('qx').onclick=()=>{setQ('');qi.focus()};
+document.getElementById('qreset').onclick=()=>{setQ('');qi.focus()};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus();qi.select();qi.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}});
+const q0=new URLSearchParams(location.search).get('q');if(q0){setQ(q0);document.getElementById('faces').scrollIntoView()}
 </script>
 </body>
 </html>

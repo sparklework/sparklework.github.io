@@ -159,6 +159,19 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* catalog */
 #catalog h2{font-size:clamp(34px,4.4vw,56px);margin:0 0 18px}
+/* arama */
+.srch{position:relative;max-width:520px;margin:0 0 16px}
+.srch input{width:100%;height:48px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--ink);font:500 16px Figtree,sans-serif;padding:0 46px 0 48px;outline:none;transition:border-color .25s}
+.srch input:focus{border-color:var(--or)}
+.srch input::placeholder{color:var(--mut)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch svg{position:absolute;left:17px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.srch .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.srch .x:hover{color:var(--ink);background:#ffffff10}
+.srch kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 12px Figtree,sans-serif;color:var(--mut);border:1px solid #2a3138;border-radius:6px;padding:1px 7px}
+.srch.has kbd,.srch:not(.has) .x{display:none}
+.nores{color:var(--mut);margin:-10px 0 34px}
+.nores button{background:none;border:0;color:var(--or);font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 .chip{background:transparent;border:1px solid #2a3138;color:var(--soft);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 18px;height:40px;cursor:pointer;transition:border-color .25s,color .25s}
 .chip:hover,.chip.on{border-color:var(--or);color:var(--ink)}
@@ -227,8 +240,10 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="catalog"><div class="w">
  <p class="tag rv"><span class="en">Watch faces &amp; apps</span><span class="tr">Kadranlar ve uygulamalar</span></p>
  <h2 class="rv d1"><span class="en">The Sparklework collection</span><span class="tr">Sparklework koleksiyonu</span></h2>
+ <div class="srch rv d1" id="srch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search watch faces"><kbd aria-hidden="true">/</kbd><button class="x" id="qx" type="button" aria-label="Clear">×</button></div>
  <div class="chips rv d1" id="cchips"></div>
  <div class="grid" id="cgrid"></div>
+ <p class="nores" id="nores" hidden><span class="en">No watch face matches.</span><span class="tr">Eşleşen kadran yok.</span> <button type="button" id="qreset"><span class="en">Show all</span><span class="tr">Hepsini göster</span></button></p>
  <div class="btns rv" style="justify-content:center"><a class="btn o" id="devlink" href="#" target="_blank" rel="noopener"><span class="en">All Sparklework apps on Connect IQ Store</span><span class="tr">Connect IQ Store'daki tüm Sparklework uygulamaları</span></a></div>
 </div></section>
 
@@ -316,7 +331,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* language */
 const root=document.documentElement,lb=$('lang');
-const setL=l=>{root.lang=l;lb.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}};
+const setL=l=>{root.lang=l;lb.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
+ const q=document.getElementById('q');if(q){q.placeholder=l==='tr'?'Kadran ara: ad ya da işlev (namaz, koşu, irtifa…)':'Search faces: name or feature (prayer, running, altitude…)';q.setAttribute('aria-label',l==='tr'?'Kadran ara':'Search watch faces')}};
 let sv=null;try{sv=localStorage.getItem('lang')}catch(e){}
 setL(sv||((navigator.language||'').startsWith('tr')?'tr':'en'));
 lb.onclick=()=>setL(root.lang==='en'?'tr':'en');
@@ -333,6 +349,10 @@ const L={face:{en:'Watch face',tr:'Kadran'},app:{en:'App',tr:'Uygulama'}};
 const S={live:{en:'Connect IQ Store',tr:'Connect IQ Store'},review:{en:'In review',tr:'İncelemede'},soon:{en:'Coming soon',tr:'Yakında'}};
 const sp=o=>`<span class="en">${o.en}</span><span class="tr">${o.tr}</span>`;
 const cats=[];P.forEach(p=>{if(!cats.some(c=>c.en===p.cat.en))cats.push(p.cat)});
+// arama: büyük/küçük harf, Türkçe harfler ve aksanlar fark etmez (İ/ı, â, ş…)
+const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const KW=window.SW_KW||{};
+const hay=p=>norm([p.name,p.id,p.cat.en,p.cat.tr,p.desc.en,p.desc.tr,L[p.kind].en,L[p.kind].tr,p.price==='free'?'free ücretsiz':'pro',KW[p.id]].join(' '));
 const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);const tag=href?'a':'div';
  const ext=href&&href.startsWith('http')?' target="_blank" rel="noopener"':'';
  return `<${tag} class="pc rv ${p.status}" data-cat="${p.cat.en}" data-pr="${p.price==='free'?'free':'pro'}" style="--a:${p.accent}"${href?` href="${href}"`:''}${ext}>
@@ -340,14 +360,29 @@ const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);cons
  <div class="bd"><span class="k">${sp(L[p.kind])} · ${sp(p.cat)}</span><h3>${p.name}</h3><p>${sp(p.desc)}</p>
  <span class="st">${sp(S[p.status])}${p.price==='free'?' · '+sp({en:'Free',tr:'Ücretsiz'}):p.price?' · '+sp({en:'Free + Pro '+p.price,tr:'Ücretsiz + Pro '+p.price}):''}</span></div></${tag}>`};
 $('cgrid').innerHTML=P.map(card).join('');
+document.querySelectorAll('#cgrid .pc').forEach((c,i)=>c.dataset.s=hay(P[i]));
 const chips=$('cchips');
 const PR=[{k:'free',en:'Free',tr:'Ücretsiz'},{k:'pro',en:'Pro',tr:'Pro'}];
 chips.innerHTML=`<button class="chip on" data-all="1">${sp({en:'All',tr:'Tümü'})}</button>`+PR.map(c=>`<button class="chip pr" data-p="${c.k}">${sp(c)}</button>`).join('')+'<span class="sep" aria-hidden="true"></span>'+cats.map(c=>`<button class="chip" data-c="${c.en}">${sp(c)}</button>`).join('');
-const fl={p:'',c:''};
+const fl={p:'',c:'',q:''};
+const apply=()=>{const words=norm(fl.q).split(/\s+/).filter(Boolean);let n=0;
+ document.querySelectorAll('#cgrid .pc').forEach(c=>{const ok=(!fl.p||c.dataset.pr===fl.p)&&(!fl.c||c.dataset.cat===fl.c)&&words.every(w=>c.dataset.s.includes(w));
+  c.style.display=ok?'':'none';if(ok){n++;c.classList.add('in')}});
+ $('nores').hidden=n>0;$('srch').classList.toggle('has',!!fl.q)};
 chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
  if(b.dataset.all){fl.p='';fl.c=''}else if(b.dataset.p!=null){fl.p=fl.p===b.dataset.p?'':b.dataset.p}else{fl.c=fl.c===b.dataset.c?'':b.dataset.c}
  chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.all?!fl.p&&!fl.c:x.dataset.p!=null?x.dataset.p===fl.p:x.dataset.c===fl.c));
- document.querySelectorAll('#cgrid .pc').forEach(c=>c.style.display=(!fl.p||c.dataset.pr===fl.p)&&(!fl.c||c.dataset.cat===fl.c)?'':'none')};
+ apply()};
+// arama kutusu: yazdıkça süzer; ?q= adresi paylaşılabilir; "/" ile odak, Esc temizler
+const qi=$('q');
+const setQ=(v,push)=>{fl.q=v;if(qi.value!==v)qi.value=v;apply();
+ const u=new URL(location.href);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)};
+qi.addEventListener('input',()=>setQ(qi.value));
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'){setQ('');qi.blur()}if(e.key==='Enter'){const f=[...document.querySelectorAll('#cgrid .pc')].find(c=>c.style.display!=='none');if(f&&f.href){e.preventDefault();f.focus()}}});
+$('qx').onclick=()=>{setQ('');qi.focus()};
+$('qreset').onclick=()=>{fl.p='';fl.c='';chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',!!x.dataset.all));setQ('');qi.focus()};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus();qi.select();qi.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}});
+const q0=new URLSearchParams(location.search).get('q');if(q0){setQ(q0);setTimeout(()=>$('catalog').scrollIntoView(),0)}
 document.querySelectorAll('[data-buy]').forEach(el=>{const p=P.find(x=>x.id===el.dataset.buy);if(p&&p.status==='live'&&p.store){
  const a=document.createElement('a');a.className=el.className;a.href=p.store;a.target='_blank';a.rel='noopener';a.innerHTML=sp({en:'Get it on Connect IQ Store',tr:"Connect IQ Store'dan yükle"});el.replaceWith(a)}});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));

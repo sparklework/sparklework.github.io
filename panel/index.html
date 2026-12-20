@@ -151,6 +151,16 @@ body.show-money .money .m-x { display: none; }
 .eye:focus-visible { outline: 2px solid var(--acc); }
 .eye svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 body.show-money .eye .slash { display: none; }
+/* ürün arama: tabloyu ve ürün kartlarını süzer */
+.psrch { position: relative; }
+.psrch input { width: 100%; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 0 40px 0 42px; font-size: 15px; outline: none; }
+.psrch input:focus { border-color: var(--acc); }
+.psrch input::-webkit-search-cancel-button { display: none; }
+.psrch svg { position: absolute; left: 15px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.psrch .x { all: unset; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; color: var(--mute); cursor: pointer; font-size: 18px; }
+.psrch .x:hover { color: var(--fg); background: rgba(255,255,255,.06); }
+.psrch:not(.has) .x { display: none; }
+.psrch .cnt { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--mute); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; color: var(--mute); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -219,6 +229,8 @@ details { color: var(--mute); font-size: 13px; }
     </div>
   </section>
 
+  <div class="psrch" id="psrch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="pq" type="search" autocomplete="off" spellcheck="false" placeholder="Ürün ara: ad, kategori ya da işlev (namaz, koşu, yılbaşı…)" aria-label="Ürün ara"><span class="cnt" id="pqn"></span><button class="x" id="pqx" type="button" aria-label="Aramayı temizle">×</button></div>
+
   <section class="card" id="movesCard">
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ne indirildi?</h2><span class="mute">Ürün başına artış · başlığa tıklayınca sıralanır · ada tıklayınca mağaza sayfası</span></div>
     <div id="moves"></div>
@@ -279,6 +291,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
+<script src="../products.js"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -394,7 +407,8 @@ details { color: var(--mute); font-size: 13px; }
     const dayMoves = dayDiff(hist, totals.length > 1 ? totals.at(-2).d : null, last && last.d);
     if (dayMoves.length) lede.append(' Son gün: ', b(dayMoves.map(([n, v]) => n + ' ' + signed(v)).join(', ')), '.');
 
-    spark(totals); chart(totals, hist); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
+    spark(totals); chart(totals, hist);
+    queueMicrotask(applyQ); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
   }
 
   // iki gün arasında artan ürünler: [[ad, fark], …] (büyükten küçüğe)
@@ -475,7 +489,7 @@ details { color: var(--mute); font-size: 13px; }
     const box = $('products'); box.replaceChildren();
     prods.slice().sort((a, b) => (b.dl || 0) - (a.dl || 0) || String(a.Ad).localeCompare(String(b.Ad), 'tr')).forEach((p) => {
       const link = p['Mağaza linki'];
-      const card = el(/^https:\/\//.test(link || '') ? 'a' : 'div', 'prod');
+      const card = el(/^https:\/\//.test(link || '') ? 'a' : 'div', 'prod'); card.dataset.name = p.Ad;
       if (card.tagName === 'A') { card.href = link; card.target = '_blank'; card.rel = 'noopener noreferrer'; }
       const im = el('div', 'prod-img'), img = el('img'); img.src = thumb(p.Ad); img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); im.append(img);
       const body = el('div', 'prod-b'), n = el('div', 'prod-n');
@@ -542,7 +556,7 @@ details { color: var(--mute); font-size: 13px; }
       for (let i = 1; i < s.length; i++) if (s[i].v > s[i - 1].v) up = s[i].d;
       const day = s.length > 1 ? lastP.v - s.at(-2).v : null;
       let base = s[0]; for (const q of s) if (lastP && q.t <= lastP.t - 7 * DAY) base = q;
-      return { name: p.Ad, link: p['Mağaza linki'], total: p.dl || 0, day, week: lastP ? lastP.v - base.v : null, up };
+      return { name: p.Ad, cat: p.Kategori, link: p['Mağaza linki'], total: p.dl || 0, day, week: lastP ? lastP.v - base.v : null, up };
     }).filter((o) => o.total > 0);
     if (!out.length) { box.append(el('p', 'mute', 'Henüz indirme yok.')); return; }
     // sütun başlığına tıklayınca sıralanır (seçim bu oturumda kalır)
@@ -558,12 +572,13 @@ details { color: var(--mute); font-size: 13px; }
     COLS.forEach(([k, x, c]) => {
       const th = el('th', c), bt = el('button', null, x); bt.type = 'button';
       if (srt.k === k) th.setAttribute('aria-sort', srt.dir > 0 ? 'ascending' : 'descending');
-      bt.onclick = () => { moves.sort = { k, dir: srt.k === k ? -srt.dir : (k === 'name' ? 1 : -1) }; moves(prods, hist); };
+      bt.onclick = () => { moves.sort = { k, dir: srt.k === k ? -srt.dir : (k === 'name' ? 1 : -1) }; moves(prods, hist); applyQ(); };
       th.append(bt); hd.append(th);
     });
     const tb = t.createTBody();
     out.forEach((o) => {
       const tr = tb.insertRow(), nc = tr.insertCell();
+      Object.assign(tr.dataset, { name: o.name, cat: o.cat || '', day: o.day || 0, week: o.week || 0, total: o.total });
       if (/^https:\/\//.test(o.link || '')) { const a = el('a', null, o.name); a.href = o.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = 'Mağaza sayfası'; nc.append(a); } else nc.textContent = o.name;
       tr.className = o.day > 0 ? 'today' : (o.week > 0 ? 'week' : 'idle');
       [[signed(o.day), o.day > 0], [signed(o.week), o.week > 0], [nf.format(o.total), false], [o.up ? fmtD(o.up) : '—', false, ' opt']].forEach(([x, up, opt]) => {
@@ -583,6 +598,30 @@ details { color: var(--mute); font-size: 13px; }
     box.append(lg);
     box.append(el('p', 'mute', 'Garmin indirme sayısını ürün başına kademeli verir; küçük artışlar birkaç gün gecikmeli görünebilir.'));
   }
+
+  // ---- ürün arama ----
+  const norm = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const SP = window.SW_PRODUCTS || [], KW = window.SW_KW || {};
+  const kwOf = (name) => { const p = SP.find((x) => norm(x.name) === norm(name)); return p ? [p.id, p.cat.en, p.cat.tr, p.desc.en, p.desc.tr, KW[p.id]].join(' ') : ''; };
+  function applyQ() {
+    const q = $('pq').value, w = norm(q).split(/\s+/).filter(Boolean);
+    const hit = (txt) => { const s = norm(txt); return w.every((x) => s.includes(x)); };
+    let n = 0;
+    document.querySelectorAll('#products .prod').forEach((c) => { const ok = hit(c.textContent + ' ' + kwOf(c.dataset.name)); c.hidden = !ok; if (ok) n++; });
+    const sum = { day: 0, week: 0, total: 0 }; let rowsN = 0;
+    document.querySelectorAll('#moves tbody tr').forEach((r) => {
+      const ok = hit(r.dataset.name + ' ' + r.dataset.cat + ' ' + kwOf(r.dataset.name)); r.hidden = !ok;
+      if (ok) { rowsN++; sum.day += +r.dataset.day || 0; sum.week += +r.dataset.week || 0; sum.total += +r.dataset.total || 0; }
+    });
+    const ft = document.querySelector('#moves tfoot tr');
+    if (ft) { ft.cells[0].textContent = w.length ? 'Toplam (' + rowsN + ')' : 'Toplam'; ft.cells[1].textContent = signed(sum.day); ft.cells[2].textContent = signed(sum.week); ft.cells[3].textContent = nf.format(sum.total); }
+    $('psrch').classList.toggle('has', !!q);
+    $('pqn').textContent = w.length ? n + ' ürün' : '';
+  }
+  $('pq').addEventListener('input', applyQ);
+  $('pq').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('pq').value = ''; applyQ(); } });
+  $('pqx').addEventListener('click', () => { $('pq').value = ''; applyQ(); $('pq').focus(); });
+  addEventListener('keydown', (e) => { if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && !$('app').hidden) { e.preventDefault(); $('pq').focus(); } });
 
   function salesTable(sales) {
     const box = $('sales'); box.replaceChildren();
