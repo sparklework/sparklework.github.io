@@ -104,6 +104,19 @@ button, input { font: inherit; }
 a.tile.link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
 a.tile.link:hover, a.tile.link:focus-visible { border-color: var(--acc); }
 #movesCard { scroll-margin-top: 16px; }
+/* Ne indirildi?: bugün artan turuncu, bu hafta artan yeşil, hareketsiz sönük; üstüne gelince satır öne çıkar */
+#moves tbody tr { transition: background .12s; }
+#moves tbody td:first-child { border-left: 3px solid transparent; padding-left: 10px; }
+#moves tr.today { background: rgba(255,138,61,.10); }
+#moves tr.today td:first-child { border-left-color: var(--acc); }
+#moves tr.week { background: rgba(92,214,138,.05); }
+#moves tr.week td:first-child { border-left-color: rgba(92,214,138,.55); }
+#moves tr.idle td { color: var(--mute); }
+#moves tbody tr:hover { background: rgba(255,255,255,.08); }
+#moves tbody tr:hover td { color: var(--fg); }
+#moves tbody tr:hover td:first-child { border-left-color: var(--fg); }
+#moves .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+#moves .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
 tfoot td { font-weight: 600; border-top: 1px solid rgba(255,255,255,.18); }
 html { scroll-behavior: smooth; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -474,6 +487,7 @@ details { color: var(--mute); font-size: 13px; }
     const tb = t.createTBody();
     out.forEach((o) => {
       const tr = tb.insertRow(); tr.insertCell().textContent = o.name;
+      tr.className = o.day > 0 ? 'today' : (o.week > 0 ? 'week' : 'idle');
       [[signed(o.day), o.day > 0], [signed(o.week), o.week > 0], [nf.format(o.total), false], [o.up ? fmtD(o.up) : '—', false]].forEach(([x, up]) => {
         const c = tr.insertCell(); c.className = 'r' + (up ? ' up' : ''); c.textContent = x;
       });
@@ -484,6 +498,11 @@ details { color: var(--mute); font-size: 13px; }
       const td = ft.insertCell(); td.className = c; td.textContent = x;
     });
     box.append(t);
+    const lg = el('div', 'mute legend');
+    [['var(--acc)', 'Son gün arttı'], ['rgba(92,214,138,.7)', 'Bu hafta arttı'], ['var(--line)', 'Değişmedi']].forEach(([c, x]) => {
+      const s = el('span', null, x); s.style.setProperty('--c', c); lg.append(s);
+    });
+    box.append(lg);
     box.append(el('p', 'mute', 'Garmin indirme sayısını ürün başına kademeli verir; küçük artışlar birkaç gün gecikmeli görünebilir.'));
   }
 
