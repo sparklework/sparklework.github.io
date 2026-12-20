@@ -170,6 +170,11 @@ details { color: var(--mute); font-size: 13px; }
   </section>
 
   <section class="card">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ne indirildi?</h2><span class="mute">Ürün başına artış · en son artan üstte</span></div>
+    <div id="moves"></div>
+  </section>
+
+  <section class="card">
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h2>Ürünler</h2><span class="mute">İndirmeye göre · karta dokununca mağaza sayfası</span></div>
     <div class="grid" id="products"></div>
   </section>
@@ -319,7 +324,7 @@ details { color: var(--mute); font-size: 13px; }
     if (top.length) lede.append('Yükselen: ', b(top.join(', ')), '. ');
     lede.append('Yorum ', b(nf.format(reviewCount)), ', satış ', b(nf.format(qty)), ' adet.');
 
-    spark(totals); chart(totals); goals(dl, reviewCount, rating, qty); products(prods, change); events(); cats(prods); reviews(revs); salesTable(sales);
+    spark(totals); chart(totals); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
   }
 
   function spark(s) {
@@ -442,6 +447,34 @@ details { color: var(--mute); font-size: 13px; }
       if (r.Yorum) a.append(el('p', null, r.Yorum));
       box.append(a);
     });
+  }
+
+  // Ürün başına: son ölçümde dünden farkı, 7 günlük farkı ve son artış günü
+  function moves(prods, hist) {
+    const box = $('moves'); box.replaceChildren();
+    const out = prods.map((p) => {
+      const h = hist.get(p.Ad);
+      const s = h ? [...h].sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => ({ d, t: Date.parse(d + 'T00:00:00Z'), v })) : [];
+      const lastP = s.at(-1);
+      let up = null;   // son artış günü
+      for (let i = 1; i < s.length; i++) if (s[i].v > s[i - 1].v) up = s[i].d;
+      const day = s.length > 1 ? lastP.v - s.at(-2).v : null;
+      let base = s[0]; for (const q of s) if (lastP && q.t <= lastP.t - 7 * DAY) base = q;
+      return { name: p.Ad, total: p.dl || 0, day, week: lastP ? lastP.v - base.v : null, up };
+    }).filter((o) => o.total > 0);
+    if (!out.length) { box.append(el('p', 'mute', 'Henüz indirme yok.')); return; }
+    out.sort((a, b) => (b.up || '').localeCompare(a.up || '') || (b.week || 0) - (a.week || 0) || b.total - a.total);
+    const t = el('table'), hd = t.createTHead().insertRow();
+    [['Ürün', ''], ['Son gün', 'r'], ['7 gün', 'r'], ['Toplam', 'r'], ['Son artış', 'r']].forEach(([x, c]) => hd.append(el('th', c, x)));
+    const tb = t.createTBody();
+    out.forEach((o) => {
+      const tr = tb.insertRow(); tr.insertCell().textContent = o.name;
+      [[signed(o.day), o.day > 0], [signed(o.week), o.week > 0], [nf.format(o.total), false], [o.up ? fmtD(o.up) : '—', false]].forEach(([x, up]) => {
+        const c = tr.insertCell(); c.className = 'r' + (up ? ' up' : ''); c.textContent = x;
+      });
+    });
+    box.append(t);
+    box.append(el('p', 'mute', 'Garmin indirme sayısını ürün başına kademeli verir; küçük artışlar birkaç gün gecikmeli görünebilir.'));
   }
 
   function salesTable(sales) {
