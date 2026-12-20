@@ -121,6 +121,15 @@ a.tile.link:hover, a.tile.link:focus-visible { border-color: var(--acc); }
 #moves .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
 tfoot td { font-weight: 600; border-top: 1px solid rgba(255,255,255,.18); }
 html { scroll-behavior: smooth; }
+/* başa dön: sitenin Pro sayfasındakiyle aynı; halka kaydırma oranını gösterir */
+#top-btn{position:fixed;right:max(2.4vw,16px);bottom:max(2.4vw,16px);z-index:30;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(15,19,23,.82);backdrop-filter:blur(10px);color:var(--fg);display:grid;place-items:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+#top-btn.on{opacity:1;transform:none;pointer-events:auto}
+#top-btn:hover{background:#1a2027}
+#top-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#top-btn .tk{fill:none;stroke:#2a3138;stroke-width:2.5}
+#top-btn .pr{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8}
+#top-btn i{width:12px;height:12px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:translateY(3px) rotate(45deg);transition:transform .3s}
+#top-btn:hover i{transform:translateY(0) rotate(45deg)}
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; color: var(--mute); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -238,6 +247,16 @@ details { color: var(--mute); font-size: 13px; }
     <p>Kaynak "Sparklework takip" Google Sheets tablosu; Mac'teki store_watch.py her 3 saatte bir Connect IQ Store'u okuyup yazar. Bu sayfa yalnızca bir kabuktur: veriyi Apps Script'ten panel anahtarıyla ister, anahtarsız hiçbir şey gelmez. Arama motorlarına kapalıdır.</p>
   </details>
 </main>
+<button id="top-btn" aria-label="Başa dön"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="tk" cx="27" cy="27" r="24"/><circle class="pr" id="tbp" cx="27" cy="27" r="24"/></svg><i></i></button>
+<script>
+(() => {
+  const h = document.documentElement, tb = document.getElementById('top-btn'), tbp = document.getElementById('tbp');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onTop = () => { const max = h.scrollHeight - h.clientHeight, y = h.scrollTop; tb.classList.toggle('on', y > 600); tbp.style.strokeDashoffset = (150.8 * (1 - (max > 0 ? y / max : 0))).toFixed(1); };
+  addEventListener('scroll', onTop, { passive: true }); onTop();
+  tb.onclick = () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', location.pathname + location.search); };
+})();
+</script>
 
 <script>
 (() => {
