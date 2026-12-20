@@ -69,6 +69,20 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
 h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .faces{display:grid;gap:22px}
+.feats{margin:0 0 34px}
+.fh{font:800 15px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ft{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--surf)),var(--surf) 60%);overflow:hidden;transition:transform .3s,border-color .3s;opacity:0;transform:translateY(14px)}
+.ft.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0s),transform .5s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .3s}
+.ft:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));transform:translateY(-2px)}
+.fi{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.fi b{font:900 25px/1 Figtree,sans-serif;letter-spacing:-.03em}
+.fi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ft h3{font-size:17px;margin:2px 0 4px;letter-spacing:-.01em}
+.ft p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mut)}
+@media(max-width:980px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ft{opacity:1;transform:none;transition:none}}
 /* arama */
 .srch{position:relative;max-width:520px;margin:0 0 22px}
 .srch input{width:100%;height:48px;border-radius:999px;border:1px solid #2a3138;background:var(--surf);color:var(--ink);font:500 16px Figtree,sans-serif;padding:0 46px 0 48px;outline:none;transition:border-color .25s}
@@ -140,7 +154,19 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 <section id="faces"><div class="w">
  <h2><span class="en">The faces</span><span class="tr">Kadranlar</span></h2>
  <p class="lead" style="margin:-8px 0 24px"><span class="en">Coming soon to the Garmin Connect IQ Store.</span><span class="tr">Yakında Garmin Connect IQ Store'da.</span></p>
- <p class="lead" style="margin:-12px 0 24px"><span class="en">Every Pro face also includes: 38 data fields (smart field, sleep score, VO2 max, race predictor, calendar, second time zone, countdown), 10 ready-made colour looks, 40 named colours or your own hex code, clock fonts, night colours, status icons and battery saver. Settings work from the phone and on the watch.</span><span class="tr">Her Pro kadranda bunlar da var: 38 veri seçeneği (akıllı alan, uyku puanı, VO2 maks, yarış tahmini, takvim, ikinci saat dilimi, geri sayım), 10 hazır renk teması, 40 hazır renk ya da istediğiniz renk kodu, farklı saat yazı tipleri, gece renkleri, durum simgeleri ve pil tasarrufu. Ayarları telefondan da saatten de değiştirebilirsiniz.</span></p>
+ <div class="feats">
+  <h3 class="fh"><span class="en">In every Pro face</span><span class="tr">Her Pro kadranda</span></h3>
+  <div class="fg">
+  <div class="ft" style="--c:#F2B33D"><div class="fi"><b>38</b></div><div><h3><span class="en">data fields</span><span class="tr">veri seçeneği</span></h3><p><span class="en">Smart field, sleep score, VO2 max, race predictor, second time zone and more.</span><span class="tr">Akıllı alan, uyku puanı, VO2 maks, yarış tahmini, ikinci saat dilimi ve fazlası.</span></p></div></div>
+  <div class="ft" style="--c:#E8833A"><div class="fi"><b>10</b></div><div><h3><span class="en">ready-made looks</span><span class="tr">hazır tema</span></h3><p><span class="en">One tap changes the whole palette.</span><span class="tr">Tek dokunuşla bütün renkler değişir.</span></p></div></div>
+  <div class="ft" style="--c:#D65A7E"><div class="fi"><b>40</b></div><div><h3><span class="en">named colours</span><span class="tr">hazır renk</span></h3><p><span class="en">Or type your own colour code.</span><span class="tr">Ya da kendi renk kodunuzu yazın.</span></p></div></div>
+  <div class="ft" style="--c:#5A60D0"><div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 9.5 4h1L16 20M6.5 14h7"/><path d="M17 9h4M19 7v4"/></svg></div><div><h3><span class="en">Clock fonts</span><span class="tr">Saat yazı tipleri</span></h3><p><span class="en">Pick the typeface of your digits.</span><span class="tr">Rakamların yazı tipini siz seçin.</span></p></div></div>
+  <div class="ft" style="--c:#4F86F0"><div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><div><h3><span class="en">Night colours</span><span class="tr">Gece renkleri</span></h3><p><span class="en">Softer, darker colours after dark.</span><span class="tr">Akşam olunca daha koyu ve yumuşak renkler.</span></p></div></div>
+  <div class="ft" style="--c:#35C9A0"><div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div><div><h3><span class="en">Status icons</span><span class="tr">Durum simgeleri</span></h3><p><span class="en">Alarm, Do Not Disturb, Bluetooth and notifications.</span><span class="tr">Alarm, rahatsız etmeyin, Bluetooth ve bildirimler.</span></p></div></div>
+  <div class="ft" style="--c:#8EDB5A"><div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M9.5 10v4"/></svg></div><div><h3><span class="en">Battery saver</span><span class="tr">Pil tasarrufu</span></h3><p><span class="en">Lighter drawing when the battery runs low.</span><span class="tr">Pil azalınca kadran daha az enerji harcar.</span></p></div></div>
+  <div class="ft" style="--c:#B9A6F2"><div class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="14" rx="2"/><circle cx="17" cy="14" r="4.5"/><path d="M17 12v2l1.2 1"/></svg></div><div><h3><span class="en">Phone or watch</span><span class="tr">Telefondan ya da saatten</span></h3><p><span class="en">Change every setting from either one.</span><span class="tr">Bütün ayarları ikisinden de değiştirebilirsiniz.</span></p></div></div>
+  </div>
+ </div>
  <div class="srch" id="srch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search watch faces"><kbd aria-hidden="true">/</kbd><button class="x" id="qx" type="button" aria-label="Clear">×</button></div>
  <p class="nores" id="nores" hidden><span class="en">No watch face matches.</span><span class="tr">Eşleşen kadran yok.</span> <button type="button" id="qreset"><span class="en">Show all</span><span class="tr">Hepsini göster</span></button></p>
  <div class="faces">
@@ -458,6 +484,10 @@ const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
+/* özellik kartları: görününce sırayla belirir */
+(()=>{const fs=[...document.querySelectorAll('.ft')];fs.forEach((f,i)=>f.style.setProperty('--d',(i%4)*.07+'s'));
+if(!('IntersectionObserver' in window)){fs.forEach(f=>f.classList.add('in'));return}
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.2});fs.forEach(f=>o.observe(f))})();
 /* hero vitrini: Pro kadranlar sırayla öne gelir; renk kadranın vurgu rengini izler */
 (()=>{const $=i=>document.getElementById(i),hero=$('hero'),stage=$('stage'),f=$('hf'),b1=$('hb1'),b2=$('hb2'),cap=$('hcap'),nm=$('hname'),pg=$('hprog'),par=$('par');
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=3600;
