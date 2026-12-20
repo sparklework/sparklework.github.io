@@ -25,9 +25,43 @@ nav .w{display:flex;align-items:center;gap:20px;height:68px}
 nav a.l{color:var(--soft);text-decoration:none;font-weight:500}
 #lang{background:transparent;border:1px solid #2a3138;color:var(--ink);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 16px;height:40px;cursor:pointer}
 html[lang=en] .tr,html[lang=tr] .en{display:none}
-header{padding:72px 0 24px}
+/* hero: dönen Pro kadran vitrini */
+@property --hc{syntax:'<color>';inherits:true;initial-value:#F2B33D}
+header.hero{position:relative;overflow:hidden;padding:56px 0 40px;--hc:#F2B33D;transition:--hc 1.2s ease}
+header.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.aur{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(32% 40% at 74% 46%,color-mix(in srgb,var(--hc) 22%,transparent),transparent 70%),radial-gradient(28% 34% at 90% 18%,#5A60D033,transparent 70%),radial-gradient(28% 36% at 58% 88%,#D65A7E22,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff5,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff5,transparent),radial-gradient(1px 1px at 55% 40%,#fff4,transparent);animation:twinkle 6s ease-in-out infinite alternate}
+.stage{position:relative;aspect-ratio:1/.92;width:100%;max-width:480px;justify-self:center;perspective:1200px}
+.halo{position:absolute;inset:8% 6%;border-radius:50%;background:conic-gradient(from 0deg,var(--hc),var(--isha),var(--hc),var(--magh),var(--hc));filter:blur(56px);opacity:.42;animation:spin 24s linear infinite}
+.orbit{position:absolute;inset:0;width:100%;height:100%;animation:spin 120s linear infinite}
+.par{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.wt{position:absolute;height:auto;filter:drop-shadow(0 30px 40px #000c);transition:opacity .38s ease}
+.wt.fr{width:60%;left:20%;top:0;z-index:3;cursor:pointer;animation:float 7s ease-in-out infinite}
+.wt.b1,.wt.b2{width:42%;top:13%;opacity:.5;filter:blur(1.5px) drop-shadow(0 20px 30px #000)}
+.wt.b1{left:-1%;animation:float 9s ease-in-out -2s infinite}.wt.b2{right:-1%;animation:float 8s ease-in-out -4s infinite}
+.stage.sw .wt.fr{opacity:0}
+.stage.sw .wt.b1,.stage.sw .wt.b2{opacity:0}
+.cap{position:absolute;left:0;right:0;bottom:-2%;display:flex;justify-content:center;align-items:center;gap:10px;z-index:4}
+.cap a{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;border:1px solid #2a3138;background:#0f1317cc;backdrop-filter:blur(8px);color:var(--ink);font:700 15px Figtree,sans-serif;text-decoration:none;transition:border-color .3s}
+.cap a:hover{border-color:var(--hc)}
+.cap i{width:8px;height:8px;border-radius:50%;background:var(--hc);box-shadow:0 0 10px var(--hc)}
+.cap button{width:34px;height:34px;border-radius:50%;border:1px solid #2a3138;background:#0f1317cc;color:var(--soft);font:700 16px Figtree,sans-serif;cursor:pointer}
+.cap button:hover{color:var(--ink);border-color:var(--hc)}
+.prog{position:absolute;left:30%;right:30%;bottom:-7%;height:2px;border-radius:2px;background:#1b2127;overflow:hidden;z-index:4}
+.prog b{display:block;height:100%;width:0;background:var(--hc)}
+.prog b.run{animation:prog var(--dur,3.6s) linear forwards}
+@media(hover:hover){.stage:hover .prog b.run{animation-play-state:paused}}
+h1 .g{background-size:200% 100%!important;animation:flow 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes drift{to{transform:translate(-4%,3%) scale(1.08)}}
+@keyframes twinkle{to{opacity:.4}}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes prog{to{width:100%}}
+@media(max-width:860px){header.hero .w{grid-template-columns:1fr}.stage{max-width:360px;order:-1}}
+@media(prefers-reduced-motion:reduce){.aur,.stars,.halo,.orbit,.wt,h1 .g,.prog b{animation:none!important;transition:none!important}}
 h1{font-size:clamp(40px,6vw,76px);line-height:1.02;margin:0 0 18px;font-weight:900}
-h1 .g{background:linear-gradient(90deg,var(--dhuhr),var(--asr),var(--magh),var(--isha));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .g{background:linear-gradient(90deg,var(--dhuhr),var(--asr),var(--magh),var(--isha),var(--fajr),var(--dhuhr));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(18px,1.7vw,21px);color:var(--soft);max-width:36em;margin:0}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .pills span{border:1px solid #2a3138;border-radius:999px;padding:6px 16px;font:600 15px Figtree,sans-serif;color:var(--soft)}
@@ -85,10 +119,22 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
  <button id="lang" aria-label="Language">TR</button>
 </div></nav>
 
-<header><div class="w">
+<header class="hero" id="hero"><div class="aur"></div><div class="stars"></div><div class="w"><div>
  <h1><span class="en">Sparklework <span class="g">Pro</span> watch faces</span><span class="tr">Sparklework <span class="g">Pro</span> kadranlar</span></h1>
  <p class="lead"><span class="en">Twenty-seven Garmin watch faces with a free core that never locks. Every Pro option is open for 14 days from the first launch; keep them with a single one-time purchase made on your phone.</span><span class="tr">Ücretsiz çekirdeği hiç kilitlenmeyen yirmi yedi Garmin kadranı. Tüm Pro seçenekleri ilk açılıştan itibaren 14 gün açıktır; kalıcı açmak için telefonunuzdan tek seferlik bir satın alma yeter.</span></p>
  <div class="pills"><span class="en">Free core</span><span class="tr">Ücretsiz çekirdek</span><span class="en">14-day Pro trial</span><span class="tr">14 gün Pro deneme</span><span class="en">One-time purchase, no subscription</span><span class="tr">Tek seferlik, abonelik yok</span><span class="en">No account needed</span><span class="tr">Hesap gerekmez</span></div>
+ </div>
+ <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Pro watch faces">
+  <div class="halo"></div>
+  <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#ffffff14" stroke-width=".2" stroke-dasharray=".4 1.6"/></svg>
+  <div class="par" id="par">
+   <img class="wt b1" id="hb1" src="img/w-pixel.webp" alt="" width="682" height="900">
+   <img class="wt b2" id="hb2" src="img/w-heritage.webp" alt="" width="682" height="900">
+   <img class="wt fr" id="hf" src="img/w-istanbul.webp" alt="İstanbul watch face" width="682" height="900">
+  </div>
+  <div class="cap"><button type="button" id="hprev" aria-label="Previous">‹</button><a id="hcap" href="#istanbul" aria-live="polite"><i></i><span id="hname">İstanbul</span></a><button type="button" id="hnext" aria-label="Next">›</button></div>
+  <div class="prog"><b id="hprog"></b></div>
+ </div>
 </div></header>
 
 <section id="faces"><div class="w">
@@ -412,6 +458,23 @@ const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem
 let l;try{l=localStorage.getItem('lang')}catch(e){}
 set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
+/* hero vitrini: Pro kadranlar sırayla öne gelir; renk kadranın vurgu rengini izler */
+(()=>{const $=i=>document.getElementById(i),hero=$('hero'),stage=$('stage'),f=$('hf'),b1=$('hb1'),b2=$('hb2'),cap=$('hcap'),nm=$('hname'),pg=$('hprog'),par=$('par');
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=3600;
+const L=[...document.querySelectorAll('.faces .f')].map(a=>({id:a.id,c:getComputedStyle(a).getPropertyValue('--a').trim()||'#F2B33D',src:a.querySelector('img').getAttribute('src'),n:a.querySelector('img').alt.replace(/ watch face$/,'')}));
+if(!L.length)return;let i=0,t=0;const pre=new Set();
+const load=k=>{const s=L[(k+L.length)%L.length].src;if(!pre.has(s)){pre.add(s);new Image().src=s}};
+const paint=()=>{const c=L[i],p=L[(i-1+L.length)%L.length],n=L[(i+1)%L.length];f.src=c.src;f.alt=c.n+' watch face';b1.src=p.src;b2.src=n.src;nm.textContent=c.n;cap.href='#'+c.id;hero.style.setProperty('--hc',c.c);load(i+2)};
+const go=d=>{i=(i+d+L.length)%L.length;if(R){paint();return}stage.classList.add('sw');setTimeout(()=>{paint();stage.classList.remove('sw')},380);bar()};
+const bar=()=>{if(R)return;pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')};
+const tick=()=>{clearTimeout(t);if(R||document.hidden)return;t=setTimeout(()=>{go(1);tick()},DUR)};
+let hov=false;stage.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;hov=true;clearTimeout(t)});stage.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hov=false;bar();tick()});
+$('hnext').onclick=()=>{go(1);tick()};$('hprev').onclick=()=>{go(-1);tick()};
+f.onclick=()=>{location.hash=L[i].id};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!hov){bar();tick()}});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(dx<0?1:-1);tick()}sx=null});
+if(!R)addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;par.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) translate(${x*14}px,${y*10}px)`},{passive:true});
+paint();load(i+1);bar();tick();})();
 const tb=document.getElementById('top-btn'),tbp=document.getElementById('tbp'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 tb.setAttribute('aria-label',h.lang==='tr'?'Başa dön':'Back to top');
 const onTop=()=>{const max=h.scrollHeight-h.clientHeight,y=h.scrollTop;tb.classList.toggle('on',y>600);tbp.style.strokeDashoffset=(150.8*(1-(max>0?y/max:0))).toFixed(1)};
