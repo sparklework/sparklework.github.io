@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>if(location.hostname.endsWith('github.io'))location.replace('https://sparklework.studio'+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -291,7 +292,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1797796593"></script>
+<script src="../products.js?v=1797860590"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -326,7 +327,7 @@ details { color: var(--mute); font-size: 13px; }
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  const thumb = (name) => 'https://sparklework.github.io/img/w-' + name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/salah qibla/, 'qibla').replace(/[^a-z0-9]+/g, '') + '.webp';
+  const thumb = (name) => 'https://sparklework.studio/img/w-' + name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/salah qibla/, 'qibla').replace(/[^a-z0-9]+/g, '') + '.webp';
 
   async function load(key) {
     const res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'read', key }), redirect: 'follow', cache: 'no-store' });
