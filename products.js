@@ -176,7 +176,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Fitness', tr: 'Fitness' },
     desc: { en: 'Your day as four quests: crests fill as you move and turn into badges', tr: 'Gününüz dört görevde: armalar hareket ettikçe dolar, hedefte rozete dönüşür' },
     img: 'img/w-quest.webp', page: 'pro.html#quest' },
-  { id: 'sparkler', name: 'Sparkler', kind: 'face', status: 'review', price: 'free', accent: '#F2B33D',
+  { id: 'sparkler', name: 'Sparkler', kind: 'face', status: 'live', price: 'free', accent: '#F2B33D',
     cat: { en: 'Seasonal', tr: 'Dönemsel' },
     desc: { en: 'A burning sparkler counts down to the new year', tr: 'Yanan bir maytap yeni yıla geri sayıyor' },
     img: 'img/w-sparkler.webp',
