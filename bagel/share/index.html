@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bagel · Match card</title>
+<meta name="description" content="Share your padel or tennis match from the Bagel watch app as an image.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#07090C;color:#F0F0F0;font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:18px 14px 28px}
+#wrap{width:min(100%,440px)}
+canvas{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.row{display:flex;gap:10px;margin-top:14px}
+button{flex:1;height:50px;border-radius:999px;border:1px solid #2a3138;background:transparent;color:#F0F0F0;font:700 16px Figtree,sans-serif;cursor:pointer}
+button.main{background:#E4FF3A;color:#0A0C0F;border-color:#E4FF3A}
+.seg button{height:40px;font-size:14px}
+.seg button.on{border-color:#E4FF3A;color:#E4FF3A}
+p{color:#969BA0;font-size:14px;text-align:center;margin:14px 4px 0}
+a{color:#C8C8C8}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1080" height="1350"></canvas>
+  <div class="row seg"><button id="fPost" class="on"></button><button id="fStory"></button></div>
+  <div class="row"><button id="share" class="main"></button><button id="dl"></button></div>
+  <p id="note"></p>
+  <p id="demo" hidden></p>
+  <p><a href="https://sparklework.studio">sparklework.studio</a></p>
+</div>
+<script>
+(function(){
+// Veri adresin # kısmında gelir; sayfa kartı telefonda çizer, hiçbir şey sunucuya gönderilmez.
+var raw=(location.hash||'').replace(/^#/,'')||(location.search||'').replace(/^\?/,'');
+var q={};raw.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+var demo=!q.c;
+if(demo)q={v:'1',s:'0',w:'0',t:String(Math.floor(Date.now()/1000)-5400),c:'6-4,3-6,7-6(5)',p:'86.71',sv:'48.66',b:'3.7',r:'6',d:'5520',u:'1',k:'812',m:'3420',n:'6210',h:'142.178',q:'21.74',x:'214.162.48.0.66.9'};
+var nl=(navigator.language||'en').toLowerCase();
+var tr=(q.l||nl.slice(0,2))==='tr';
+document.documentElement.lang=tr?'tr':'en';
+var T=tr?{
+ win:'GALİBİYET',loss:'MAĞLUBİYET',open:'MAÇ',us:'BİZ',them:'RAKİP',padel:'PADEL',tennis:'TENİS',
+ pts:'Kazanılan puan',srv:'Servisinizde',brk:'Kırma',run:'En uzun seri',dur:'Süre',kcal:'Kalori',
+ dist:'Mesafe',steps:'Adım',hr:'Nabız ort/en yüksek',pt:'Puan başına',shots:'VURUŞLAR',
+ fh:'Forehand',bh:'Backhand',oh:'Smaç',sv1:'Servis',first:'İlk servis',
+ post:'Gönderi 4:5',story:'Hikâye 9:16',share:'Paylaş',dl:'İndir',
+ note:'Görsel telefonunuzda hazırlanır; maç bilgileriniz bize gönderilmez.',
+ demo:'Bu örnek bir karttır. Kendi kartınız için saatte maç özetinde START, sonra "Telefonda paylaş".',
+ foot:'Saatinizde padel ve tenis skoru'
+}:{
+ win:'WIN',loss:'LOSS',open:'MATCH',us:'US',them:'THEM',padel:'PADEL',tennis:'TENNIS',
+ pts:'Points won',srv:'On your serve',brk:'Breaks',run:'Best run',dur:'Time',kcal:'Calories',
+ dist:'Distance',steps:'Steps',hr:'Heart rate avg/max',pt:'Per point',shots:'SHOTS',
+ fh:'Forehand',bh:'Backhand',oh:'Smash',sv1:'Serve',first:'1st serve in',
+ post:'Post 4:5',story:'Story 9:16',share:'Share',dl:'Download',
+ note:'The image is made on your phone; your match data is not sent to us.',
+ demo:'This is a sample card. For your own: on the watch summary press START, then "Share on phone".',
+ foot:'Padel and tennis score on your wrist'
+};
+function $(id){return document.getElementById(id);}
+$('fPost').textContent=T.post;$('fStory').textContent=T.story;$('share').textContent=T.share;$('dl').textContent=T.dl;$('note').textContent=T.note;
+if(demo){$('demo').hidden=false;$('demo').textContent=T.demo;}
+if(!(navigator.canShare))$('share').hidden=true;
+
+var US='#6FF0A0',THEM='#5CC8FF',BALL='#E4FF3A',AMBER='#FFB547',MUT='#8A929A',INK='#F0F0F0',BG='#07090C';
+function n2(s){return (s||'').split('.').map(Number);}
+function pc(v){return tr?'%'+v:v+'%';}
+function pct(a,b){return b>0?Math.round(a*100/b):0;}
+function hm(s){s=+s||0;var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+':'+(m<10?'0':'')+m;}
+function ms(s){s=+s||0;return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+var sets=(q.c||'').split(',').filter(Boolean).map(function(x){var m=x.match(/^(\d+)-(\d+)(?:\((\d+)\))?(s)?(\*)?$/)||[];return{a:+m[1]||0,b:+m[2]||0,tb:m[3],sup:!!m[4],open:!!m[5]};});
+var P=n2(q.p),SV=n2(q.sv),B=n2(q.b),X=q.x?n2(q.x):null,H=q.h?n2(q.h):null,Q=q.q?n2(q.q):null;
+var w=+q.w;
+var metric=q.u!=='0';
+function distTxt(m){if(!metric)return (m/1609.34).toFixed(2)+' mi';return m>=1000?(m/1000).toFixed(2)+' km':m+' m';}
+var date=new Date((+q.t||0)*1000);
+var dTxt=date.toLocaleDateString(tr?'tr-TR':'en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+var cv=$('c'),g=cv.getContext('2d');
+var F='Figtree,system-ui,sans-serif';
+function font(wt,px){g.font=wt+' '+px+'px '+F;}
+function txt(s,x,y,col,wt,px,al){font(wt,px);g.fillStyle=col;g.textAlign=al||'left';g.fillText(s,x,y);}
+function fit(s,x,y,col,wt,px,al,maxw){font(wt,px);while(g.measureText(s).width>maxw&&px>20){px-=2;font(wt,px);}txt(s,x,y,col,wt,px,al);}
+function rr(x,y,w,h,r,col){g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill();}
+
+function draw(story){
+ var W=1080,Hh=story?1920:1350;cv.width=W;cv.height=Hh;
+ g.fillStyle=BG;g.fillRect(0,0,W,Hh);
+ // arka plan: köşede top ışığı ve kort çizgileri
+ var gr=g.createRadialGradient(W-120,140,10,W-120,140,620);gr.addColorStop(0,'rgba(228,255,58,.16)');gr.addColorStop(1,'rgba(228,255,58,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);
+ g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=3;g.strokeRect(60,60,W-120,Hh-120);g.beginPath();g.moveTo(60,Hh/2);g.lineTo(W-60,Hh/2);g.stroke();
+ var top=story?190:110,gap=story?1.25:1;
+ // başlık: top + Bagel, spor ve tarih
+ g.fillStyle=BALL;g.beginPath();g.arc(128,top-14,22,0,7);g.fill();
+ g.strokeStyle=BG;g.lineWidth=5;g.beginPath();g.arc(98,top-14,22,-.9,.9);g.stroke();g.beginPath();g.arc(158,top-14,22,Math.PI-.9,Math.PI+.9);g.stroke();
+ txt('Bagel',168,top,INK,'900',52);
+ txt(((+q.s)===1?T.tennis:T.padel)+' · '+dTxt,W-110,top-2,MUT,'600',34,'right');
+ // sonuç
+ var head=w===0?T.win:(w===1?T.loss:T.open),hc=w===0?US:INK;
+ var y=top+(story?180:130);
+ fit(head,110,y,hc,'900',story?130:110,'left',W-220);
+ // setler: üstte biz, altta rakip
+ y+=(story?70:44);
+ var n=Math.max(sets.length,1),col=n>3?130:160,x0=W-110-col*n+col/2,rowH=story?140:118,big=story?(n>3?96:124):(n>3?84:100);
+ txt(T.us,110,y+rowH*.62,US,'800',40);txt(T.them,110,y+rowH*1.62,THEM,'800',40);
+ var anySup=false;
+ sets.forEach(function(s,i){
+  var x=x0+i*col;
+  var aw=s.a>s.b,bw=s.b>s.a;
+  rr(x-col/2+10,y,col-20,rowH*2,26,'rgba(255,255,255,'+(s.open?'.03':'.06')+')');
+  txt(String(s.a),x,y+rowH*.5+big*.36,aw?US:'#6A7178','900',big,'center');
+  txt(String(s.b),x,y+rowH*1.5+big*.36,bw?THEM:'#6A7178','900',big,'center');
+  if(s.tb!==undefined){var tby=aw?y+rowH*1.5:y+rowH*.5;txt('('+s.tb+')',x+col/2-14,tby-big*.22,MUT,'700',28,'right');}
+  if(s.sup){anySup=true;txt('STB',x,y+rowH*2-14,MUT,'700',24,'center');}
+ });
+ y+=rowH*2+(story?110:84);
+ // puan payı çubuğu
+ var tot=P[0]+P[1],pw=pct(P[0],tot);
+ txt(T.pts,110,y,MUT,'600',34);txt(pc(pw),W-110,y,INK,'800',40,'right');
+ y+=24;rr(110,y,W-220,22,11,THEM);rr(110,y,Math.max(22,(W-220)*pw/100),22,11,US);
+ txt(P[0]+'',110,y+58,US,'700',30);txt(P[1]+'',W-110,y+58,THEM,'700',30,'right');
+ y+=(story?120:92);
+ // istatistik kutuları (4:5'te bir sıra, hikâyede üç sıra)
+ var tiles=[[T.srv,pc(pct(SV[0],SV[1]))],[T.brk,(B[0]||0)+'/'+(B[1]||0)],[T.dur,hm(q.d)]];
+ if(story){tiles.push([T.run,String(q.r||0)]);if(q.k)tiles.push([T.kcal,q.k]);if(q.m)tiles.push([T.dist,distTxt(+q.m)]);
+  if(!X){if(q.n)tiles.push([T.steps,q.n]);if(H)tiles.push([T.hr,H[0]+'/'+H[1]]);if(Q)tiles.push([T.pt,ms(Q[0])]);}}
+ else if(!(X&&(X[0]+X[1]+X[2]+X[4])>0)){tiles.push([T.run,String(q.r||0)]);if(q.k)tiles.push([T.kcal,q.k]);if(q.m)tiles.push([T.dist,distTxt(+q.m)]);}
+ tiles=tiles.slice(0,story?9:6);
+ var cols=3,tw=(W-220-2*24)/3,th=story?150:136;
+ tiles.forEach(function(t,i){var cx=110+(i%cols)*(tw+24),cy=y+Math.floor(i/cols)*(th+24);
+  rr(cx,cy,tw,th,24,'rgba(255,255,255,.06)');
+  fit(t[1],cx+28,cy+th*.52,INK,'800',56,'left',tw-56);fit(t[0],cx+28,cy+th*.82,MUT,'600',28,'left',tw-56);});
+ y+=Math.ceil(tiles.length/cols)*(th+24)+(story?70:52);
+ // vuruşlar
+ if(X&&(X[0]+X[1]+X[2]+X[4])>0){
+  var tot2=X[0]+X[1]+X[2]+X[3]+X[4];
+  txt(T.shots+'  '+tot2,110,y,INK,'800',34);
+  var fs=X[4]-X[5];
+  if(fs>0)txt(T.first+' '+pc(pct(fs-X[5],fs)),W-110,y,MUT,'600',30,'right');
+  y+=24;
+  var items=[[T.fh,X[0],US],[T.bh,X[1],THEM],[T.oh,X[2],BALL],[T.sv1,X[4],AMBER]];
+  var mx=Math.max(1,X[0],X[1],X[2],X[4]);
+  var rowh=story?80:56;
+  items.forEach(function(it,i){var yy=y+i*rowh;
+   txt(it[0],110,yy+36,'#D8DDE2','700',30);
+   rr(330,yy+18,W-550,20,10,'#1E2226');if(it[1]>0)rr(330,yy+18,Math.max(20,(W-550)*it[1]/mx),20,10,it[2]);
+   txt(String(it[1]),W-110,yy+38,INK,'800',32,'right');});
+ }
+ // alt bilgi
+ var fy=story?Hh-150:Hh-92;
+ txt(T.foot,110,fy,MUT,'600',28);
+ txt('sparklework.studio',W-110,fy,BALL,'800',30,'right');
+}
+var story=false;
+function render(){draw(story);$('fPost').className=story?'':'on';$('fStory').className=story?'on':'';}
+$('fPost').onclick=function(){story=false;render();};
+$('fStory').onclick=function(){story=true;render();};
+function blob(cb){cv.toBlob(cb,'image/png');}
+var name='bagel-'+(q.t||'match')+'.png';
+$('dl').onclick=function(){blob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});};
+$('share').onclick=function(){blob(function(b){var f=new File([b],name,{type:'image/png'});
+ var d={files:[f],title:'Bagel'};
+ if(navigator.canShare&&navigator.canShare(d))navigator.share(d).catch(function(){});else $('dl').onclick();});};
+(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 60px Figtree'),document.fonts.load('600 30px Figtree'),document.fonts.load('800 30px Figtree')]):Promise.resolve()).then(render,render);
+render();
+})();
+</script>
+</body>
+</html>
