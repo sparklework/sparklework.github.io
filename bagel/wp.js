@@ -47,7 +47,7 @@ var BagelWP = (function () {
     }
     function snap() {
       return { sets: st.sets.slice(), games: st.games.slice(), pts: st.pts.slice(), tb: st.tb, tbStart: st.tbStart,
-        deuces: st.deuces, srv: server(), stake: [stake(0), stake(1)],
+        deuces: st.deuces, played: st.played, srv: server(), stake: [stake(0), stake(1)],
         dec: st.tb === 0 && st.winner < 0 && st.pts[0] === 3 && st.pts[1] === 3 && st.deuces >= gA && gA < 99, winner: st.winner };
     }
     for (var i = 0; i < G.length; i++) {
