@@ -30,7 +30,7 @@ a{color:#C8C8C8}
 <div id="wrap">
   <canvas id="c" width="1080" height="1350"></canvas>
   <div class="row"><input id="nUs" maxlength="24" autocomplete="off"><input id="nThem" maxlength="24" autocomplete="off"></div>
-  <div class="row seg"><button id="fPost" class="on"></button><button id="fStory"></button></div>
+  <div class="row seg"><button id="fPost" class="on"></button><button id="fStory"></button><button id="fAn"></button></div>
   <div class="row"><button id="share" class="main"></button><button id="dl"></button></div>
   <p id="note"></p>
   <p id="demo" hidden></p>
@@ -42,7 +42,7 @@ a{color:#C8C8C8}
 var raw=(location.hash||'').replace(/^#/,'')||(location.search||'').replace(/^\?/,'');
 var q={},rq={};raw.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){rq[kv.slice(0,i)]=kv.slice(i+1);try{q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));}catch(e){q[kv.slice(0,i)]=kv.slice(i+1);}}});
 var demo=!q.c&&!q.am;
-if(demo)q={v:'1',s:'0',w:'0',t:String(Math.floor(Date.now()/1000)-5400),c:'6-4,3-6,7-6(5)',p:'86.71',sv:'48.66',b:'3.7',r:'6',d:'5520',u:'1',k:'812',m:'3420',n:'6210',h:'142.178',q:'21.74',x:'214.162.48.0.66.9',g:'e6b5d3f1a9e7c5b6d9f3e1a7b5d6c9f2e7b3d5a6',rt:'21.58',e:'40.70',gt:'192.624',a:'5.2',f:'52.36.14.8',ra:'11.40.70.47',wt:'31.24.22.19',ws:'14.9.8.11.9.4'};
+if(demo)q={v:'1',s:'0',w:'0',t:String(Math.floor(Date.now()/1000)-5400),c:'6-4,3-6,7-6(5)',p:'86.71',sv:'48.66',b:'3.7',r:'6',d:'5520',u:'1',k:'812',m:'3420',n:'6210',h:'142.178',q:'21.74',x:'214.162.48.0.66.9',g:'e6b5d3f1a9e7c5b6d9f3e1a7b5d6c9f2e7b3d5a6',rt:'21.58',e:'40.70',gt:'192.624',a:'5.2',f:'52.36.14.8',ra:'11.40.70.47',wt:'31.24.22.19',ws:'14.9.8.11.9.4',pr:'14.9.151.144',rc:'21.24.17',fg:'-13.134.152',gw:'118.116.117.113.114.110.111.108.107.105.104.103.101.100.99.98.96.97.95.94.93.92.92.90.89.88.87.86.85.84',gh:'131.133.134.136.137.139.140.141.143.143.144.146.146.147.148.149.149.150.151.151.152.153.153.154.154.155.155.156.156.157'};
 var nl=(navigator.language||'en').toLowerCase();
 var tr=(q.l||nl.slice(0,2))==='tr';
 document.documentElement.lang=tr?'tr':'en';
@@ -57,7 +57,20 @@ var T=tr?{
  demo:'Bu örnek bir karttır. Kendi kartınız için saatte maç özetinde START, sonra "Telefonda paylaş".',
  foot:'Saatinizde padel ve tenis skoru',
  flow:'Maç akışı',wn:'Winner',er:'Hatanız',wl:'W',el:'H',ace:'Ace',df:'Çift hata',w1:'1. serviste kazanılan',w2:'2. serviste kazanılan',ret:'Karşılamada kazanılan',rally:'En uzun ralli (vuruşunuz)',gold:'Belirleyici puan',gtime:'Oyun başına',
- est:'Ace ve çift hata tahminidir',nameUs:'Sizin adınız (ör. Ali & Can)',nameThem:'Rakip adı'
+ est:'Ace ve çift hata tahminidir',nameUs:'Sizin adınız (ör. Ali & Can)',nameThem:'Rakip adı',
+ an:'Analiz',story2:'MAÇ HİKÂYESİ',cond:'BASKI VE KONDİSYON',prs:'Baskı puanı',prsHr:'Baskıda nabız',rec:'Toparlanma (15 sn)',pow:'Vuruş gücü',
+ chPow:'Vuruş gücü',chHr:'Nabız',perGame:'oyun oyun',anNote:'Vuruş gücü saatin ivme ölçerinden göreli bir değerdir, km/s değildir.',
+ sComeback:'İlk seti kaybettiniz ama maçı çevirdiniz.',sLostLead:'İlk seti aldınız ama rakip maçı çevirdi.',
+ sRun:function(n){return 'Üst üste '+n+' puan kazandığınız bir seri yakaladınız.';},
+ sPrUp:function(a,b){return 'Baskı puanlarında daha iyi oynadınız: '+pc(a)+' (maçın genelinde '+pc(b)+').';},
+ sPrDn:function(a,b){return 'Baskı puanlarında zorlandınız: '+pc(a)+' (maçın genelinde '+pc(b)+').';},
+ sPrEq:function(a){return 'Baskı puanlarında dengeli kaldınız: '+pc(a)+' kazandınız.';},
+ sFatDn:function(p,h1,h2){return 'Son bölümde vuruş gücünüz '+pc(p)+' düştü'+(h1&&h2?', nabzınız '+h1+"'den "+h2+"'ye çıktı.":'.');},
+ sFatUp:function(p){return 'Maç ilerledikçe vuruşlarınız güçlendi (+'+pc(p)+').';},
+ sRecDn:function(a,b){return 'Puan aralarında toparlanmanız azaldı: 15 saniyede '+a+' nabızdan '+b+' nabza.';},
+ sRecOk:function(a){return 'Puan aralarında iyi toparlandınız: 15 saniyede ortalama '+a+' nabız düştü.';},
+ sHrUp:function(d){return 'Baskı puanlarında nabzınız ortalamadan '+d+' atım yüksekti.';},
+ sAce:function(n){return n+' ace ile servisiniz maçın silahıydı.';}
 }:{
  amer:'AMERICANO',mexi:'MEXICANO',champ:'Champion',pts1:'pts',wa:'W',rnds:'rounds',plMatches:'matches',
  win:'WIN',loss:'LOSS',open:'MATCH',us:'US',them:'THEM',padel:'PADEL',tennis:'TENNIS',
@@ -69,10 +82,23 @@ var T=tr?{
  demo:'This is a sample card. For your own: on the watch summary press START, then "Share on phone".',
  foot:'Padel and tennis score on your wrist',
  flow:'Match flow',wn:'Winners',er:'Errors',wl:'W',el:'E',ace:'Aces',df:'Double faults',w1:'1st serve pts won',w2:'2nd serve pts won',ret:'Return pts won',rally:'Longest rally (your shots)',gold:'Deciding points',gtime:'Per game',
- est:'Aces and double faults are estimates',nameUs:'Your name (e.g. Ali & Sam)',nameThem:'Opponent name'
+ est:'Aces and double faults are estimates',nameUs:'Your name (e.g. Ali & Sam)',nameThem:'Opponent name',
+ an:'Analysis',story2:'MATCH STORY',cond:'PRESSURE AND FITNESS',prs:'Pressure points',prsHr:'HR on pressure',rec:'Recovery (15 s)',pow:'Swing power',
+ chPow:'Swing power',chHr:'Heart rate',perGame:'game by game',anNote:'Swing power is a relative value from the watch accelerometer, not km/h.',
+ sComeback:'You lost the first set but turned the match around.',sLostLead:'You took the first set but your opponent came back.',
+ sRun:function(n){return 'You put together a run of '+n+' points in a row.';},
+ sPrUp:function(a,b){return 'You played better on pressure points: '+pc(a)+' (overall '+pc(b)+').';},
+ sPrDn:function(a,b){return 'Pressure points were harder: '+pc(a)+' (overall '+pc(b)+').';},
+ sPrEq:function(a){return 'You stayed steady on pressure points, winning '+pc(a)+'.';},
+ sFatDn:function(p,h1,h2){return 'Your swing power dropped '+pc(p)+' late in the match'+(h1&&h2?' while heart rate rose from '+h1+' to '+h2+'.':'.');},
+ sFatUp:function(p){return 'Your swings got stronger as the match went on (+'+pc(p)+').';},
+ sRecDn:function(a,b){return 'Recovery between points slowed: from '+a+' to '+b+' bpm drop in 15 seconds.';},
+ sRecOk:function(a){return 'You recovered well between points: heart rate fell '+a+' bpm in 15 seconds.';},
+ sHrUp:function(d){return 'On pressure points your heart rate was '+d+' bpm above average.';},
+ sAce:function(n){return n+' aces made your serve the weapon of the match.';}
 };
 function $(id){return document.getElementById(id);}
-$('fPost').textContent=T.post;$('fStory').textContent=T.story;$('share').textContent=T.share;$('dl').textContent=T.dl;$('note').textContent=T.note;
+$('fPost').textContent=T.post;$('fStory').textContent=T.story;$('fAn').textContent=T.an;$('share').textContent=T.share;$('dl').textContent=T.dl;$('note').textContent=T.note;
 if(demo){$('demo').hidden=false;$('demo').textContent=T.demo;}
 if(!(navigator.canShare))$('share').hidden=true;
 
@@ -88,6 +114,7 @@ var w=+q.w;
 var A=q.a?n2(q.a):null,Fs=q.f?n2(q.f):null,RT=q.rt?n2(q.rt):null,RA=q.ra?n2(q.ra):null,GP=q.gp?n2(q.gp):null,GT=q.gt?n2(q.gt):null;
 var E=q.e?n2(q.e):[];
 var WT=q.wt?n2(q.wt):null,WS=q.ws?n2(q.ws):null;
+var PR=q.pr?n2(q.pr):null,RC=q.rc?n2(q.rc):null,FG=q.fg?n2(q.fg):null,GW=q.gw?n2(q.gw):[],GH=q.gh?n2(q.gh):[];
 var G=[];(q.g||'').split('').forEach(function(ch){var v=parseInt(ch,16);for(var b=3;b>=0;b--)G.push((v>>b)&1);});
 G=G.slice(0,P[0]+P[1]);
 var metric=q.u!=='0';
@@ -234,6 +261,78 @@ function draw(story){
  fit(A?T.est:T.foot,110,fy,MUT,'600',A?24:28,'left',W-220-330);
  txt('sparklework.studio',W-110,fy,BALL,'800',30,'right');
 }
+// Maç hikâyesi: veriden en çok şey anlatan üç cümle (sırayla: maçın şekli, baskı, yorgunluk, toparlanma, servis)
+function tale(){
+ var out=[],tot=P[0]+P[1],all=pct(P[0],tot);
+ if(sets.length>1&&!sets[0].open){var f0=sets[0].a>sets[0].b;if(!f0&&w===0)out.push(T.sComeback);else if(f0&&w===1)out.push(T.sLostLead);}
+ if(!out.length&&+q.r>=6)out.push(T.sRun(+q.r));
+ if(PR&&PR[0]>=3){var pp=pct(PR[1],PR[0]);out.push(pp>=all+10?T.sPrUp(pp,all):pp<=all-10?T.sPrDn(pp,all):T.sPrEq(pp));}
+ if(FG&&FG[0]<=-8)out.push(T.sFatDn(-FG[0],FG[1],FG[2]));else if(FG&&FG[0]>=5)out.push(T.sFatUp(FG[0]));
+ if(RC&&RC[2]<=RC[1]-4)out.push(T.sRecDn(RC[1],RC[2]));else if(RC&&RC[0]>=12)out.push(T.sRecOk(RC[0]));
+ if(PR&&PR[2]&&PR[3]&&PR[2]-PR[3]>=6)out.push(T.sHrUp(PR[2]-PR[3]));
+ if(A&&A[0]>=3)out.push(T.sAce(A[0]));
+ return out.slice(0,3);
+}
+function wrap(s,maxw){var ws=s.split(' '),ls=[],cur='';ws.forEach(function(x){var t=cur?cur+' '+x:x;if(g.measureText(t).width>maxw&&cur){ls.push(cur);cur=x;}else cur=t;});if(cur)ls.push(cur);return ls;}
+function hasAn(){return !!(PR||RC||FG||GW.length);}
+// Analiz kartı (4:5): sonuç, maç hikâyesi, baskı ve kondisyon kutuları, oyun oyun vuruş gücü ve nabız
+function drawAn(){
+ var W=1080,Hh=1350;cv.width=W;cv.height=Hh;
+ g.fillStyle=BG;g.fillRect(0,0,W,Hh);
+ var gr=g.createRadialGradient(W-120,140,10,W-120,140,620);gr.addColorStop(0,'rgba(228,255,58,.16)');gr.addColorStop(1,'rgba(228,255,58,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);
+ g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=3;g.strokeRect(60,60,W-120,Hh-120);
+ var top=110;
+ g.fillStyle=BALL;g.beginPath();g.arc(128,top-14,22,0,7);g.fill();
+ g.strokeStyle=BG;g.lineWidth=5;g.beginPath();g.arc(98,top-14,22,-.9,.9);g.stroke();g.beginPath();g.arc(158,top-14,22,Math.PI-.9,Math.PI+.9);g.stroke();
+ txt('Bagel',168,top,INK,'900',52);
+ txt(((+q.s)===1?T.tennis:T.padel)+' · '+dTxt,W-110,top-2,MUT,'600',34,'right');
+ var head=w===0?T.win:(w===1?T.loss:T.open),hc=w===0?US:INK;
+ var y=top+120;
+ fit(head,110,y,hc,'900',84,'left',460);
+ fit(sets.map(function(s){return s.a+'-'+s.b;}).join('  '),W-110,y,INK,'800',60,'right',W-220-480);
+ y+=70;
+ txt(T.story2,110,y,MUT,'700',28);
+ y+=26;
+ var tl=tale();
+ tl.forEach(function(t,i){
+  font('700',36);var ls=wrap(t,W-220-90),bh=ls.length*46+34;
+  rr(110,y,W-220,bh,22,'rgba(255,255,255,.06)');
+  g.fillStyle=[BALL,US,THEM][i];g.beginPath();g.arc(146,y+41,10,0,7);g.fill();
+  ls.forEach(function(l,j){txt(l,180,y+53+j*46,INK,'700',36);});
+  y+=bh+14;
+ });
+ y+=22;
+ txt(T.cond,110,y,MUT,'700',28);
+ y+=22;
+ var tiles=[];
+ if(PR)tiles.push([T.prs,PR[1]+'/'+PR[0],US]);
+ if(PR&&PR[2])tiles.push([T.prsHr,String(PR[2]),'#F08A9A']);
+ if(RC)tiles.push([T.rec,'-'+RC[0],INK]);
+ if(FG)tiles.push([T.pow,(FG[0]>0?'+':FG[0]<0?'−':'')+pc(Math.abs(FG[0])),FG[0]<=-10?AMBER:INK]);
+ var tw=(W-220-3*16)/4,th=124;
+ tiles.forEach(function(t,i){var cx=110+i*(tw+16);
+  rr(cx,y,tw,th,22,'rgba(255,255,255,.06)');
+  fit(t[1],cx+22,y+th*.52,t[2],'800',50,'left',tw-44);fit(t[0],cx+22,y+th*.82,MUT,'600',22,'left',tw-44);});
+ if(tiles.length)y+=th+44;
+ // oyun oyun: çubuk vuruş gücü, çizgi nabız
+ var chB=Hh-200;
+ if(GW.length>2&&chB-y>110){
+  txt(T.chPow,110,y,BALL,'700',28);var lw=g.measureText(T.chPow).width;txt(T.chHr,110+lw+30,y,'#F08A9A','700',28);
+  txt(T.perGame,W-110,y,MUT,'600',26,'right');
+  var y0=y+20,ch=chB-y0,X0=110,X1=W-110,n=GW.length,bw=(X1-X0)/n;
+  rr(X0,y0,X1-X0,ch,18,'rgba(255,255,255,.04)');
+  var pv=GW.filter(function(v){return v>0;}),pmin=Math.min.apply(null,pv)*.85,pmax=Math.max.apply(null,pv);
+  GW.forEach(function(v,i){if(!v)return;var hh=(v-pmin)/(pmax-pmin||1)*(ch-40)+12;rr(X0+i*bw+bw*.18,y0+ch-hh-10,bw*.64,hh,Math.min(8,bw*.3),'rgba(228,255,58,.55)');});
+  var hv=GH.filter(function(v){return v>0;});
+  if(hv.length>1){var hmin=Math.min.apply(null,hv)-4,hmax=Math.max.apply(null,hv)+4;
+   g.beginPath();var st=false;GH.forEach(function(v,i){if(!v)return;var px=X0+i*bw+bw/2,py=y0+12+(1-(v-hmin)/(hmax-hmin))*(ch-40);st?g.lineTo(px,py):g.moveTo(px,py);st=true;});
+   g.strokeStyle='#F08A9A';g.lineWidth=5;g.lineJoin='round';g.stroke();}
+ }
+ var fy=Hh-92;
+ fit(T.anNote,110,fy-44,MUT,'600',24,'left',W-220);
+ fit(T.foot,110,fy,MUT,'600',28,'left',W-220-330);
+ txt('sparklework.studio',W-110,fy,BALL,'800',30,'right');
+}
 var names=['',''];
 try{names=JSON.parse(localStorage.getItem('bagelNames'))||names;}catch(e){}
 $('nUs').placeholder=T.nameUs;$('nThem').placeholder=T.nameThem;$('nUs').value=names[0]||'';$('nThem').value=names[1]||'';
@@ -241,9 +340,11 @@ function onName(){names=[$('nUs').value.trim(),$('nThem').value.trim()];try{loca
 $('nUs').oninput=onName;$('nThem').oninput=onName;
 if(q.am!==undefined)$('nUs').parentNode.hidden=true;
 var story=false;
-function render(){draw(story);$('fPost').className=story?'':'on';$('fStory').className=story?'on':'';}
+function render(){if(story===2)drawAn();else draw(story);$('fPost').className=story===false?'on':'';$('fStory').className=story===true?'on':'';$('fAn').className=story===2?'on':'';}
 $('fPost').onclick=function(){story=false;render();};
 $('fStory').onclick=function(){story=true;render();};
+$('fAn').onclick=function(){story=2;render();};
+if(q.am!==undefined||!hasAn())$('fAn').hidden=true;
 function blob(cb){cv.toBlob(cb,'image/png');}
 var name='bagel-'+(q.t||'match')+'.png';
 $('dl').onclick=function(){blob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});};
