@@ -76,7 +76,7 @@ a{color:#C8C8C8}
   <div class="tiles">
    <div class="tile"><b id="tPts">–</b><span id="lPts"></span></div>
    <div class="tile"><b id="tDur">–</b><span id="lDur"></span></div>
-   <div class="tile"><b id="tN">–</b><span id="lN"></span></div>
+   <div class="tile"><b id="tWp">–</b><span id="lWp"></span></div>
   </div>
  </div>
  <div class="inrow"><input id="nUs" maxlength="24" autocomplete="off"><input id="nThem" maxlength="24" autocomplete="off"></div>
@@ -85,12 +85,13 @@ a{color:#C8C8C8}
  <p class="note" id="note"></p>
  <p class="note"><a href="https://sparklework.studio">sparklework.studio</a></p>
 </div>
+<script src="/bagel/wp.js"></script>
 <script>
 {
 const tr=(navigator.language||'en').toLowerCase().slice(0,2)==='tr';
 document.documentElement.lang=tr?'tr':'en';
 const T=tr?{live:'CANLI',wait:'BAĞLANIYOR',end:'MAÇ BİTTİ',us:'Biz',them:'Rakip',padel:'Padel',tennis:'Tenis',dbl:'çiftler',sgl:'tekler',
- flow:'Maç akışı',pts:'Kazanılan puan',dur:'Süre',n:'Puan',share:'Bağlantıyı paylaş',copied:'Bağlantı kopyalandı',
+ flow:'Kazanma olasılığı',pts:'Kazanılan puan',dur:'Süre',wp:'Kazanma olasılığı',share:'Bağlantıyı paylaş',copied:'Bağlantı kopyalandı',
  upd:s=>'Son güncelleme: '+s,ago:s=>s<60?s+' sn önce':Math.floor(s/60)+' dk önce',
  none:'Bu sayfa saatteki Bagel uygulamasından canlı skor gösterir. Maç sırasında START, sonra "Canlı skor" seçin; bağlantı telefonunuzda açılır.',
  first:'Maç başlayınca skor burada görünür.',gone:'Bu maç saatte silindi.',
@@ -98,7 +99,7 @@ const T=tr?{live:'CANLI',wait:'BAĞLANIYOR',end:'MAÇ BİTTİ',us:'Biz',them:'Ra
  nameUs:'Bizim taraf (ör. Ali & Can)',nameThem:'Rakip adı',
  mp:'MAÇ PUANI',sp:'SET PUANI',bp:'KIRMA PUANI',gp:'OYUN PUANI',gd:'BELİRLEYİCİ PUAN',tb:'TIE-BREAK',stb:'SÜPER TIE-BREAK',won:n=>n+' KAZANDI'}
 :{live:'LIVE',wait:'CONNECTING',end:'FINAL',us:'Us',them:'Them',padel:'Padel',tennis:'Tennis',dbl:'doubles',sgl:'singles',
- flow:'Match flow',pts:'Points won',dur:'Time',n:'Points',share:'Share link',copied:'Link copied',
+ flow:'Win probability',pts:'Points won',dur:'Time',wp:'Win chance',share:'Share link',copied:'Link copied',
  upd:s=>'Last update: '+s,ago:s=>s<60?s+' s ago':Math.floor(s/60)+' min ago',
  none:'This page shows a live score from the Bagel watch app. During a match press START, then "Live score"; the link opens on your phone.',
  first:'The score appears here when the match starts.',gone:'This match was discarded on the watch.',
@@ -109,7 +110,7 @@ const $=id=>document.getElementById(id);
 const topic=(location.hash||'').replace(/^#/,'');
 const valid=/^bagel-[a-z0-9]{8,30}$/.test(topic);
 $('share').textContent=T.share;$('note').textContent=T.note;$('flowT').textContent=T.flow;
-$('lPts').textContent=T.pts;$('lDur').textContent=T.dur;$('lN').textContent=T.n;
+$('lPts').textContent=T.pts;$('lDur').textContent=T.dur;$('lWp').textContent=T.wp;
 $('nUs').placeholder=T.nameUs;$('nThem').placeholder=T.nameThem;
 let names=['',''];
 try{names=JSON.parse(localStorage.getItem('bagelNames'))||names;}catch(e){}
@@ -147,7 +148,6 @@ function render(){
  pill.hidden=!t;pill.textContent=t;pill.style.background=col;
  const P=n2(q.p),tot=P[0]+P[1];
  $('tPts').textContent=tot?(tr?'%'+Math.round(P[0]*100/tot):Math.round(P[0]*100/tot)+'%'):'–';
- $('tN').textContent=tot;
  $('fmt').textContent=(q.s==='1'?T.tennis:T.padel)+' · '+(q.o==='1'?T.dbl:T.sgl);
  status(fin?'end':'on',fin?T.end:T.live);
  chart(P);tick();
@@ -155,9 +155,16 @@ function render(){
 function chart(P){
  const svg=$('chart'),W=svg.clientWidth||480,H=130;svg.setAttribute('viewBox','0 0 '+W+' '+H);
  const G=[];(q.g||'').split('').forEach(ch=>{const v=parseInt(ch,16);for(let b=3;b>=0;b--)G.push((v>>b)&1);});
- const pts=G.slice(0,P[0]+P[1]);let c=0,mx=1;const ds=[0];pts.forEach(b=>{c+=b?1:-1;ds.push(c);mx=Math.max(mx,Math.abs(c));});
- const X0=12,X1=W-12,mid=H/2,sx=(X1-X0)/Math.max(1,ds.length-1),sy=(H/2-10)/mx;
- const path=ds.map((d,i)=>(i?'L':'M')+(X0+i*sx).toFixed(1)+' '+(mid-d*sy).toFixed(1)).join(' ');
+ const pts=G.slice(0,P[0]+P[1]);
+ // kazanma olasılığı (biçim geldiyse); yoksa puan farkı
+ let ds=[0],toY;const X0=12,X1=W-12,mid=H/2;
+ const cf=n2(q.cf),ss=n2(q.ss);
+ let wp=null;
+ if(cf.length===6&&typeof BagelWP!=='undefined'){try{wp=BagelWP.curve(pts,cf,+q.fs||0,[ss[0],ss[1]],[(ss[3]||0)-(ss[2]||0),ss[3]||0],+q.s).p;}catch(e){wp=null;}}
+ if(wp){ds=wp;toY=v=>mid-(v-.5)*(H-20);const last=wp[wp.length-1],v=Math.round(last*100);$('tWp').textContent=tr?'%'+v:v+'%';$('tWp').style.color=last>=.5?'var(--us)':'var(--them)';}
+ else{let c=0,mx=1;pts.forEach(b=>{c+=b?1:-1;ds.push(c);mx=Math.max(mx,Math.abs(c));});const sy=(H/2-10)/mx;toY=d=>mid-d*sy;$('tWp').textContent='–';}
+ const sx=(X1-X0)/Math.max(1,ds.length-1);
+ const path=ds.map((d,i)=>(i?'L':'M')+(X0+i*sx).toFixed(1)+' '+toY(d).toFixed(1)).join(' ');
  const area=path+' L'+(X0+(ds.length-1)*sx).toFixed(1)+' '+mid+' L'+X0+' '+mid+'Z';
  const E=n2(q.e).filter(e=>e>0&&e<ds.length-1);
  svg.innerHTML='<defs><clipPath id="cu"><rect x="0" y="0" width="'+W+'" height="'+mid+'"/></clipPath><clipPath id="cd"><rect x="0" y="'+mid+'" width="'+W+'" height="'+mid+'"/></clipPath></defs>'+
