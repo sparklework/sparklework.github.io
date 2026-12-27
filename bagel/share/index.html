@@ -199,10 +199,13 @@ function draw(story){
  fit(head,110,y,hc,'900',story?130:110,'left',W-220);
  // setler: üstte biz, altta rakip (isimle)
  y+=44*k;
- var n=Math.max(sets.length,1),col=n>3?120:150,x0=W-110-col*n+col/2,rowH=story?130:100,big=story?(n>3?96:116):(n>3?76:88);
+ // sınırsız sette 5'ten çok set kartın kenarından taşar: son 5 set, solda …
+ var more=sets.length>5,vs=more?sets.slice(-5):sets;
+ var n=Math.max(vs.length,1),col=n>3?120:150,x0=W-110-col*n+col/2,rowH=story?130:100,big=story?(n>3?96:116):(n>3?76:88);
  var nw=x0-col/2-110-24;
  fit(names[0]||T.us,110,y+rowH*.5+14,US,'800',40,'left',nw);fit(names[1]||T.them,110,y+rowH*1.5+14,THEM,'800',40,'left',nw);
- sets.forEach(function(s,i){
+ if(more)txt('…',x0-col/2-4,y+rowH+14,MUT,'800',44,'right');
+ vs.forEach(function(s,i){
   var x=x0+i*col;
   var aw=s.a>s.b,bw=s.b>s.a;
   rr(x-col/2+10,y,col-20,rowH*2,24,'rgba(255,255,255,'+(s.open?'.03':'.06')+')');
