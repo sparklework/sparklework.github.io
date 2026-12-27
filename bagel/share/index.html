@@ -17,11 +17,11 @@ body{margin:0;background:#07090C;color:#F0F0F0;font:16px/1.5 Figtree,system-ui,s
 canvas{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .row{display:flex;gap:10px;margin-top:14px}
 input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid #2a3138;background:#0f1317;color:#F0F0F0;font:600 16px Figtree,sans-serif;padding:0 14px}
-input:focus{outline:none;border-color:#E4FF3A}
+input:focus{outline:none;border-color:#B8F02A}
 button{flex:1;height:50px;border-radius:999px;border:1px solid #2a3138;background:transparent;color:#F0F0F0;font:700 16px Figtree,sans-serif;cursor:pointer}
-button.main{background:#E4FF3A;color:#0A0C0F;border-color:#E4FF3A}
+button.main{background:#B8F02A;color:#0A0C0F;border-color:#B8F02A}
 .seg button{height:40px;font-size:14px}
-.seg button.on{border-color:#E4FF3A;color:#E4FF3A}
+.seg button.on{border-color:#B8F02A;color:#B8F02A}
 p{color:#969BA0;font-size:14px;text-align:center;margin:14px 4px 0}
 a{color:#C8C8C8}
 </style>
@@ -109,7 +109,7 @@ $('fPost').textContent=T.post;$('fStory').textContent=T.story;$('fAn').textConte
 if(demo){$('demo').hidden=false;$('demo').textContent=T.demo;}
 if(!(navigator.canShare))$('share').hidden=true;
 
-var US='#6FF0A0',THEM='#5CC8FF',BALL='#E4FF3A',AMBER='#FFB547',MUT='#8A929A',INK='#F0F0F0',BG='#07090C';
+var US='#6FF0A0',THEM='#5CC8FF',BALL='#B8F02A',AMBER='#FFB547',MUT='#8A929A',INK='#F0F0F0',BG='#07090C';
 function n2(s){return (s||'').split('.').map(Number);}
 function pc(v){return tr?'%'+v:v+'%';}
 function pct(a,b){return b>0?Math.round(a*100/b):0;}
