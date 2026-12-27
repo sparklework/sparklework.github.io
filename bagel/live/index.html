@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bagel · Live score</title>
+<meta name="description" content="Follow a padel or tennis match live from the Bagel watch app.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--us:#6FF0A0;--them:#5CC8FF;--ball:#E4FF3A;--amber:#FFB547;--mut:#8A929A;--ink:#F0F0F0;--bg:#07090C;--card:#11161B;--line:#222a31;--live:#FF4D4D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;justify-content:center;padding:18px 14px 28px;min-height:100vh}
+#wrap{width:min(100%,520px)}
+header{display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;font-size:26px;display:flex;align-items:center;gap:8px}
+.logo svg{width:26px;height:26px}
+#st{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--mut)}
+#dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+#st.on{color:var(--live)}#st.on #dot{background:var(--live);animation:p 1.6s infinite}
+#st.end{color:var(--ball)}#st.end #dot{background:var(--ball)}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#dot{animation:none!important}}
+#fmt{color:var(--mut);font-weight:600;font-size:15px;margin:6px 0 14px}
+.board{background:var(--card);border-radius:20px;padding:8px 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 0}
+.row+.row{border-top:1px solid var(--line)}
+.nm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;overflow:hidden}
+.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srv{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ball);visibility:hidden}
+.srv.on{visibility:visible}
+.sets{display:flex;gap:6px}
+.sets b{display:block;width:34px;text-align:center;font-size:22px;font-weight:800;color:#6A7178;border-radius:8px;padding:2px 0}
+.sets b.w{color:var(--ink)}
+.sets b.cur{background:#1c242b;color:var(--ink)}
+.sets sup{font-size:12px;color:var(--mut);margin-left:1px}
+.pts{width:76px;text-align:center;font-size:40px;font-weight:900;line-height:1;border-radius:12px;padding:8px 0;background:#0b0f13}
+#us .nm{color:var(--us)}#them .nm{color:var(--them)}
+#pill{display:block;margin:14px auto 0;width:max-content;max-width:100%;border-radius:999px;padding:6px 16px;font-weight:900;font-size:15px;color:#0A0C0F;background:var(--ball)}
+#pill[hidden]{display:none}
+#msg{background:var(--card);border-radius:20px;padding:22px;text-align:center;color:#C9CED3;font-size:17px;margin-bottom:12px}
+#msg[hidden]{display:none}
+h2{font-size:15px;color:var(--mut);font-weight:700;margin:22px 0 8px}
+#chart{width:100%;height:130px;display:block;background:var(--card);border-radius:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--card);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font-size:26px;font-weight:800}
+.tile span{color:var(--mut);font-size:13px;font-weight:600}
+.inrow{display:flex;gap:10px;margin-top:12px}
+input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid var(--line);background:#0f1317;color:var(--ink);font:600 16px Figtree,sans-serif;padding:0 14px}
+input:focus{outline:none;border-color:var(--ball)}
+button{width:100%;margin-top:14px;height:52px;border-radius:999px;border:0;background:var(--ball);color:#0A0C0F;font:800 16px Figtree,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#upd,.note{color:#969BA0;font-size:13px;text-align:center;margin:12px 4px 0}
+a{color:#C8C8C8}
+</style>
+</head>
+<body>
+<div id="wrap">
+ <header>
+  <div class="logo"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#E4FF3A"/><path d="M4 6q6 7 0 14M22 6q-6 7 0 14" stroke="#07090C" stroke-width="2.4" fill="none"/></svg>Bagel</div>
+  <div id="st"><i id="dot"></i><span id="stT"></span></div>
+ </header>
+ <div id="fmt"></div>
+ <div id="msg" hidden></div>
+ <div id="game">
+  <div class="board">
+   <div class="row" id="us"><div class="nm"><i class="srv"></i><span></span></div><div class="sets"></div><div class="pts"></div></div>
+   <div class="row" id="them"><div class="nm"><i class="srv"></i><span></span></div><div class="sets"></div><div class="pts"></div></div>
+  </div>
+  <span id="pill" hidden></span>
+  <h2 id="flowT"></h2>
+  <svg id="chart" role="img"></svg>
+  <div class="tiles">
+   <div class="tile"><b id="tPts">–</b><span id="lPts"></span></div>
+   <div class="tile"><b id="tDur">–</b><span id="lDur"></span></div>
+   <div class="tile"><b id="tN">–</b><span id="lN"></span></div>
+  </div>
+ </div>
+ <div class="inrow"><input id="nUs" maxlength="24" autocomplete="off"><input id="nThem" maxlength="24" autocomplete="off"></div>
+ <button id="share"></button>
+ <p id="upd"></p>
+ <p class="note" id="note"></p>
+ <p class="note"><a href="https://sparklework.studio">sparklework.studio</a></p>
+</div>
+<script>
+{
+const tr=(navigator.language||'en').toLowerCase().slice(0,2)==='tr';
+document.documentElement.lang=tr?'tr':'en';
+const T=tr?{live:'CANLI',wait:'BAĞLANIYOR',end:'MAÇ BİTTİ',us:'Biz',them:'Rakip',padel:'Padel',tennis:'Tenis',dbl:'çiftler',sgl:'tekler',
+ flow:'Maç akışı',pts:'Kazanılan puan',dur:'Süre',n:'Puan',share:'Bağlantıyı paylaş',copied:'Bağlantı kopyalandı',
+ upd:s=>'Son güncelleme: '+s,ago:s=>s<60?s+' sn önce':Math.floor(s/60)+' dk önce',
+ none:'Bu sayfa saatteki Bagel uygulamasından canlı skor gösterir. Maç sırasında START, sonra "Canlı skor" seçin; bağlantı telefonunuzda açılır.',
+ first:'Maç başlayınca skor burada görünür.',gone:'Bu maç saatte silindi.',
+ note:'Skor saatten telefon üzerinden ntfy.sh adlı açık mesaj servisine gider. Bağlantıyı bilen herkes görebilir; mesajlar 12 saat sonra silinir. İsimler yalnızca bu cihazda kalır.',
+ nameUs:'Bizim taraf (ör. Ali & Can)',nameThem:'Rakip adı',
+ mp:'MAÇ PUANI',sp:'SET PUANI',bp:'KIRMA PUANI',gp:'OYUN PUANI',gd:'BELİRLEYİCİ PUAN',tb:'TIE-BREAK',stb:'SÜPER TIE-BREAK',won:n=>n+' KAZANDI'}
+:{live:'LIVE',wait:'CONNECTING',end:'FINAL',us:'Us',them:'Them',padel:'Padel',tennis:'Tennis',dbl:'doubles',sgl:'singles',
+ flow:'Match flow',pts:'Points won',dur:'Time',n:'Points',share:'Share link',copied:'Link copied',
+ upd:s=>'Last update: '+s,ago:s=>s<60?s+' s ago':Math.floor(s/60)+' min ago',
+ none:'This page shows a live score from the Bagel watch app. During a match press START, then "Live score"; the link opens on your phone.',
+ first:'The score appears here when the match starts.',gone:'This match was discarded on the watch.',
+ note:'The score goes from the watch through your phone to ntfy.sh, an open message service. Anyone with the link can see it; messages are deleted after 12 hours. Names stay on this device only.',
+ nameUs:'Our side (e.g. Ali & Sam)',nameThem:'Opponent name',
+ mp:'MATCH POINT',sp:'SET POINT',bp:'BREAK POINT',gp:'GAME POINT',gd:'DECIDING POINT',tb:'TIE-BREAK',stb:'SUPER TIE-BREAK',won:n=>n+' WON'};
+const $=id=>document.getElementById(id);
+const topic=(location.hash||'').replace(/^#/,'');
+const valid=/^bagel-[a-z0-9]{8,30}$/.test(topic);
+$('share').textContent=T.share;$('note').textContent=T.note;$('flowT').textContent=T.flow;
+$('lPts').textContent=T.pts;$('lDur').textContent=T.dur;$('lN').textContent=T.n;
+$('nUs').placeholder=T.nameUs;$('nThem').placeholder=T.nameThem;
+let names=['',''];
+try{names=JSON.parse(localStorage.getItem('bagelNames'))||names;}catch(e){}
+$('nUs').value=names[0]||'';$('nThem').value=names[1]||'';
+let q=null,lastAt=0;
+function parse(s){const o={};String(s).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)o[kv.slice(0,i)]=kv.slice(i+1);});return o;}
+function n2(s){return (s||'').split('.').map(Number);}
+function hm(s){s=Math.max(0,s|0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0');}
+function status(cls,txt){$('st').className=cls;$('stT').textContent=txt;}
+function msg(t){$('msg').hidden=!t;$('msg').textContent=t||'';$('game').hidden=!!t&&!q;}
+function nm(i){return (i?names[1]:names[0])||(i?T.them:T.us);}
+function render(){
+ if(!q){return;}
+ if(q.x){q=null;msg(T.gone);status('',T.end);return;}
+ msg('');$('game').hidden=false;
+ const sets=(q.c||'').split(',').filter(Boolean).map(x=>{const m=x.match(/^(\d+)-(\d+)(?:\((\d+)\))?(s)?(\*)?$/)||[];return{a:+m[1]||0,b:+m[2]||0,tb:m[3],cur:!!m[5]};});
+ const pt=(q.pt||'0.0').split('.'),sv=+q.sv,w=+q.w,fin=q.f==='1'||w>=0;
+ [['us',0],['them',1]].forEach(([id,i])=>{
+  const r=$(id);
+  r.querySelector('.nm span').textContent=nm(i);
+  r.querySelector('.srv').className='srv'+(!fin&&sv===i?' on':'');
+  const box=r.querySelector('.sets');box.textContent='';
+  sets.forEach(s=>{const b=document.createElement('b');const me=i?s.b:s.a,ot=i?s.a:s.b;b.textContent=me;
+   if(s.cur)b.className='cur';else if(me>ot)b.className='w';
+   if(s.tb!==undefined&&me<ot){const sp=document.createElement('sup');sp.textContent=s.tb;b.appendChild(sp);}box.appendChild(b);});
+  r.querySelector('.pts').textContent=fin?'':pt[i];
+  r.querySelector('.pts').style.visibility=fin?'hidden':'visible';
+ });
+ // durum hapı
+ const k=+q.k||0,ku=Math.floor(k/10),kt=k%10,pill=$('pill');let t='',col='var(--ball)';
+ if(fin&&w>=0){t=T.won(nm(w).toLocaleUpperCase(tr?'tr':'en'));col=w?'var(--them)':'var(--us)';}
+ else if(q.gd==='1'){t=T.gd;}
+ else if(ku||kt){const who=ku>=kt?0:1,v=Math.max(ku,kt);t=v===3?T.mp:v===2?T.sp:(who!==sv&&q.tb==='0'?T.bp:T.gp);col=who?'var(--them)':'var(--us)';}
+ else if(q.tb==='10')t=T.stb;else if(+q.tb>0)t=T.tb;
+ pill.hidden=!t;pill.textContent=t;pill.style.background=col;
+ const P=n2(q.p),tot=P[0]+P[1];
+ $('tPts').textContent=tot?(tr?'%'+Math.round(P[0]*100/tot):Math.round(P[0]*100/tot)+'%'):'–';
+ $('tN').textContent=tot;
+ $('fmt').textContent=(q.s==='1'?T.tennis:T.padel)+' · '+(q.o==='1'?T.dbl:T.sgl);
+ status(fin?'end':'on',fin?T.end:T.live);
+ chart(P);tick();
+}
+function chart(P){
+ const svg=$('chart'),W=svg.clientWidth||480,H=130;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ const G=[];(q.g||'').split('').forEach(ch=>{const v=parseInt(ch,16);for(let b=3;b>=0;b--)G.push((v>>b)&1);});
+ const pts=G.slice(0,P[0]+P[1]);let c=0,mx=1;const ds=[0];pts.forEach(b=>{c+=b?1:-1;ds.push(c);mx=Math.max(mx,Math.abs(c));});
+ const X0=12,X1=W-12,mid=H/2,sx=(X1-X0)/Math.max(1,ds.length-1),sy=(H/2-10)/mx;
+ const path=ds.map((d,i)=>(i?'L':'M')+(X0+i*sx).toFixed(1)+' '+(mid-d*sy).toFixed(1)).join(' ');
+ const area=path+' L'+(X0+(ds.length-1)*sx).toFixed(1)+' '+mid+' L'+X0+' '+mid+'Z';
+ const E=n2(q.e).filter(e=>e>0&&e<ds.length-1);
+ svg.innerHTML='<defs><clipPath id="cu"><rect x="0" y="0" width="'+W+'" height="'+mid+'"/></clipPath><clipPath id="cd"><rect x="0" y="'+mid+'" width="'+W+'" height="'+mid+'"/></clipPath></defs>'+
+  '<line x1="'+X0+'" x2="'+X1+'" y1="'+mid+'" y2="'+mid+'" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>'+
+  E.map(e=>'<line x1="'+(X0+e*sx)+'" x2="'+(X0+e*sx)+'" y1="8" y2="'+(H-8)+'" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 6"/>').join('')+
+  (ds.length>1?'<path d="'+area+'" fill="rgba(111,240,160,.25)" clip-path="url(#cu)"/><path d="'+area+'" fill="rgba(92,200,255,.25)" clip-path="url(#cd)"/>'+
+  '<path d="'+path+'" fill="none" stroke="#6FF0A0" stroke-width="3" stroke-linejoin="round" clip-path="url(#cu)"/><path d="'+path+'" fill="none" stroke="#5CC8FF" stroke-width="3" stroke-linejoin="round" clip-path="url(#cd)"/>':'');
+}
+function tick(){
+ if(!q)return;
+ const fin=q.f==='1'||+q.w>=0,now=Date.now()/1000;
+ const el=fin?+q.u:(+q.u)+(now-lastAt);
+ $('tDur').textContent=hm(el);
+ $('upd').textContent=lastAt?T.upd(T.ago(Math.round(now-lastAt))):'';
+}
+function take(m){if(!m||m.event!=='message'||!m.message)return;q=parse(m.message);lastAt=m.time||Date.now()/1000;render();}
+function onName(){names=[$('nUs').value.trim(),$('nThem').value.trim()];try{localStorage.setItem('bagelNames',JSON.stringify(names));}catch(e){}render();}
+$('nUs').oninput=onName;$('nThem').oninput=onName;
+$('share').onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:'Bagel',url:u});return;}}catch(e){return;}
+ try{await navigator.clipboard.writeText(u);$('share').textContent=T.copied;setTimeout(()=>$('share').textContent=T.share,2000);}catch(e){}};
+setInterval(tick,1000);
+addEventListener('resize',()=>{if(q)chart(n2(q.p));});
+if(!valid){$('game').hidden=true;$('share').hidden=true;msg(T.none);status('','');}
+else{
+ status('',T.wait);$('game').hidden=true;msg(T.first);
+ let since='all';
+ fetch('https://ntfy.sh/'+topic+'/json?poll=1&since=all').then(r=>r.text()).then(tx=>{
+  let last=null;tx.split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event==='message'){last=m;}}catch(e){}});
+  if(last){take(last);since=last.id;}
+ }).catch(()=>{}).finally(()=>{
+  const es=new EventSource('https://ntfy.sh/'+topic+'/sse?since='+since);
+  es.onmessage=ev=>{try{take(JSON.parse(ev.data));}catch(e){}};
+  es.onerror=()=>{if(!q)status('',T.wait);};
+ });
+}
+}
+</script>
+</body>
+</html>
