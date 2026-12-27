@@ -215,7 +215,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Minimal', tr: 'Minimal' },
     desc: { en: 'Big, easy-to-read time with the full day name', tr: 'İri, kolay okunan saat ve tam gün adı' },
     img: 'img/w-clear.webp', page: 'pro.html#clear' },
-  { id: 'fajr', name: 'Fajr', kind: 'face', status: 'soon', price: '$2.99', accent: '#D65A7E',
+  { id: 'fajr', name: 'Muezzin', kind: 'face', status: 'soon', price: '$2.99', accent: '#D65A7E',
     cat: { en: 'Sky & faith', tr: 'Gökyüzü & maneviyat' },
     desc: { en: 'The next prayer and the time left, nothing else', tr: 'Yalnızca sıradaki vakit ve kalan süre' },
     img: 'img/w-fajr.webp', page: 'pro.html#fajr' },
@@ -296,7 +296,7 @@ window.SW_KW = {
   horizon: 'skywheel horizon ufuk gök çarkı full data tam veri sun moon güneş ay body battery steps adım heart rate nabız',
   horizonlite: 'skywheel horizon ufuk gök çarkı free ücretsiz data veri sun moon güneş ay body battery steps adım sunrise sunset gün doğumu full lite',
   clear: 'clear sade elegant zarif minimal calendar takvim big numbers large font high contrast büyük yazı',
-  fajr: 'fajr sabah namazı prayer namaz dawn şafak',
+  fajr: 'muezzin müezzin ezan adhan azan athan salah salat namaz vakti prayer times next prayer sıradaki vakit countdown geri sayım fajr imsak iftar',
   duo: 'duo two time zones iki saat dilimi dual',
   lcd: 'lcd digital dijital retro casio',
   diver: 'diver dalış dive bezel analog',
@@ -366,4 +366,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "makkah": "Mekke", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
