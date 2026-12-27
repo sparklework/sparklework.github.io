@@ -42,7 +42,7 @@ a{color:#C8C8C8}
 var raw=(location.hash||'').replace(/^#/,'')||(location.search||'').replace(/^\?/,'');
 var q={};raw.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
 var demo=!q.c;
-if(demo)q={v:'1',s:'0',w:'0',t:String(Math.floor(Date.now()/1000)-5400),c:'6-4,3-6,7-6(5)',p:'86.71',sv:'48.66',b:'3.7',r:'6',d:'5520',u:'1',k:'812',m:'3420',n:'6210',h:'142.178',q:'21.74',x:'214.162.48.0.66.9',g:'e6b5d3f1a9e7c5b6d9f3e1a7b5d6c9f2e7b3d5a6',rt:'21.58',e:'40.70',gt:'192.624',a:'5.2',f:'52.36.14.8',ra:'11.40.70.47'};
+if(demo)q={v:'1',s:'0',w:'0',t:String(Math.floor(Date.now()/1000)-5400),c:'6-4,3-6,7-6(5)',p:'86.71',sv:'48.66',b:'3.7',r:'6',d:'5520',u:'1',k:'812',m:'3420',n:'6210',h:'142.178',q:'21.74',x:'214.162.48.0.66.9',g:'e6b5d3f1a9e7c5b6d9f3e1a7b5d6c9f2e7b3d5a6',rt:'21.58',e:'40.70',gt:'192.624',a:'5.2',f:'52.36.14.8',ra:'11.40.70.47',wt:'31.24.22.19',ws:'14.9.8.11.9.4'};
 var nl=(navigator.language||'en').toLowerCase();
 var tr=(q.l||nl.slice(0,2))==='tr';
 document.documentElement.lang=tr?'tr':'en';
@@ -55,7 +55,7 @@ var T=tr?{
  note:'Görsel telefonunuzda hazırlanır; maç bilgileriniz bize gönderilmez.',
  demo:'Bu örnek bir karttır. Kendi kartınız için saatte maç özetinde START, sonra "Telefonda paylaş".',
  foot:'Saatinizde padel ve tenis skoru',
- flow:'Maç akışı',ace:'Ace',df:'Çift hata',w1:'1. serviste kazanılan',w2:'2. serviste kazanılan',ret:'Karşılamada kazanılan',rally:'En uzun ralli (vuruşunuz)',gold:'Belirleyici puan',gtime:'Oyun başına',
+ flow:'Maç akışı',wn:'Winner',er:'Hatanız',wl:'W',el:'H',ace:'Ace',df:'Çift hata',w1:'1. serviste kazanılan',w2:'2. serviste kazanılan',ret:'Karşılamada kazanılan',rally:'En uzun ralli (vuruşunuz)',gold:'Belirleyici puan',gtime:'Oyun başına',
  est:'Ace ve çift hata tahminidir',nameUs:'Sizin adınız (ör. Ali & Can)',nameThem:'Rakip adı'
 }:{
  win:'WIN',loss:'LOSS',open:'MATCH',us:'US',them:'THEM',padel:'PADEL',tennis:'TENNIS',
@@ -66,7 +66,7 @@ var T=tr?{
  note:'The image is made on your phone; your match data is not sent to us.',
  demo:'This is a sample card. For your own: on the watch summary press START, then "Share on phone".',
  foot:'Padel and tennis score on your wrist',
- flow:'Match flow',ace:'Aces',df:'Double faults',w1:'1st serve pts won',w2:'2nd serve pts won',ret:'Return pts won',rally:'Longest rally (your shots)',gold:'Deciding points',gtime:'Per game',
+ flow:'Match flow',wn:'Winners',er:'Errors',wl:'W',el:'E',ace:'Aces',df:'Double faults',w1:'1st serve pts won',w2:'2nd serve pts won',ret:'Return pts won',rally:'Longest rally (your shots)',gold:'Deciding points',gtime:'Per game',
  est:'Aces and double faults are estimates',nameUs:'Your name (e.g. Ali & Sam)',nameThem:'Opponent name'
 };
 function $(id){return document.getElementById(id);}
@@ -85,6 +85,7 @@ var P=n2(q.p),SV=n2(q.sv),B=n2(q.b),X=q.x?n2(q.x):null,H=q.h?n2(q.h):null,Q=q.q?
 var w=+q.w;
 var A=q.a?n2(q.a):null,Fs=q.f?n2(q.f):null,RT=q.rt?n2(q.rt):null,RA=q.ra?n2(q.ra):null,GP=q.gp?n2(q.gp):null,GT=q.gt?n2(q.gt):null;
 var E=q.e?n2(q.e):[];
+var WT=q.wt?n2(q.wt):null,WS=q.ws?n2(q.ws):null;
 var G=[];(q.g||'').split('').forEach(function(ch){var v=parseInt(ch,16);for(var b=3;b>=0;b--)G.push((v>>b)&1);});
 G=G.slice(0,P[0]+P[1]);
 var metric=q.u!=='0';
@@ -104,7 +105,7 @@ function draw(story){
  g.fillStyle=BG;g.fillRect(0,0,W,Hh);
  var gr=g.createRadialGradient(W-120,140,10,W-120,140,620);gr.addColorStop(0,'rgba(228,255,58,.16)');gr.addColorStop(1,'rgba(228,255,58,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);
  g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=3;g.strokeRect(60,60,W-120,Hh-120);
- var k=story?1.32:1;              // hikâyede boşluklar büyür
+ var k=story?1.15:1;              // hikâyede boşluklar büyür
  var top=story?190:110;
  // başlık: top + Bagel, spor ve tarih
  g.fillStyle=BALL;g.beginPath();g.arc(128,top-14,22,0,7);g.fill();
@@ -154,6 +155,7 @@ function draw(story){
  // kutular
  var tiles=[];
  if(A){tiles.push([T.ace,String(A[0])],[T.df,String(A[1])]);}
+ if(WT){tiles.push([T.wn,String(WT[0])],[T.er,String(WT[1])]);}
  tiles.push([T.brk,(B[0]||0)+'/'+(B[1]||0)]);
  if(Fs&&Fs[0])tiles.push([T.w1,pc(pct(Fs[1],Fs[0]))]);
  if(Fs&&Fs[2])tiles.push([T.w2,pc(pct(Fs[3],Fs[2]))]);
@@ -177,13 +179,14 @@ function draw(story){
   if(fs>0)txt(T.first+' '+pc(pct(fs-X[5],fs)),W-110,y,MUT,'600',28,'right');
   y+=22;
   var items=[[T.fh,X[0],US],[T.bh,X[1],THEM],[T.oh,X[2],BALL],[T.sv1,X[4],AMBER]];
-  var sw=(W-220-3*20)/4,sh=story?150:116;
+  var sw=(W-220-3*20)/4,sh=story?150:116,ws=!!WS;if(ws)sh+=30;
   items.forEach(function(it,i){var cx=110+i*(sw+20);
    rr(cx,y,sw,sh,22,'rgba(255,255,255,.06)');rr(cx+22,y+16,sw-44,8,4,it[2]);
-   fit(String(it[1]),cx+22,y+sh*.6,INK,'800',50,'left',sw-44);fit(it[0],cx+22,y+sh*.86,MUT,'600',24,'left',sw-44);});
+   fit(String(it[1]),cx+22,y+(ws?sh*.5:sh*.6),INK,'800',50,'left',sw-44);fit(it[0],cx+22,y+(ws?sh*.7:sh*.86),MUT,'600',24,'left',sw-44);
+   if(ws&&i<3)fit(WS[i*2]+' '+T.wl+' · '+WS[i*2+1]+' '+T.el,cx+22,y+sh*.9,it[2],'700',24,'left',sw-44);});
  }
  // alt bilgi
- var fy=story?Hh-150:Hh-92;
+ var fy=story?Hh-130:Hh-92;
  fit(A?T.est:T.foot,110,fy,MUT,'600',A?24:28,'left',W-220-330);
  txt('sparklework.studio',W-110,fy,BALL,'800',30,'right');
 }
