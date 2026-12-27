@@ -57,7 +57,7 @@ var T=tr?{
  demo:'Bu örnek bir karttır. Kendi kartınız için saatte maç özetinde START, sonra "Telefonda paylaş".',
  foot:'Saatinizde padel ve tenis skoru',
  flow:'Maç akışı',wn:'Winner',er:'Hatanız',wl:'W',el:'H',ace:'Ace',df:'Çift hata',w1:'1. serviste kazanılan',w2:'2. serviste kazanılan',ret:'Karşılamada kazanılan',rally:'En uzun ralli (vuruşunuz)',gold:'Belirleyici puan',gtime:'Oyun başına',
- est:'Ace ve çift hata tahminidir',nameUs:'Sizin adınız (ör. Ali & Can)',nameThem:'Rakip adı',
+ est:'Ace ve çift hata tahminidir',top:'En yüksek hız',nameUs:'Sizin adınız (ör. Ali & Can)',nameThem:'Rakip adı',
  an:'Analiz',story2:'MAÇ HİKÂYESİ',cond:'BASKI VE KONDİSYON',prs:'Baskı puanı',prsHr:'Baskıda nabız',rec:'Toparlanma (15 sn)',pow:'Vuruş gücü',
  chPow:'Vuruş gücü',chHr:'Nabız',perGame:'oyun oyun',anNote:'Vuruş gücü saatin ivme ölçerinden göreli bir değerdir, km/s değildir.',
  sComeback:'İlk seti kaybettiniz ama maçı çevirdiniz.',sLostLead:'İlk seti aldınız ama rakip maçı çevirdi.',
@@ -82,7 +82,7 @@ var T=tr?{
  demo:'This is a sample card. For your own: on the watch summary press START, then "Share on phone".',
  foot:'Padel and tennis score on your wrist',
  flow:'Match flow',wn:'Winners',er:'Errors',wl:'W',el:'E',ace:'Aces',df:'Double faults',w1:'1st serve pts won',w2:'2nd serve pts won',ret:'Return pts won',rally:'Longest rally (your shots)',gold:'Deciding points',gtime:'Per game',
- est:'Aces and double faults are estimates',nameUs:'Your name (e.g. Ali & Sam)',nameThem:'Opponent name',
+ est:'Aces and double faults are estimates',top:'Top speed',nameUs:'Your name (e.g. Ali & Sam)',nameThem:'Opponent name',
  an:'Analysis',story2:'MATCH STORY',cond:'PRESSURE AND FITNESS',prs:'Pressure points',prsHr:'HR on pressure',rec:'Recovery (15 s)',pow:'Swing power',
  chPow:'Swing power',chHr:'Heart rate',perGame:'game by game',anNote:'Swing power is a relative value from the watch accelerometer, not km/h.',
  sComeback:'You lost the first set but turned the match around.',sLostLead:'You took the first set but your opponent came back.',
@@ -114,10 +114,12 @@ var w=+q.w;
 var A=q.a?n2(q.a):null,Fs=q.f?n2(q.f):null,RT=q.rt?n2(q.rt):null,RA=q.ra?n2(q.ra):null,GP=q.gp?n2(q.gp):null,GT=q.gt?n2(q.gt):null;
 var E=q.e?n2(q.e):[];
 var WT=q.wt?n2(q.wt):null,WS=q.ws?n2(q.ws):null;
+var VX=+q.vx||0;
 var PR=q.pr?n2(q.pr):null,RC=q.rc?n2(q.rc):null,FG=q.fg?n2(q.fg):null,GW=q.gw?n2(q.gw):[],GH=q.gh?n2(q.gh):[];
 var G=[];(q.g||'').split('').forEach(function(ch){var v=parseInt(ch,16);for(var b=3;b>=0;b--)G.push((v>>b)&1);});
 G=G.slice(0,P[0]+P[1]);
 var metric=q.u!=='0';
+function spd(v){return metric?Math.round(v*.036)+(tr?' km/sa':' km/h'):Math.round(v*.0223694)+' mph';}
 function distTxt(m){if(!metric)return (m/1609.34).toFixed(2)+' mi';return m>=1000?(m/1000).toFixed(2)+' km':m+' m';}
 var date=new Date((+q.t||0)*1000);
 var dTxt=date.toLocaleDateString(tr?'tr-TR':'en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -235,6 +237,7 @@ function draw(story){
  if(RA)tiles.push([T.rally,String(RA[0])]);
  if(GP)tiles.push([T.gold,GP[0]+'/'+GP[1]]);
  tiles.push([T.dur,hm(q.d)]);
+ if(VX)tiles.push([T.top,spd(VX)]);
  if(story){if(q.k)tiles.push([T.kcal,q.k]);if(q.m)tiles.push([T.dist,distTxt(+q.m)]);if(H)tiles.push([T.hr,H[0]+'/'+H[1]]);if(GT)tiles.push([T.gtime,ms(GT[0])]);}
  tiles=tiles.slice(0,story?9:6);
  var cols=3,tw=(W-220-2*20)/3,th=story?140:116;
