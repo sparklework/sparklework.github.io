@@ -73,6 +73,11 @@ window.SW_PRODUCTS = [
     desc: { en: 'Scenes of Makkah with prayer times and the iftar countdown', tr: 'Mekke sahneleri, namaz vakitleri ve iftar sayacı' },
     img: 'img/w-makkah.webp',
     store: 'https://apps.garmin.com/apps/317084cd-1c4f-4896-92a8-d168ce6e9c0e' },
+  { id: 'medina', name: 'Medina', kind: 'face', status: 'review', price: 'free', accent: '#5FB88A',
+    cat: { en: 'Cities', tr: 'Şehirler' },
+    desc: { en: 'Scenes of Medina with prayer times and the iftar countdown', tr: 'Medine sahneleri, namaz vakitleri ve iftar sayacı' },
+    img: 'img/w-medina.webp',
+    store: 'https://apps.garmin.com/apps/575c592c-c4fd-4cff-8207-39ce949e3556' },
   { id: 'istanbul', name: 'İstanbul', kind: 'face', status: 'soon', price: '$3.99', accent: '#E05A4F',
     cat: { en: 'Cities', tr: 'Şehirler' },
     desc: { en: 'Photo-realistic Bosphorus scenes, day and night', tr: 'Gündüz ve gece gerçekçi Boğaz sahneleri' },
@@ -260,6 +265,7 @@ window.SW_KW = {
   eid: 'eid bayram ramazan bayramı kurban bayramı eid al-fitr eid al-adha prayer namaz countdown mubarak hari raya lebaran idul fitri aidilfitri bakrid',
   breathe: 'stress stres breathing nefes relax rahatlama body battery wellness sağlık mindfulness meditation meditasyon level',
   makkah: 'makkah mecca mekke kaaba kabe kâbe clock tower saat kulesi hira nur dağı ramadan ramazan iftar sahur suhoor prayer times namaz vakitleri eid bayram islam',
+  medina: 'medina medine madinah prophets mosque mescid-i nebevi green dome yeşil kubbe ramadan ramazan iftar sahur suhoor prayer times namaz vakitleri eid bayram islam',
   stroke: 'rowing kürek kayak kano canoe paddle sup wind rüzgâr water su paddling dragon boat rudern kajak',
   istanbul: 'istanbul city şehir bosphorus boğaz turkey türkiye scene manzara',
   pixel: 'pixel retro 8-bit game oyun',
@@ -315,7 +321,7 @@ window.SW_TOPICS = {
   eid:      { t: 'eid bayram bayramı ramazan bayramı şeker bayramı kurban bayramı eid al-fitr eid al-adha eid mubarak lebaran hari raya',
               p: ['eid', 'hijri'] },
   islam:    { t: 'islam islamic islami muslim müslüman dini religious faith maneviyat hijri hicri hijriyah',
-              p: ['salah', 'qibla', 'makkah', 'siyam', 'eid', 'fajr', 'salahanalog', 'hijri'] },
+              p: ['salah', 'qibla', 'makkah', 'medina', 'siyam', 'eid', 'fajr', 'salahanalog', 'hijri'] },
   qibla:    { t: 'qibla kıble kible kiblat kaaba kabe kâbe mecca mekke makkah compass pusula',
               p: ['qibla', 'salah', 'makkah'] },
   hijri:    { t: 'hijri hicri hijriyah islamic calendar hicri takvim kameri ay lunar month',
@@ -366,4 +372,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
