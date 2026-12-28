@@ -39,16 +39,20 @@ button, input { font: inherit; }
 .err { color: #FF7A7A; font-size: 13px; min-height: 1.4em; margin: 6px 0 0; }
 
 /* panel */
-.hero { position: relative; overflow: hidden; border-radius: 20px; padding: 24px 22px 20px;
-  background: radial-gradient(120% 140% at 100% 0%, rgba(255,138,61,.28), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(92,96,208,.30), transparent 60%), #0A0D12; border: 1px solid var(--line); }
-.hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 9px solid rgba(255,255,255,.06); pointer-events: none; }
-.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); font-weight: 600; }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5vw, 40px); margin: 6px 0 8px; }
-.lede { margin: 0; color: #C8CDD2; max-width: 62ch; }
-.lede b { color: #fff; font-weight: 600; }
-.bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 1; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(92,214,138,.18); display: inline-block; margin-right: 6px; }
-.bar .mute { margin-right: auto; }
+.hero { position: relative; border-radius: 18px; padding: 18px 20px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,138,61,.07), transparent 70%), var(--panel); }
+.hrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ttl { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 4vw, 30px); margin: 0; letter-spacing: -.01em; }
+.act { display: flex; align-items: center; gap: 8px; }
+.stat { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--mute); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.stat b { color: var(--fg); font-weight: 600; }
+.btn.ghost { font-size: 13px; padding: 5px 12px; color: var(--mute); }
+.btn.ghost:hover { color: var(--fg); }
+.lede { margin: 12px 0 0; color: var(--mute); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.lede b { color: var(--fg); font-weight: 600; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(92,214,138,.18); display: inline-block; margin-right: 8px; }
+.lede .up b { color: var(--ok); }
 
 .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0; }
@@ -199,14 +203,15 @@ details { color: var(--mute); font-size: 13px; }
 
 <main id="app" hidden>
   <header class="hero">
-    <div class="eyebrow"><img src="../img/mark.svg" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:8px">Sparklework · Connect IQ Store</div>
-    <h1>Mağaza paneli</h1>
-    <p class="lede" id="lede">Yükleniyor…</p>
-    <div class="bar">
-      <span class="mute"><span class="dot" id="dot"></span>Son ölçüm <span id="stamp">—</span> · ölçüm 3 saatte bir</span>
-      <button class="btn" id="refresh" type="button">Yenile</button>
-      <button class="btn" id="logout" type="button" title="Bu cihazda anahtarı unut">Kilitle</button>
+    <div class="hrow">
+      <div class="ttl"><img src="../img/mark.svg" alt="" width="22" height="22"><h1>Mağaza paneli</h1></div>
+      <div class="act">
+        <span class="stat" title="Ölçüm 3 saatte bir"><span class="dot" id="dot"></span><b id="stamp">—</b></span>
+        <button class="btn ghost" id="refresh" type="button">↻ Yenile</button>
+        <button class="btn ghost" id="logout" type="button" title="Bu cihazda anahtarı unut">Kilitle</button>
+      </div>
     </div>
+    <p class="lede" id="lede">Yükleniyor…</p>
   </header>
 
   <section class="tiles">
@@ -292,7 +297,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798485292"></script>
+<script src="../products.js?v=1798485912"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -396,17 +401,19 @@ details { color: var(--mute); font-size: 13px; }
     // ölçüm 3 saatte bir: son kayıt dünden eskiyse Mac ya da store_watch durmuş olabilir
     const stale = last && Date.now() - last.t > 2 * DAY;
     $('dot').classList.toggle('stale', !!stale);
-    $('dot').parentElement.title = stale ? 'Veri eski: Mac kapalı ya da store_watch çalışmıyor olabilir' : '';
+    $('dot').parentElement.title = stale ? 'Veri eski: Mac kapalı ya da store_watch çalışmıyor olabilir' : 'Son ölçüm · 3 saatte bir';
     $('topic').textContent = data.ntfy || '—';
 
     const top = prods.filter((p) => change(p.Ad) > 0).sort((a, b) => change(b.Ad) - change(a.Ad)).slice(0, 3).map((p) => p.Ad);
+    // başlık şeridi: toplamlar aşağıdaki kartlarda; burada yalnızca "ne değişti" (28 Ara: sade başlık)
     const lede = $('lede'); lede.replaceChildren();
     const b = (t) => el('b', null, t);
-    lede.append(b(nf.format(live)), ' ürün yayında; toplam ', b(nf.format(dl)), ' indirme, son 7 günde ', b(signed(chg7)), '. ');
-    if (top.length) lede.append('Yükselen: ', b(top.join(', ')), '. ');
-    lede.append('Yorum ', b(nf.format(reviewCount)), ', satış ', b(nf.format(qty)), ' adet.');
+    const item = (cls, ...xs) => { const s = el('span', cls); s.append(...xs); lede.append(s); };
+    item('up', 'Son 7 gün ', b(signed(chg7)), ' indirme');
+    if (top.length) item(null, 'Yükselen ', b(top.join(', ')));
     const dayMoves = dayDiff(hist, totals.length > 1 ? totals.at(-2).d : null, last && last.d);
-    if (dayMoves.length) lede.append(' Son gün: ', b(dayMoves.map(([n, v]) => n + ' ' + signed(v)).join(', ')), '.');
+    if (dayMoves.length) item(null, 'Son gün ', b(dayMoves.slice(0, 3).map(([n, v]) => n + ' ' + signed(v)).join(', ')));
+    if (reviewCount || qty) item(null, 'Yorum ', b(nf.format(reviewCount)), ' · satış ', b(nf.format(qty)));
 
     spark(totals); chart(totals, hist);
     queueMicrotask(applyQ); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
