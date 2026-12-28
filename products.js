@@ -50,7 +50,7 @@ window.SW_PRODUCTS = [
     store: 'https://apps.garmin.com/apps/dd94a205-5e04-400a-a3e0-1e25194a6fa3' },
   { id: 'summit', name: 'Summit', kind: 'face', status: 'live', price: 'free', accent: '#8EDBFF',
     cat: { en: 'Outdoor', tr: 'Doğa' },
-    desc: { en: 'Altitude, pressure and storm alert', tr: 'İrtifa, basınç ve fırtına uyarısı' },
+    desc: { en: 'Altitude and pressure trend', tr: 'İrtifa ve basınç eğilimi' },
     img: 'img/w-summit.webp',
     store: 'https://apps.garmin.com/apps/3feee6a1-a2d3-4d7c-b930-ab8c8d26e101' },
   { id: 'eid', name: 'Eid', kind: 'face', status: 'live', price: 'free', accent: '#E9C46A',
@@ -91,7 +91,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'Analog GMT with a Zulu hand and day-night bezel', tr: 'Zulu ibreli ve gündüz-gece kadranlı analog GMT' },
     img: 'img/w-pilot.webp', page: 'pro.html#pilot' },
   { id: 'heritage', name: 'Heritage', kind: 'face', status: 'soon', price: '$2.99', accent: '#C9A46A',
-    cat: { en: 'Classic', tr: 'Klasik' },
+    cat: { en: 'Analog', tr: 'Analog' },
     desc: { en: 'Sunburst analog with a daylight subdial', tr: 'Gün ışığı alt kadranlı güneş ışınlı analog' },
     img: 'img/w-heritage.webp', page: 'pro.html#heritage' },
   { id: 'daylight', name: 'Daylight', kind: 'face', status: 'soon', price: '$2.99', accent: '#F2B33D',
@@ -257,7 +257,7 @@ window.SW_KW = {
   nowruz: 'nowruz nevruz spring bahar equinox ekinoks sunrise sunset gün doğumu gün batımı norooz navruz novruz newroz persian new year iran',
   zone: 'running koşu heart rate zones nabız bölgeleri training antrenman hr zone 2 runner pulse bölgesi',
   mono: 'minimal black white siyah beyaz simple sade 24 hour monochrome grayscale greyscale 24h',
-  summit: 'altitude irtifa barometer barometre pressure basınç storm fırtına hiking yürüyüş dağ mountain outdoor altimeter altimetre alert uyarısı elevation rakım',
+  summit: 'altitude irtifa barometer barometre pressure basınç hiking yürüyüş dağ mountain outdoor altimeter altimetre elevation rakım',
   eid: 'eid bayram ramazan bayramı kurban bayramı eid al-fitr eid al-adha prayer namaz countdown mubarak hari raya lebaran idul fitri aidilfitri bakrid',
   breathe: 'stress stres breathing nefes relax rahatlama body battery wellness sağlık mindfulness meditation meditasyon level',
   makkah: 'makkah mecca mekke kaaba kabe kâbe clock tower saat kulesi hira nur dağı ramadan ramazan iftar sahur suhoor prayer times namaz vakitleri eid bayram islam',
@@ -332,14 +332,14 @@ window.SW_TOPICS = {
   running:  { t: 'running run koşu runner koşucu training antrenman pace tempo race yarış marathon maraton',
               p: ['zone', 'marathon', 'raceday', 'triathlon', 'recovery'] },
   fitness:  { t: 'fitness spor sport activity aktivite steps adım goal hedef',
-              p: ['steps', 'quest', 'zone', 'marathon', 'triathlon', 'horizon', 'horizonlite'] },
+              p: ['steps', 'quest', 'zone', 'marathon', 'triathlon', 'raceday', 'horizon', 'horizonlite'] },
   wellness: { t: 'wellness sağlık iyi yaşam stress stres body battery rest dinlenme recovery toparlanma relax rahatlama',
-              p: ['breathe', 'recovery', 'sleep', 'horizon', 'horizonlite'] },
+              p: ['breathe', 'recovery', 'sleep', 'fast'] },
   sleep:    { t: 'sleep uyku bedtime yatış night gece sleep score uyku puanı',
               p: ['sleep', 'recovery'] },
   outdoor:  { t: 'outdoor doğa hiking yürüyüş trekking mountain dağ adventure macera',
-              p: ['summit', 'topo', 'piste', 'nordic', 'daylight', 'moon', 'horizon', 'stroke'] },
-  altitude: { t: 'altitude irtifa elevation yükseklik barometer barometre pressure basınç storm fırtına',
+              p: ['summit', 'topo', 'piste', 'nordic', 'daylight', 'moon', 'stroke'] },
+  altitude: { t: 'altitude irtifa elevation yükseklik barometer barometre pressure basınç',
               p: ['summit', 'topo', 'piste', 'horizon'] },
   sky:      { t: 'sun güneş sunrise sunset gün doğumu gün batımı daylight gün ışığı moon ay moon phase ay evresi sky gökyüzü',
               p: ['horizon', 'horizonlite', 'daylight', 'nowruz', 'moon', 'nordic', 'synthwave', 'salah', 'marrakesh', 'heritage'] },
@@ -356,6 +356,26 @@ window.SW_TOPICS = {
   retro:    { t: 'retro vintage nostalji 80s 8-bit digital dijital',
               p: ['pixel', 'lcd', 'synthwave', 'terminal'] },
 };
+// Bir ürün birden çok filtrede görünür (28 Ara: Salah Analog "Analog" filtresinde yoktu). Anahtar = filtre adı (cat.en),
+// liste = kendi kategorisi başka olup o filtrede de görünmesi gerekenler. Yeni ürün: ilgili filtrelere ekle; tools/site_tags.py denetler.
+window.SW_CHIPS = {
+  'Analog':      ['chrono', 'gmt', 'pilot', 'salahanalog'],
+  'Sky & faith': ['makkah', 'medina', 'siyam', 'eid', 'moon', 'daylight', 'horizon', 'horizonlite', 'nowruz'],
+  'Running':     ['triathlon'],
+  'Fitness':     ['zone', 'marathon', 'raceday', 'triathlon', 'horizon', 'horizonlite'],
+  'Wellness':    ['recovery'],
+  'Outdoor':     ['stroke'],
+  'Travel':      ['gmt', 'pilot', 'duo', 'meridian'],
+  'Water sports':['triathlon'],
+  'Retro':       ['synthwave', 'terminal'],
+  'Minimal':     ['twelve'],
+};
+window.SW_ALSO = function (id) {
+  var C = window.SW_CHIPS || {}, out = [];
+  for (var k in C) if (C[k].indexOf(id) >= 0) out.push(k);
+  return out;
+};
+
 // Ürünün bütün arama metni: ad, kategori, açıklama, kendi sözcükleri ve konuları
 window.SW_TERMS = function (id) {
   var P = (window.SW_PRODUCTS || []).find(function (x) { return x.id === id; }), out = [];
@@ -367,4 +387,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz vakti", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "diver": "Dalgıç", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
