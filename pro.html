@@ -114,6 +114,11 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .f .k{color:var(--mut);font:600 14px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .f .pr{display:inline-block;margin:6px 0 10px;font:800 20px Figtree,sans-serif;color:var(--a)}
 .f p{margin:0 0 8px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.chip{background:transparent;border:1px solid #2a3138;color:var(--soft);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 18px;height:40px;cursor:pointer;transition:border-color .25s,color .25s}
+.chip:hover,.chip.on{border-color:var(--or,#FF8A3D);color:var(--ink)}
+.chip.pr{border-color:#3a4148}.chip.pr.on{border-color:var(--or,#FF8A3D);background:rgba(255,138,61,.12)}
+.chips .sep{width:1px;height:26px;background:#2a3138;align-self:center;margin:0 6px}
 /* 29 Ara (kullanıcı): ana sayfadaki kart gibi; üstüne gelince kenar ve alt gölge kadranın renginde, parıltı geçer */
 .f{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
 .f:before{transition:opacity .6s ease}
@@ -197,6 +202,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
   </div>
  </div>
  <div class="srch" id="srch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search watch faces"><kbd aria-hidden="true">/</kbd><button class="x" id="qx" type="button" aria-label="Clear">×</button></div>
+ <div class="chips" id="cchips"></div>
  <p class="nores" id="nores" hidden><span class="en">No watch face matches.</span><span class="tr">Eşleşen kadran yok.</span> <button type="button" id="qreset"><span class="en">Show all</span><span class="tr">Hepsini göster</span></button></p>
  <div class="faces">
 
@@ -498,7 +504,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.studio</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
-<script src="products.js?v=1798547035"></script>
+<script src="products.js?v=1798547294"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
 const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
@@ -544,14 +550,26 @@ const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\
 const KW=window.SW_KW||{},arts=[...document.querySelectorAll('.faces .f')];
 arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(window.SW_TERMS?window.SW_TERMS(a.id):(KW[a.id]||''))));
 const qi=document.getElementById('q'),sr=document.getElementById('srch'),nr=document.getElementById('nores');
+/* 29 Ara (kullanıcı): ana sayfadaki gibi filtreler: Tümü, Mağazada (yayında olanlar), kategoriler (products.js cat + SW_CHIPS) */
+const PP={};(window.SW_PRODUCTS||[]).forEach(p=>PP[p.id]=p);
+const sp=o=>`<span class="en">${o.en}</span><span class="tr">${o.tr}</span>`;
+const cats=[],fl={live:false,c:''};
+arts.forEach(a=>{const p=PP[a.id];if(!p)return;const cs=[p.cat.en].concat(window.SW_ALSO?window.SW_ALSO(a.id):[]);a.dataset.cat=cs.join('|');a.dataset.live=p.status==='live'&&p.store?'1':'';
+ cs.forEach(en=>{if(cats.some(c=>c.en===en))return;const src=(window.SW_PRODUCTS||[]).find(x=>x.cat.en===en);if(src)cats.push(src.cat)})});
+const ch=document.getElementById('cchips');
+ch.innerHTML=`<button class="chip on" data-all="1">${sp({en:'All',tr:'Tümü'})}</button>`+(arts.some(a=>a.dataset.live)?`<button class="chip pr" data-live="1">${sp({en:'In the store',tr:'Mağazada'})}</button>`:'')+'<span class="sep" aria-hidden="true"></span>'+cats.filter(c=>arts.filter(a=>(a.dataset.cat||'').split('|').includes(c.en)).length).map(c=>`<button class="chip" data-c="${c.en}">${sp(c)}</button>`).join('');
+ch.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.all){fl.live=false;fl.c=''}else if(b.dataset.live){fl.live=!fl.live}else{fl.c=fl.c===b.dataset.c?'':b.dataset.c}
+ ch.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.all?!fl.live&&!fl.c:x.dataset.live?fl.live:x.dataset.c===fl.c));
+ setQ(qi.value)};
 const setQ=v=>{if(qi.value!==v)qi.value=v;const w=norm(v).split(/\s+/).filter(Boolean);let n=0;
- arts.forEach(a=>{const ok=w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});
+ arts.forEach(a=>{const ok=(!fl.live||a.dataset.live)&&(!fl.c||(a.dataset.cat||'').split('|').includes(fl.c))&&w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});
  nr.hidden=n>0;sr.classList.toggle('has',!!v);
  const u=new URL(location.href);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)};
 qi.addEventListener('input',()=>setQ(qi.value));
 qi.addEventListener('keydown',e=>{if(e.key==='Escape'){setQ('');qi.blur()}});
 document.getElementById('qx').onclick=()=>{setQ('');qi.focus()};
-document.getElementById('qreset').onclick=()=>{setQ('');qi.focus()};
+document.getElementById('qreset').onclick=()=>{fl.live=false;fl.c='';ch.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',!!x.dataset.all));setQ('');qi.focus()};
 addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus();qi.select();qi.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}});
 const q0=new URLSearchParams(location.search).get('q');if(q0){setQ(q0);document.getElementById('faces').scrollIntoView()}
 </script>
