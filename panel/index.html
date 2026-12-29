@@ -219,7 +219,7 @@ details { color: var(--mute); font-size: 13px; }
     <a class="card tile link" href="#prodCard" style="--c:var(--ok)" title="Ürünler"><div class="label">Yayında ›</div><div class="big skel" id="kLive">0</div><div class="sub"><b id="kAll">—</b> üründen · <b id="kWait">—</b> onay bekliyor</div></a>
     <a class="card tile link" href="#prodCard" style="--c:var(--warn)" title="Ürünler"><div class="label">Ortalama puan ›</div><div class="big skel" id="kRate">0</div><div class="sub"><b id="kRated">—</b> üründe puan · hedef 4,5+</div></a>
     <a class="card tile link" href="#reviewsCard" style="--c:var(--blue)" title="Son yorumlar"><div class="label">Yorum ›</div><div class="big skel" id="kRev">0</div><div class="sub" id="kRevSub">48 saatte cevapla</div></a>
-    <a class="card tile link" href="#salesCard" style="--c:var(--pink)" title="Satışlar"><div class="label">Satış ›</div><div class="big skel" id="kQty">0</div><div class="sub">Ciro <b id="kUsd" class="money">—</b><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="Ciroyu göster" title="Ciroyu göster (30 sn sonra yeniden gizlenir)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg></button></div></a>
+    <a class="card tile link" href="#salesCard" style="--c:var(--pink)" title="Satışlar"><div class="label">Satış ›</div><div class="big skel" id="kQty">0</div><div class="sub">Deneme <b id="kTrial">—</b> · Ciro <b id="kUsd" class="money">—</b><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="Ciroyu göster" title="Ciroyu göster (30 sn sonra yeniden gizlenir)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg></button></div></a>
   </section>
 
   <section class="cols">
@@ -265,7 +265,7 @@ details { color: var(--mute); font-size: 13px; }
       <div id="reviews"></div>
     </div>
     <div class="card" id="salesCard">
-      <h2>Satışlar · ürün başına</h2>
+      <h2>Deneme ve satış · ürün başına</h2>
       <div id="sales"></div>
     </div>
   </section>
@@ -297,7 +297,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798547746"></script>
+<script src="../products.js?v=1798566149"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -386,8 +386,12 @@ details { color: var(--mute); font-size: 13px; }
     const dl = prods.reduce((a, p) => a + (p.dl || 0), 0);
     const rated = prods.filter((p) => p.rate > 0);
     const rating = rated.length ? rated.reduce((a, p) => a + p.rate, 0) / rated.length : null;
-    const qty = sales.reduce((a, s) => a + (num(s.Adet) || 0), 0);
-    const rev$ = sales.reduce((a, s) => a + (num(s['Ciro (USD)']) || 0), 0);
+    // WearCheckout (tools/wc_sync.py, 2 dakikada bir): Ürünler sekmesinde Deneme / Satış / Ciro sütunları
+    const wc = prods.filter((p) => p['Deneme'] !== undefined && p['Deneme'] !== '');
+    const wsum = (k) => wc.reduce((a, p) => a + (num(p[k]) || 0), 0);
+    const trials = wsum('Deneme'), trials24 = wsum('Deneme 24 saat');
+    const qty = sales.length ? sales.reduce((a, s) => a + (num(s.Adet) || 0), 0) : wsum('Satış');
+    const rev$ = sales.length ? sales.reduce((a, s) => a + (num(s['Ciro (USD)']) || 0), 0) : wsum('Ciro (USD)');
     const reviewCount = revs.length;
 
     const set = (id, txt) => { const e = $(id); e.textContent = txt; e.classList.remove('skel'); };
@@ -396,7 +400,7 @@ details { color: var(--mute); font-size: 13px; }
     const waitNames = prods.filter((p) => /bekl/i.test(p.Durum || '')).map((p) => p.Ad);
     if (waitNames.length) $('kWait').parentElement.title = 'Onay bekleyen: ' + waitNames.join(', ');
     set('kRate', rating == null ? '—' : rating.toFixed(1).replace('.', ',')); set('kRated', nf.format(rated.length));
-    set('kRev', nf.format(reviewCount)); set('kQty', nf.format(qty)); money($('kUsd'), usd.format(rev$));
+    set('kRev', nf.format(reviewCount)); set('kQty', nf.format(qty)); set('kTrial', wc.length ? nf.format(trials) : '—'); money($('kUsd'), usd.format(rev$));
     const lastRev = revs.map((r) => r.Tarih).sort().at(-1);
     $('kRevSub').textContent = lastRev ? 'Son yorum ' + fmtD(lastRev) + ' · 48 saatte cevapla' : '48 saatte cevapla';
     $('stamp').textContent = last ? fmtD(last.d) : '—';
@@ -415,10 +419,11 @@ details { color: var(--mute); font-size: 13px; }
     if (top.length) item(null, 'Yükselen ', b(top.join(', ')));
     const dayMoves = dayDiff(hist, totals.length > 1 ? totals.at(-2).d : null, last && last.d);
     if (dayMoves.length) item(null, 'Son gün ', b(dayMoves.slice(0, 3).map(([n, v]) => n + ' ' + signed(v)).join(', ')));
+    if (wc.length) item(null, 'Pro denemesi ', b(nf.format(trials)), trials24 ? ' (24 saatte ' : '', ...(trials24 ? [b(signed(trials24)), ')'] : []));
     if (reviewCount || qty) item(null, 'Yorum ', b(nf.format(reviewCount)), ' · satış ', b(nf.format(qty)));
 
     spark(totals); chart(totals, hist);
-    queueMicrotask(applyQ); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales);
+    queueMicrotask(applyQ); goals(dl, reviewCount, rating, qty); products(prods, change); moves(prods, hist); events(); cats(prods); reviews(revs); salesTable(sales, wc);
   }
 
   // iki gün arasında artan ürünler: [[ad, fark], …] (büyükten küçüğe)
@@ -633,8 +638,22 @@ details { color: var(--mute); font-size: 13px; }
   $('pqx').addEventListener('click', () => { $('pq').value = ''; applyQ(); $('pq').focus(); });
   addEventListener('keydown', (e) => { if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && !$('app').hidden) { e.preventDefault(); $('pq').focus(); } });
 
-  function salesTable(sales) {
+  function salesTable(sales, wc) {
     const box = $('sales'); box.replaceChildren();
+    if (wc && wc.length) {   // ürün başına deneme ve satış (WearCheckout, gerçek kullanıcılar)
+      const t = el('table'), hd = t.createTHead().insertRow();
+      [['Ürün', ''], ['Deneme', 'r'], ['24 saat', 'r'], ['7 gün', 'r'], ['Son deneme', 'r'], ['Satış', 'r'], ['Ciro', 'r']].forEach(([x, c]) => hd.append(el('th', c, x)));
+      const tb = t.createTBody();
+      [...wc].sort((a, b) => (num(b['Deneme']) || 0) - (num(a['Deneme']) || 0)).forEach((p) => {
+        const tr = tb.insertRow(); tr.insertCell().textContent = p.Ad;
+        ['Deneme', 'Deneme 24 saat', 'Deneme 7 gün'].forEach((k) => { const c = tr.insertCell(); c.className = 'r'; c.textContent = nf.format(num(p[k]) || 0); });
+        const s = tr.insertCell(); s.className = 'r'; const d = String(p['Son deneme'] || ''); s.textContent = d ? fmtD(d.slice(0, 10)).slice(0, 5) + ' ' + d.slice(11, 16) : '—';
+        const q = tr.insertCell(); q.className = 'r'; q.textContent = nf.format(num(p['Satış']) || 0);
+        const c = tr.insertCell(); c.className = 'r'; money(c, usd.format(num(p['Ciro (USD)']) || 0));
+      });
+      box.append(t, el('p', 'mute', 'WearCheckout\'tan 2 dakikada bir; bizim test saatlerimiz sayılmaz. Deneme 14 gün sürer, sonra satın alma QR\'ı çıkar.'));
+      if (!sales.length) return;
+    }
     if (!sales.length) { box.append(el('p', 'mute', 'Henüz satış yok. Pro kadranlar için ödeme (WearCheckout + Polar) bağlanınca her satış tablonun Satışlar sekmesine yazılır, burada ürün başına adet ve ciro görünür.')); return; }
     const m = new Map();
     sales.forEach((s) => { const k = s['Ürün'] || '—', o = m.get(k) || { q: 0, u: 0 }; o.q += num(s.Adet) || 0; o.u += num(s['Ciro (USD)']) || 0; m.set(k, o); });
@@ -666,6 +685,8 @@ details { color: var(--mute); font-size: 13px; }
   $('refresh').addEventListener('click', () => { location.replace(location.pathname + '?v=' + Date.now()); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => data && render(), 200); });
   document.addEventListener('visibilitychange', () => { const k = localStorage.getItem(LS); if (!document.hidden && k && data) open(k); });
+  // 29 Ara: WearCheckout denemeleri 2 dakikada bir tabloya yazılıyor; açık sayfa da 2 dakikada bir tazelenir
+  setInterval(() => { const k = localStorage.getItem(LS); if (!document.hidden && k && data) open(k); }, 120000);
 
   const k = localStorage.getItem(LS);
   if (k) { $('app').hidden = false; open(k); } else showLock('');
