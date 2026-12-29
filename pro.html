@@ -114,6 +114,9 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 22px;font-weight:900}
 .f .k{color:var(--mut);font:600 14px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .f .pr{display:inline-block;margin:6px 0 10px;font:800 20px Figtree,sans-serif;color:var(--a)}
 .f p{margin:0 0 8px;color:var(--soft)}
+.f.live{cursor:pointer;transition:border-color .2s,transform .2s}.f.live:hover{border-color:var(--a);transform:translateY(-2px)}
+.f .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:9px 18px;border-radius:999px;background:var(--a);color:#07090c;font:700 15px Figtree,sans-serif;text-decoration:none}
+.f .go:hover{filter:brightness(1.1)}
 .f b{color:var(--ink)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 .st{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -485,7 +488,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.studio</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
-<script src="products.js?v=1798545958"></script>
+<script src="products.js?v=1798546937"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
 const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
@@ -495,6 +498,11 @@ set(l||((navigator.language||'').startsWith('tr')?'tr':'en'));
 b.onclick=()=>set(h.lang==='en'?'tr':'en');
 /* Türkçe karşılık: adın yanında yalnızca TR modda */
 (()=>{const G=window.SW_GLOSS||{};document.querySelectorAll('.faces .f').forEach(a=>{const g=G[a.id],h=a.querySelector('h3');if(g&&h&&!h.querySelector('.gl'))h.insertAdjacentHTML('beforeend',`<span class="tr gl">${g}</span>`)})})();
+/* 29 Ara (kullanıcı): mağazada yayında olan kadranın kartı Connect IQ mağaza sayfasını açar (link products.js'ten) */
+(()=>{const P={};(window.SW_PRODUCTS||[]).forEach(p=>{if(p.status==='live'&&p.store)P[p.id]=p.store});
+document.querySelectorAll('.faces .f').forEach(a=>{const u=P[a.id];if(!u)return;a.classList.add('live');
+ const d=a.querySelector(':scope>div');d.insertAdjacentHTML('beforeend',`<a class="go" href="${u}" target="_blank" rel="noopener"><span class="en">Get it in the store ›</span><span class="tr">Mağazadan indirin ›</span></a>`);
+ a.addEventListener('click',e=>{if(e.target.closest('a')||String(getSelection()).length)return;window.open(u,'_blank','noopener')})})})();
 /* özellik kartları: görününce sırayla belirir */
 (()=>{const fs=[...document.querySelectorAll('.ft')];fs.forEach((f,i)=>f.style.setProperty('--d',(i%4)*.07+'s'));
 if(!('IntersectionObserver' in window)){fs.forEach(f=>f.classList.add('in'));return}
