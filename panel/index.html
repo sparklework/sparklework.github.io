@@ -355,7 +355,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798567984"></script>
+<script src="../products.js?v=1798568240"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -644,9 +644,11 @@ details { color: var(--mute); font-size: 13px; }
     const now = Date.now(), left = Math.max(0, Math.ceil((END - now) / DAY)), pass = Math.min(1, Math.max(0, (now - START) / (END - START)));
     $('goalLeft').textContent = `${left} gün kaldı · süre %${Math.round(pass * 100)}`;
     const box = $('goals'); box.replaceChildren();
+    // Pro denemesi hedefi basamaklı (29 Ara, kullanıcı): 100'e ulaşınca 500, sonra 1000
+    const tg = [100, 500, 1000].find((g) => trials < g) || 1000, nfg = (g) => nf.format(g);
     [
       { n: 'İndirme (Lite hedefi 10 bin)', v: dl, g: 10000, f: nf.format(dl) + ' / 10.000', c: 'var(--acc)' },
-      { n: 'Pro denemesi', v: trials, g: 100, f: nf.format(trials) + ' / 100', c: 'var(--trial)' },
+      { n: 'Pro denemesi', v: trials, g: tg, f: nf.format(trials) + ' / ' + nfg(tg), c: 'var(--trial)' },
       { n: 'İlk satış', v: qty, g: 1, f: qty ? nf.format(qty) + ' satış' : 'Bekleniyor', c: 'var(--buy)' },
       { n: 'Amiralde yorum', v: M.revs.length, g: 20, f: M.revs.length + ' / 20', c: 'var(--blue)' },
       { n: 'Puan', v: rating || 0, g: 4.5, f: (rating ? rating.toFixed(1).replace('.', ',') : '—') + ' / 4,5', c: 'var(--warn)' },
