@@ -504,7 +504,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.studio</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
-<script src="products.js?v=1798547490"></script>
+<script src="products.js?v=1798547746"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
 const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
@@ -546,7 +546,7 @@ const onTop=()=>{const max=h.scrollHeight-h.clientHeight,y=h.scrollTop;tb.classL
 addEventListener('scroll',onTop,{passive:true});onTop();
 tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 // arama: kart metni (iki dil) + products.js arama sözcükleri; Türkçe harfler ve aksanlar fark etmez
-const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/['’]/g,'');
 const KW=window.SW_KW||{},arts=[...document.querySelectorAll('.faces .f')];
 arts.forEach(a=>a.dataset.s=norm(a.id+' '+a.textContent+' '+(window.SW_TERMS?window.SW_TERMS(a.id):(KW[a.id]||''))));
 const qi=document.getElementById('q'),sr=document.getElementById('srch'),nr=document.getElementById('nores');
@@ -568,6 +568,8 @@ ch.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
  setQ(qi.value)};
 const setQ=v=>{if(qi.value!==v)qi.value=v;const w=norm(v).split(/\s+/).filter(Boolean);let n=0;
  arts.forEach(a=>{const ok=(!fl.live||a.dataset.live)&&(!fl.c||(a.dataset.cat||'').split('|').includes(fl.c))&&w.every(x=>a.dataset.s.includes(x));a.style.display=ok?'':'none';if(ok)n++});
+ /* 29 Ara: seçili filtrede sonuç yok ama aramaya uyan kadran varsa filtre kalkar (yılbaşı + Gökyüzü filtresi boş çıkıyordu) */
+ if(!n&&w.length&&(fl.live||fl.c)&&arts.some(a=>w.every(x=>a.dataset.s.includes(x)))){fl.live=false;fl.c='';ch.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',!!x.dataset.all));return setQ(v)}
  nr.hidden=n>0;sr.classList.toggle('has',!!v);
  const u=new URL(location.href);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)};
 qi.addEventListener('input',()=>setQ(qi.value));

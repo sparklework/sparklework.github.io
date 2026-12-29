@@ -341,7 +341,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer><div class="w"><span>© 2026 Sparklework · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a></span><span><span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır.</span></span></div></footer>
 
-<script src="products.js?v=1798547490"></script>
+<script src="products.js?v=1798547746"></script>
 <script>
 {
 document.body.classList.remove('nojs');
@@ -370,7 +370,7 @@ const S={live:{en:'Connect IQ Store',tr:'Connect IQ Store'},review:{en:'In revie
 const sp=o=>`<span class="en">${o.en}</span><span class="tr">${o.tr}</span>`;
 const cats=[];P.forEach(p=>{if(!cats.some(c=>c.en===p.cat.en))cats.push(p.cat)});
 // arama: büyük/küçük harf, Türkçe harfler ve aksanlar fark etmez (İ/ı, â, ş…)
-const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/['’]/g,'');
 const KW=window.SW_KW||{};
 const hay=p=>norm([p.name,p.id,p.cat.en,p.cat.tr,p.desc.en,p.desc.tr,L[p.kind].en,L[p.kind].tr,p.price==='free'?'free ücretsiz':'pro',window.SW_TERMS?window.SW_TERMS(p.id):KW[p.id]].join(' '));
 const card=p=>{const href=p.status==='live'&&p.store?p.store:(p.page||null);const tag=href?'a':'div';
@@ -388,6 +388,8 @@ const fl={p:'',c:'',q:''};
 const apply=()=>{const words=norm(fl.q).split(/\s+/).filter(Boolean);let n=0;
  document.querySelectorAll('#cgrid .pc').forEach(c=>{const ok=(!fl.p||c.dataset.pr===fl.p)&&(!fl.c||c.dataset.cat.split('|').includes(fl.c))&&words.every(w=>c.dataset.s.includes(w));
   c.style.display=ok?'':'none';if(ok){n++;c.classList.add('in')}});
+ if(!n&&words.length&&(fl.p||fl.c)&&[...document.querySelectorAll('#cgrid .pc')].some(c=>words.every(w=>c.dataset.s.includes(w)))){   // 29 Ara: filtrede yok, aramada var: filtre kalkar
+  fl.p='';fl.c='';chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',!!x.dataset.all));return apply()}
  $('nores').hidden=n>0;$('srch').classList.toggle('has',!!fl.q)};
 chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
  if(b.dataset.all){fl.p='';fl.c=''}else if(b.dataset.p!=null){fl.p=fl.p===b.dataset.p?'':b.dataset.p}else{fl.c=fl.c===b.dataset.c?'':b.dataset.c}
