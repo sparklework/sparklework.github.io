@@ -364,7 +364,8 @@ window.SW_TOPICS = {
 // liste = kendi kategorisi başka olup o filtrede de görünmesi gerekenler. Yeni ürün: ilgili filtrelere ekle; tools/site_tags.py denetler.
 window.SW_CHIPS = {
   'Analog':      ['chrono', 'gmt', 'pilot', 'salahanalog'],
-  'Sky & faith': ['makkah', 'medina', 'siyam', 'eid', 'moon', 'daylight', 'horizon', 'horizonlite', 'nowruz'],
+  'Sky & faith': ['makkah', 'medina', 'siyam', 'eid', 'moon', 'daylight', 'horizon', 'horizonlite', 'nowruz', 'nordic'],
+  'Cities':      ['kyoto', 'marrakesh'],   // 29 Ara: şehir kadranları Sanat'ta da (Şehirler'de yalnız İstanbul vardı)
   'Running':     ['triathlon'],
   'Fitness':     ['zone', 'marathon', 'raceday', 'triathlon', 'horizon', 'horizonlite'],
   'Wellness':    ['recovery'],

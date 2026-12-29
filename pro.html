@@ -504,7 +504,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <footer><div class="w">© 2026 Sparklework · <a href="./">sparklework.studio</a> · <a href="privacy.html"><span class="en">Privacy</span><span class="tr">Gizlilik</span></a> · <a href="refunds.html"><span class="en">Refunds</span><span class="tr">İade</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="tr">Koşullar</span></a> · <span class="en">Garmin and Connect IQ are trademarks of Garmin Ltd.; Sparklework is not affiliated with Garmin.</span><span class="tr">Garmin ve Connect IQ, Garmin Ltd.'in ticari markalarıdır; Sparklework Garmin ile bağlantılı değildir.</span></div></footer>
 
-<script src="products.js?v=1798547294"></script>
+<script src="products.js?v=1798547490"></script>
 <script>
 const h=document.documentElement,b=document.getElementById('lang');
 const set=l=>{h.lang=l;b.textContent=l==='en'?'TR':'EN';try{localStorage.setItem('lang',l)}catch(e){}
@@ -558,6 +558,10 @@ arts.forEach(a=>{const p=PP[a.id];if(!p)return;const cs=[p.cat.en].concat(window
  cs.forEach(en=>{if(cats.some(c=>c.en===en))return;const src=(window.SW_PRODUCTS||[]).find(x=>x.cat.en===en);if(src)cats.push(src.cat)})});
 const ch=document.getElementById('cchips');
 ch.innerHTML=`<button class="chip on" data-all="1">${sp({en:'All',tr:'Tümü'})}</button>`+(arts.some(a=>a.dataset.live)?`<button class="chip pr" data-live="1">${sp({en:'In the store',tr:'Mağazada'})}</button>`:'')+'<span class="sep" aria-hidden="true"></span>'+cats.filter(c=>arts.filter(a=>(a.dataset.cat||'').split('|').includes(c.en)).length).map(c=>`<button class="chip" data-c="${c.en}">${sp(c)}</button>`).join('');
+/* tek kadranlık filtre Pro sayfasında gösterilmez; o kadranın başka filtresi yoksa kalır (Vardiya) */
+const cnt=c=>arts.filter(a=>(a.dataset.cat||'').split('|').includes(c)).length;
+ch.querySelectorAll('[data-c]').forEach(b=>{const m=arts.filter(a=>(a.dataset.cat||'').split('|').includes(b.dataset.c));
+ if(m.length<2&&m.every(a=>a.dataset.cat.split('|').some(c=>c!==b.dataset.c&&cnt(c)>=2)))b.remove()});
 ch.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
  if(b.dataset.all){fl.live=false;fl.c=''}else if(b.dataset.live){fl.live=!fl.live}else{fl.c=fl.c===b.dataset.c?'':b.dataset.c}
  ch.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.all?!fl.live&&!fl.c:x.dataset.live?fl.live:x.dataset.c===fl.c));
