@@ -129,6 +129,13 @@ a { color: inherit; }
 .map .cty.has:hover, .map .cty.has:focus { fill-opacity: .45; outline: none; }
 .map .cty.on { fill-opacity: .6; stroke: #fff; stroke-opacity: 1; stroke-width: .9; }
 .map .cty.off { fill-opacity: .1; }
+.map .cty, .map .bub circle { vector-effect: non-scaling-stroke; }
+.map svg { touch-action: none; cursor: grab; }
+.map svg.drag { cursor: grabbing; }
+.zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 4; }
+.zoom button { all: unset; width: 30px; height: 30px; border-radius: 9px; background: rgba(19,24,32,.9); border: 1px solid var(--line2); color: var(--fg); text-align: center; line-height: 30px; font-size: 16px; cursor: pointer; }
+.zoom button:hover { border-color: rgba(255,255,255,.3); }
+.zoom button:focus-visible { outline: 2px solid var(--acc); }
 .map .bub { cursor: pointer; transition: opacity .15s; outline: none; }
 .map .bub circle.halo { opacity: .18; }
 .map .bub:hover circle.core, .map .bub:focus circle.core, .map .bub.on circle.core { stroke: #fff; stroke-width: 1.6; }
@@ -348,7 +355,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798567786"></script>
+<script src="../products.js?v=1798567984"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -651,6 +658,79 @@ details { color: var(--mute); font-size: 13px; }
     });
   }
 
+  // ---- harita yakınlaştırma (29 Ara, kullanıcı): ülke seçilince ona yaklaşır, seçim kalkınca tüm dünya;
+  // + / − / ⤢ düğmeleri, sürükleyerek kaydırma, iki parmak ya da trackpad (ctrl + tekerlek) ile yakınlaştırma
+  const FULL = [0, 0, 720, 262];
+  let VB = FULL.slice(), zoomCC = null, anim = 0, target = null;
+  function mapZoom(box, svg, bubs, W, H) {
+    const apply = (v) => {
+      VB = v; svg.setAttribute('viewBox', v.map((x) => x.toFixed(2)).join(' '));
+      const k = Math.pow(v[2] / W, .75); bubs.forEach(([c, r]) => c.setAttribute('r', (r * k).toFixed(2)));
+    };
+    const clamp = (v) => {
+      let [x, y, w, h] = v; w = Math.min(W, Math.max(24, w)); h = w * H / W;
+      x = Math.min(W - w, Math.max(0, x)); y = Math.min(H - h, Math.max(0, y)); return [x, y, w, h];
+    };
+    const go = (to, ms = 380) => {
+      to = clamp(to); const from = VB.slice(), t0 = performance.now(); cancelAnimationFrame(anim); target = to;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(to); target = null; return; }
+      const step = (now) => { const u = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - u, 3); apply(from.map((f, i) => f + (to[i] - f) * e)); if (u < 1) anim = requestAnimationFrame(step); else target = null; };
+      anim = requestAnimationFrame(step);
+    };
+    const fit = (c) => {
+      const path = [...svg.querySelectorAll('.cty')].find((p) => p.dataset.cc === c);
+      let bx;
+      if (path) {   // çok parçalı ülkede (ABD: Alaska, Hawaii) en büyük kara parçasına yaklaşır
+        let best = null;
+        path.getAttribute('d').split('M').filter(Boolean).forEach((d) => {
+          const tmp = svgEl('path', { d: 'M' + d }); svg.append(tmp); const q = tmp.getBBox(); tmp.remove();
+          if (!best || q.width * q.height > best.width * best.height) best = q;
+        });
+        bx = [best.x, best.y, best.width, best.height];
+      }
+      else if (CC[c]) { const x = (CC[c][1] + 180) * 2, y = (74 - CC[c][0]) * 2.02; bx = [x - 10, y - 10, 20, 20]; }
+      else return FULL.slice();
+      const [x, y, w, h] = bx;
+      const pad = 1.6, ww = Math.max(w * pad, h * pad * W / H, 40), hh = ww * H / W;
+      return [x + w / 2 - ww / 2, y + h / 2 - hh / 2, ww, hh];
+    };
+    if (target) { cancelAnimationFrame(anim); VB = target; target = null; }   // yeniden çizim animasyonun ortasında gelirse hedefe atla
+    apply(clamp(VB));
+    if (S.cc !== zoomCC) { zoomCC = S.cc; go(S.cc ? fit(S.cc) : FULL.slice()); }
+    const by = (f, cx, cy) => { const [x, y, w, h] = VB, nw = w * f, nh = h * f; cx = cx ?? x + w / 2; cy = cy ?? y + h / 2; return [cx - (cx - x) * f, cy - (cy - y) * f, nw, nh]; };
+    const ctl = el('div', 'zoom');
+    [['+', 'Yakınlaştır', () => go(by(1 / 1.6), 220)], ['−', 'Uzaklaştır', () => go(by(1.6), 220)], ['⤢', 'Tüm dünya', () => go(FULL.slice())]].forEach(([s, l, f]) => {
+      const b = el('button', null, s); b.type = 'button'; b.title = l; b.setAttribute('aria-label', l); b.onclick = f; ctl.append(b);
+    });
+    box.append(ctl);
+    const toSvg = (ev) => { const r = svg.getBoundingClientRect(); return [VB[0] + (ev.clientX - r.left) / r.width * VB[2], VB[1] + (ev.clientY - r.top) / r.height * VB[3]]; };
+    svg.addEventListener('wheel', (ev) => {   // trackpad kıstırma ve ctrl/⌘ + tekerlek; düz tekerlek sayfayı kaydırır
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault(); cancelAnimationFrame(anim);
+      const [cx, cy] = toSvg(ev); apply(clamp(by(Math.exp(ev.deltaY * .01), cx, cy)));
+    }, { passive: false });
+    const pts = new Map(); let moved = false, pinch = 0;
+    svg.addEventListener('pointerdown', (ev) => { pts.set(ev.pointerId, [ev.clientX, ev.clientY]); moved = false; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    svg.addEventListener('pointermove', (ev) => {
+      if (!pts.has(ev.pointerId)) return;
+      const prev = pts.get(ev.pointerId), r = svg.getBoundingClientRect();
+      pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) { const mid = toSvg({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }); apply(clamp(by(pinch / d, mid[0], mid[1]))); }
+        pinch = d; moved = true; return;
+      }
+      const dx = ev.clientX - prev[0], dy = ev.clientY - prev[1];
+      if (!moved && Math.hypot(dx, dy) < 3) return;
+      if (!moved) { moved = true; svg.setPointerCapture(ev.pointerId); svg.classList.add('drag'); cancelAnimationFrame(anim); }
+      apply(clamp([VB[0] - dx / r.width * VB[2], VB[1] - dy / r.height * VB[3], VB[2], VB[3]]));
+    });
+    const up = (ev) => { pts.delete(ev.pointerId); if (pts.size < 2) pinch = 0; svg.classList.remove('drag'); };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    // sürükleme bittiğinde tıklama sayılmaz (ülke seçimi yanlışlıkla değişmesin)
+    svg.addEventListener('click', (ev) => { if (moved) { ev.stopPropagation(); ev.preventDefault(); moved = false; } }, true);
+  }
+
   // ---- harita ----
   function map(F) {
     const pros = scope(F).filter((p) => p.pro);
@@ -666,7 +746,8 @@ details { color: var(--mute); font-size: 13px; }
     const list = [...agg].filter(([, a]) => val(a) > 0).sort((x, y) => val(y[1]) - val(x[1]) || cname(x[0]).localeCompare(cname(y[0]), 'tr'));
     const box = $('map'); box.replaceChildren();
     const W = 720, H = 262, px = (lon) => (lon + 180) * 2, py = (lat) => (74 - lat) * 2.02;
-    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Ülkelere göre Pro saatleri' });
+    const svg = svgEl('svg', { viewBox: VB.join(' '), role: 'img', 'aria-label': 'Ülkelere göre Pro saatleri' });
+    const bubs = [];
     const max = Math.max(1, ...list.map(([, a]) => val(a)));
     const tip = el('div', 'tip'); tip.hidden = true;
     const pick = (c) => set({ cc: S.cc === c ? null : c });
@@ -681,7 +762,7 @@ details { color: var(--mute); font-size: 13px; }
     const WORLD = window.SW_WORLD;
     if (WORLD) {   // 29 Ara: ülke sınırları (Natural Earth 1:110m, site/panel/world.js); saati olan ülke durum rengine boyanır
       Object.keys(WORLD).forEach((c) => {
-        const a = hit.get(c), path = svgEl('path', { d: WORLD[c], class: 'cty' + (a ? ' has' : '') + (S.cc === c ? ' on' : S.cc && a ? ' off' : '') });
+        const a = hit.get(c), path = svgEl('path', { d: WORLD[c], 'data-cc': c, class: 'cty' + (a ? ' has' : '') + (S.cc === c ? ' on' : S.cc && a ? ' off' : '') });
         if (a) {
           path.style.color = colr(a); path.setAttribute('tabindex', 0); path.setAttribute('role', 'button'); path.setAttribute('aria-label', cname(c) + ', ' + val(a) + ' saat');
           const pos = CC[c] || [0, 0], show = () => tipAt(c, a, val(a), px(pos[1]), py(pos[0]) - 10);
@@ -703,7 +784,8 @@ details { color: var(--mute); font-size: 13px; }
       const n = val(a), rr = (WORLD ? 3 : 4.5) + (WORLD ? 5 : 8) * Math.sqrt(n / max), cx = px(pos[1]), cy = py(pos[0]);
       const g = svgEl('g', { class: 'bub' + (S.cc === c ? ' on' : S.cc ? ' off' : ''), tabindex: 0, role: 'button', 'aria-label': cname(c) + ', ' + n + ' saat' });
       g.style.color = colr(a);
-      g.append(svgEl('circle', { class: 'halo', cx, cy, r: rr + 6, fill: 'currentColor' }), svgEl('circle', { class: 'core', cx, cy, r: rr, fill: 'currentColor' }));
+      const c1 = svgEl('circle', { class: 'halo', cx, cy, r: rr + 6, fill: 'currentColor' }), c2 = svgEl('circle', { class: 'core', cx, cy, r: rr, fill: 'currentColor' });
+      g.append(c1, c2); bubs.push([c1, rr + 6], [c2, rr]);
       const showTip = () => tipAt(c, a, n, cx, cy - rr);
       g.addEventListener('pointerenter', showTip); g.addEventListener('focus', showTip);
       g.addEventListener('pointerleave', () => { tip.hidden = true; }); g.addEventListener('blur', () => { tip.hidden = true; });
@@ -712,6 +794,7 @@ details { color: var(--mute); font-size: 13px; }
       svg.append(g);
     });
     box.append(svg, tip);
+    mapZoom(box, svg, bubs, W, H);
     if (!list.length) box.append(el('p', 'empty', S.mode === 'buy' ? 'Henüz satın alma yok. İlk satış gelince ülkesi burada yeşil görünür.' : 'Bu seçimde Pro saati yok.'));
     const cl = $('clist'); cl.replaceChildren();
     $('clistT').textContent = list.length ? `${list.length} ülke · ${nf.format(list.reduce((s2, [, a]) => s2 + val(a), 0))} saat` : 'Ülke yok';
