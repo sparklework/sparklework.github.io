@@ -14,8 +14,8 @@
 <!-- Kilitli panel: sayfada veri yok. Veriler "Sparklework takip" tablosundan Apps Script ile,
      yalnızca okuma anahtarıyla gelir (anahtar store/stats/panel.json, bu cihazda localStorage).
      29 Ara 2026: yeni tasarım; ürün / ülke / kategori seçimi bütün kartları, grafiği, haritayı ve tabloları birlikte süzer.
-     Harita: WearCheckout'taki Pro saatleri ülkeye göre (tools/wc_sync.py "Ülkeler" sütunu); kara noktaları World Time'ın
-     5°'lik kara verisi (faces/worldtime/source/Cities.mc LAND). -->
+     Harita: WearCheckout'taki Pro saatleri ülkeye göre (tools/wc_sync.py "Ülkeler" sütunu); ülke sınırları site/panel/world.js
+     (Natural Earth 1:110m); o dosya yüklenemezse World Time'ın 5°'lik noktalı kara verisi. -->
 <style>
 :root {
   --bg:#08090C; --s1:#0E1116; --s2:#131820; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
@@ -124,6 +124,11 @@ a { color: inherit; }
 .map { position: relative; }
 .map svg { display: block; width: 100%; height: auto; }
 .map .land { fill: #232A34; }
+.map .cty { fill: #1A2029; stroke: #2B333E; stroke-width: .5; stroke-linejoin: round; }
+.map .cty.has { fill: currentColor; fill-opacity: .28; stroke: currentColor; stroke-opacity: .55; cursor: pointer; transition: fill-opacity .15s; }
+.map .cty.has:hover, .map .cty.has:focus { fill-opacity: .45; outline: none; }
+.map .cty.on { fill-opacity: .6; stroke: #fff; stroke-opacity: 1; stroke-width: .9; }
+.map .cty.off { fill-opacity: .1; }
 .map .bub { cursor: pointer; transition: opacity .15s; outline: none; }
 .map .bub circle.halo { opacity: .18; }
 .map .bub:hover circle.core, .map .bub:focus circle.core, .map .bub.on circle.core { stroke: #fff; stroke-width: 1.6; }
@@ -343,7 +348,8 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798567316"></script>
+<script src="../products.js?v=1798567786"></script>
+<script src="world.js?v=1"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -661,26 +667,44 @@ details { color: var(--mute); font-size: 13px; }
     const box = $('map'); box.replaceChildren();
     const W = 720, H = 262, px = (lon) => (lon + 180) * 2, py = (lat) => (74 - lat) * 2.02;
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Ülkelere göre Pro saatleri' });
-    for (let r = 0; r < 24; r++) for (let k = 0; k < 3; k++) {
-      const bits = LAND[r * 3 + k]; if (!bits) continue;
-      for (let b = 0; b < 24; b++) if (bits & (0x800000 >> b)) svg.append(svgEl('circle', { class: 'land', cx: px(-177.5 + (k * 24 + b) * 5), cy: py(70 - r * 5), r: 3.4 }));
-    }
     const max = Math.max(1, ...list.map(([, a]) => val(a)));
     const tip = el('div', 'tip'); tip.hidden = true;
     const pick = (c) => set({ cc: S.cc === c ? null : c });
+    const tipAt = (c, a, n, ax, ay) => {
+      tip.hidden = false; tip.replaceChildren(el('div', null, flag(c) + ' ' + cname(c) + ' · ' + nf.format(n) + ' saat'));
+      tip.append(el('div', 'tl', [a.b && a.b + ' satın aldı', a.t && a.t + ' denemede', a.e && a.e + ' süresi bitti'].filter(Boolean).join(' · ')), el('div', 'tl', a.prods.map(([pn, v]) => pn + ' ' + v).join(' · ')));
+      const r = box.getBoundingClientRect(), sx = r.width / W, tw = tip.offsetWidth || 160;
+      tip.style.left = Math.max(0, Math.min(ax * sx - tw / 2, r.width - tw)) + 'px';
+      tip.style.top = Math.max(0, ay * sx - 12 - tip.offsetHeight) + 'px';
+    };
+    const hit = new Map(list);
+    const WORLD = window.SW_WORLD;
+    if (WORLD) {   // 29 Ara: ülke sınırları (Natural Earth 1:110m, site/panel/world.js); saati olan ülke durum rengine boyanır
+      Object.keys(WORLD).forEach((c) => {
+        const a = hit.get(c), path = svgEl('path', { d: WORLD[c], class: 'cty' + (a ? ' has' : '') + (S.cc === c ? ' on' : S.cc && a ? ' off' : '') });
+        if (a) {
+          path.style.color = colr(a); path.setAttribute('tabindex', 0); path.setAttribute('role', 'button'); path.setAttribute('aria-label', cname(c) + ', ' + val(a) + ' saat');
+          const pos = CC[c] || [0, 0], show = () => tipAt(c, a, val(a), px(pos[1]), py(pos[0]) - 10);
+          path.addEventListener('pointerenter', show); path.addEventListener('focus', show);
+          path.addEventListener('pointerleave', () => { tip.hidden = true; }); path.addEventListener('blur', () => { tip.hidden = true; });
+          path.addEventListener('click', () => pick(c));
+          path.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); } });
+        }
+        svg.append(path);
+      });
+    } else {   // yedek: World Time'ın noktalı kara verisi
+      for (let r = 0; r < 24; r++) for (let k = 0; k < 3; k++) {
+        const bits = LAND[r * 3 + k]; if (!bits) continue;
+        for (let b = 0; b < 24; b++) if (bits & (0x800000 >> b)) svg.append(svgEl('circle', { class: 'land', cx: px(-177.5 + (k * 24 + b) * 5), cy: py(70 - r * 5), r: 3.4 }));
+      }
+    }
     list.slice().reverse().forEach(([c, a]) => {
       const pos = CC[c]; if (!pos) return;
-      const n = val(a), rr = 4.5 + 8 * Math.sqrt(n / max), cx = px(pos[1]), cy = py(pos[0]);
+      const n = val(a), rr = (WORLD ? 3 : 4.5) + (WORLD ? 5 : 8) * Math.sqrt(n / max), cx = px(pos[1]), cy = py(pos[0]);
       const g = svgEl('g', { class: 'bub' + (S.cc === c ? ' on' : S.cc ? ' off' : ''), tabindex: 0, role: 'button', 'aria-label': cname(c) + ', ' + n + ' saat' });
       g.style.color = colr(a);
       g.append(svgEl('circle', { class: 'halo', cx, cy, r: rr + 6, fill: 'currentColor' }), svgEl('circle', { class: 'core', cx, cy, r: rr, fill: 'currentColor' }));
-      const showTip = () => {
-        tip.hidden = false; tip.replaceChildren(el('div', null, flag(c) + ' ' + cname(c) + ' · ' + nf.format(n) + ' saat'));
-        tip.append(el('div', 'tl', [a.b && a.b + ' satın aldı', a.t && a.t + ' denemede', a.e && a.e + ' süresi bitti'].filter(Boolean).join(' · ')), el('div', 'tl', a.prods.map(([pn, v]) => pn + ' ' + v).join(' · ')));
-        const r = box.getBoundingClientRect(), sx = r.width / W, tw = tip.offsetWidth || 160;
-        tip.style.left = Math.max(0, Math.min(cx * sx - tw / 2, r.width - tw)) + 'px';
-        tip.style.top = Math.max(0, (cy - rr) * sx - 12 - tip.offsetHeight) + 'px';
-      };
+      const showTip = () => tipAt(c, a, n, cx, cy - rr);
       g.addEventListener('pointerenter', showTip); g.addEventListener('focus', showTip);
       g.addEventListener('pointerleave', () => { tip.hidden = true; }); g.addEventListener('blur', () => { tip.hidden = true; });
       g.addEventListener('click', () => pick(c));
