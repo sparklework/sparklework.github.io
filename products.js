@@ -242,6 +242,11 @@ window.SW_PRODUCTS = [
     desc: { en: 'A second time zone on a day-and-night bezel', tr: 'Gündüz-gece bezelinde ikinci saat dilimi' },
     img: 'img/w-gmt.webp', page: 'pro.html#gmt',
     store: 'https://apps.garmin.com/apps/c864550b-da94-4ed4-86d7-64b0ce41651f' },
+  { id: 'monopro', name: 'Mono Pro', kind: 'face', status: 'review', price: '$2.99', accent: '#F2F2F2',
+    cat: { en: 'Minimal', tr: 'Minimal' },
+    desc: { en: 'Black and white minimal with the data you choose', tr: 'Siyah beyaz ve minimal, verileri siz seçin' },
+    img: 'img/w-monopro.webp', page: 'pro.html#monopro',
+    store: 'https://apps.garmin.com/apps/7801e32d-fcf8-419b-8550-80859d0232e2' },
   { id: 'topo', name: 'Topo', kind: 'face', status: 'soon', price: '$2.99', accent: '#D98A4E',
     cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Coordinates and altitude over contour lines', tr: 'Eş yükselti eğrileri üzerinde koordinat ve irtifa' },
@@ -262,6 +267,7 @@ window.SW_KW = {
   heart: 'valentine sevgililer günü heart rate nabız love aşk valentines valentinstag',
   nowruz: 'nowruz nevruz spring bahar equinox ekinoks sunrise sunset gün doğumu gün batımı norooz navruz novruz newroz persian new year iran',
   zone: 'running koşu heart rate zones nabız bölgeleri training antrenman hr zone 2 runner pulse bölgesi',
+  monopro: 'minimal black white siyah beyaz simple sade 24 hour monochrome pro data veri tones',
   mono: 'minimal black white siyah beyaz simple sade 24 hour monochrome grayscale greyscale 24h',
   summit: 'altitude irtifa barometer barometre pressure basınç hiking yürüyüş dağ mountain outdoor altimeter altimetre elevation rakım kamp camping kampçılık',
   eid: 'eid bayram ramazan bayramı kurban bayramı eid al-fitr eid al-adha prayer namaz countdown mubarak hari raya lebaran idul fitri aidilfitri bakrid',
@@ -394,4 +400,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "monopro": "Siyah beyaz Pro", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
