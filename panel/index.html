@@ -150,10 +150,21 @@ a { color: inherit; }
 .fonly { display: none; }
 #mapCard.full { position: fixed; inset: 0; z-index: 50; border-radius: 0; border: 0; overflow: auto; padding: 18px 22px; display: flex; flex-direction: column; }
 #mapCard.full .fonly { display: block; }
-#mapCard.full .row.r31 { flex: 1; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; }
-#mapCard.full .map { max-width: calc((100vh - 140px) * 720 / 262); margin: 0 auto; }
+#mapCard.full .row.r31 { flex: 1; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+#mapCard.full .map { max-width: calc(52vh * 720 / 262); margin: 0 auto; }
 #mapCard.full .clist { max-height: calc((100vh - 190px) / 2); }
 #mapCard.full .side .sec + .sec { margin-top: 14px; }
+.lhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lhead .seg button { padding: 2px 9px; font-size: 11.5px; }
+.evl { margin-top: 14px; }
+.evl .rows { max-height: 34vh; min-height: 120px; overflow: auto; border-top: 1px solid var(--line); }
+.dl { display: grid; grid-template-columns: 88px 22px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.dl .t { color: var(--mute); font-variant-numeric: tabular-nums; }
+.dl .m { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl .st { justify-self: end; font-size: 11.5px; padding: 1px 8px; border-radius: 99px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.dl .p { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+.dl .p i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+@media (max-width: 760px) { .dl { grid-template-columns: 80px 20px 1fr auto; } .dl .m, .dl .p { display: none; } }
 body.mapfull { overflow: hidden; }
 @media (max-width: 760px) { #mapCard.full .row.r31 { grid-template-columns: 1fr; } #mapCard.full .clist { max-height: 34vh; } }
 .clist { display: flex; flex-direction: column; gap: 2px; max-height: 330px; overflow: auto; margin: -4px -6px 0; padding: 0 2px; }
@@ -322,9 +333,10 @@ details { color: var(--mute); font-size: 13px; }
     <div class="row r31">
       <div><div class="map" id="map"></div>
         <div class="legend"><span style="--c:var(--buy)">Satın aldı</span><span style="--c:var(--trial)">Deneme sürüyor</span><span style="--c:var(--exp)">Deneme bitti</span><span class="hint" id="mapHint">Ülkeye dokununca bütün panel o ülkeye süzülür</span></div>
+        <div class="evl fonly"><div class="mute" style="margin-bottom:8px" id="evT">İndirmeler</div><div class="rows" id="evl"></div></div>
       </div>
       <div class="side">
-        <div class="sec"><div class="mute" style="margin-bottom:8px" id="clistT">Ülkeler</div><div class="clist" id="clist"></div></div>
+        <div class="sec"><div class="lhead"><span class="mute" id="clistT">Ülkeler</span><div class="seg fonly" id="msort" aria-label="Sıralama"><button type="button" data-s="n" class="on">Sayı</button><button type="button" data-s="new">En yeni</button></div></div><div class="clist" id="clist"></div></div>
         <div class="sec fonly"><div class="mute" style="margin-bottom:8px" id="plistT">Saatler</div><div class="clist" id="plist"></div></div>
       </div>
     </div>
@@ -375,7 +387,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798645840"></script>
+<script src="../products.js?v=1798646597"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -453,7 +465,7 @@ details { color: var(--mute); font-size: 13px; }
 
   let data = null, M = null;
   // seçim: ürün, ülke, kategori, arama, harita kipi, tablo sırası; sekmede kalır
-  const DEF = { prod: null, cc: null, cat: null, q: '', mode: 'all', sort: { k: 'week', dir: -1 } };
+  const DEF = { prod: null, cc: null, cat: null, q: '', mode: 'all', msort: 'n', sort: { k: 'week', dir: -1 } };
   let S = (() => { try { return Object.assign({}, DEF, JSON.parse(sessionStorage.getItem(SS) || '{}')); } catch (e) { return Object.assign({}, DEF); } })();
   const save = () => sessionStorage.setItem(SS, JSON.stringify(S));
   const set = (patch) => { Object.assign(S, patch); save(); draw(); };
@@ -509,11 +521,12 @@ details { color: var(--mute); font-size: 13px; }
       const dlSheet = num(p['İndirme']);
       const dl = last ? Math.max(last.v, dlSheet || 0) : dlSheet || 0;
       let cc = {}; try { cc = JSON.parse(p['Ülkeler'] || '{}'); } catch (e) {}
+      let ev = []; try { ev = JSON.parse(p['İndirmeler'] || '[]'); } catch (e) {}   // [yerel zaman, ülke, t/b/e, model] (wc_sync)
       return {
         name: p.Ad, status: p.Durum || '', cat: p.Kategori || '—', price: p.Fiyat || '', link: p['Mağaza linki'] || '',
         dl, day: s.length > 1 ? last.v - s.at(-2).v : null, week: last ? last.v - (base ? base.v : 0) : null, up, s,
         rate: num(p['Puan']), trials: num(p['Deneme']), t24: num(p['Deneme 24 saat']) || 0,
-        lastTrial: p['Son deneme'] || '', sold: num(p['Satış']) || 0, usd: num(p['Ciro (USD)']) || 0, cc,
+        lastTrial: p['Son deneme'] || '', sold: num(p['Satış']) || 0, usd: num(p['Ciro (USD)']) || 0, cc, ev,
         pro: p['Deneme'] !== undefined && p['Deneme'] !== '', color: colorOf(p.Ad, i),
       };
     });
@@ -766,7 +779,13 @@ details { color: var(--mute); font-size: 13px; }
     }));
     const val = (a) => S.mode === 'buy' ? a.b : S.mode === 'trial' ? a.t : S.mode === 'exp' ? a.e : a.t + a.b + a.e;
     const colr = (a) => S.mode === 'buy' || (S.mode === 'all' && a.b) ? 'var(--buy)' : S.mode === 'exp' || (S.mode === 'all' && !a.t) ? 'var(--exp)' : 'var(--trial)';
-    const list = [...agg].filter(([, a]) => val(a) > 0).sort((x, y) => val(y[1]) - val(x[1]) || cname(x[0]).localeCompare(cname(y[0]), 'tr'));
+    // 30 Ara (kullanıcı): "En yeni" sıralaması: en son indirilen önce (indirme zamanı wc_sync 'İndirmeler')
+    const stOk = (s) => S.mode === 'all' || (S.mode === 'buy' ? s === 'b' : S.mode === 'trial' ? s === 't' : s === 'e');
+    const lastC = new Map();
+    pros.forEach((p) => (p.ev || []).forEach(([d, c, s]) => { if (stOk(s) && (lastC.get(c) || '') < d) lastC.set(c, d); }));
+    const byNew = S.msort === 'new';
+    const list = [...agg].filter(([, a]) => val(a) > 0).sort((x, y) => (byNew ? (lastC.get(y[0]) || '').localeCompare(lastC.get(x[0]) || '') : 0) || val(y[1]) - val(x[1]) || cname(x[0]).localeCompare(cname(y[0]), 'tr'));
+    document.querySelectorAll('#msort button').forEach((b) => b.classList.toggle('on', b.dataset.s === (S.msort || 'n')));
     const box = $('map'); box.replaceChildren();
     const W = 720, H = 262, px = (lon) => (lon + 180) * 2, py = (lat) => (74 - lat) * 2.02;
     const svg = svgEl('svg', { viewBox: VB.join(' '), role: 'img', 'aria-label': 'Ülkelere göre Pro saatleri' });
@@ -825,6 +844,7 @@ details { color: var(--mute); font-size: 13px; }
       const n = val(a), b = el('button', 'crow' + (S.cc === c ? ' on' : '')); b.type = 'button';
       const nn = el('span', 'n'); nn.append(el('b', null, nf.format(n)));
       if (S.mode === 'all' && a.b) nn.append(' · ' + a.b + ' satış');
+      if (byNew && lastC.get(c)) nn.prepend(el('span', 'mute', when(lastC.get(c)) + ' · '));
       const bar = el('span', 'bar'), i = el('i'); i.style.width = (n / max * 100) + '%'; i.style.background = colr(a); bar.append(i);
       b.append(el('span', 'fl', flag(c)), el('span', null, cname(c)), nn, bar);
       b.onclick = () => pick(c);
@@ -837,19 +857,44 @@ details { color: var(--mute); font-size: 13px; }
       cs.forEach((c) => { const k = ccCount(p, c); s += S.mode === 'buy' ? k.b : S.mode === 'trial' ? k.t : S.mode === 'exp' ? k.e : k.t + k.b + k.e; });
       return s;
     };
-    const plist = F.filter((p) => p.pro).map((p) => [p, pv(p)]).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1] || x[0].name.localeCompare(y[0].name, 'tr'));
+    const lastP = (p) => (p.ev || []).filter(([, c, s]) => (!S.cc || c === S.cc) && stOk(s)).reduce((m, [d]) => d > m ? d : m, '');
+    const plist = F.filter((p) => p.pro).map((p) => [p, pv(p), lastP(p)]).filter(([, n]) => n > 0).sort((x, y) => (byNew ? y[2].localeCompare(x[2]) : 0) || y[1] - x[1] || x[0].name.localeCompare(y[0].name, 'tr'));
     const pmax = Math.max(1, ...plist.map(([, n]) => n));
     const pl = $('plist'); pl.replaceChildren();
     $('plistT').textContent = plist.length ? `${plist.length} saat${S.cc ? ' · ' + cname(S.cc) : ''}` : 'Saat yok';
-    plist.forEach(([p, n]) => {
+    plist.forEach(([p, n, lp]) => {
       const b = el('button', 'crow' + (S.prod === p.name ? ' on' : '')); b.type = 'button';
       const nn = el('span', 'n'); nn.append(el('b', null, nf.format(n)));
+      if (byNew && lp) nn.prepend(el('span', 'mute', when(lp) + ' · '));
       const bar = el('span', 'bar'), i = el('i'); i.style.width = (n / pmax * 100) + '%'; i.style.background = p.color; bar.append(i);
       const dot = el('span', 'fl'); dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${p.color};justify-self:center`;
       b.append(dot, el('span', null, p.name), nn, bar);
       b.onclick = () => set({ prod: S.prod === p.name ? null : p.name });
       pl.append(b);
     });
+    // indirmeler: seçili saat ve ülkeye göre, en yeni önce; satıra dokununca o ülke seçilir
+    const evs = [];
+    pros.forEach((p) => (p.ev || []).forEach(([d, c, s, m]) => { if ((!S.cc || c === S.cc) && stOk(s)) evs.push({ d, c, s, m, p }); }));
+    evs.sort((x, y) => y.d.localeCompare(x.d));
+    const days = new Set(evs.map((e) => e.d.slice(0, 10))).size;
+    $('evT').textContent = evs.length ? `${nf.format(evs.length)} indirme · ${days} gün` + (S.prod ? ' · ' + S.prod : '') + (S.cc ? ' · ' + cname(S.cc) : '') : 'Bu seçimde indirme yok';
+    const ST = { t: ['deneme', 'var(--trial)'], b: ['satın aldı', 'var(--buy)'], e: ['süresi bitti', 'var(--exp)'] };
+    const ev = $('evl'); ev.replaceChildren();
+    evs.slice(0, 200).forEach((e) => {
+      const r = el('div', 'dl'), pn = el('span', 'p'), dot = el('i'), st = el('span', 'st', ST[e.s][0]);
+      dot.style.background = e.p.color; pn.append(dot, e.p.name); st.style.setProperty('--c', ST[e.s][1]);
+      r.append(el('span', 't', when(e.d)), el('span', null, flag(e.c)), el('span', null, cname(e.c)), pn, el('span', 'm', e.m || '—'), st);
+      r.title = e.d + ' · ' + cname(e.c) + ' · ' + e.p.name + (e.m ? ' · ' + e.m : '');
+      ev.append(r);
+    });
+  }
+  // "30 Ara 15:57"; bugün ise "bugün 15:57", dün "dün 15:57"
+  function when(d) {
+    const [day, hm] = d.split(' '), now = new Date(), iso = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    const y = new Date(now); y.setDate(now.getDate() - 1);
+    if (day === iso(now)) return 'bugün ' + hm;
+    if (day === iso(y)) return 'dün ' + hm;
+    const [, m, dd] = day.split('-'); return +dd + ' ' + ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'][+m - 1] + ' ' + hm;
   }
 
   // ---- ürün tablosu ----
@@ -977,6 +1022,7 @@ details { color: var(--mute); font-size: 13px; }
     $('mapHint').textContent = on ? 'Ülke ya da saat seçin: ikisi birbirini süzer · Esc kapatır' : 'Ülkeye dokununca bütün panel o ülkeye süzülür';
     if (!on) card.scrollIntoView({ block: 'nearest' });
   };
+  document.querySelectorAll('#msort button').forEach((b) => b.addEventListener('click', () => set({ msort: b.dataset.s })));
   $('mapFull').addEventListener('click', () => fullMap(!$('mapCard').classList.contains('full')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('mapCard').classList.contains('full')) { e.stopImmediatePropagation(); fullMap(false); } }, true);
 
