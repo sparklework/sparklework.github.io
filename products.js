@@ -270,7 +270,7 @@ window.SW_KW = {
   stroke: 'rowing kürek kayak kano canoe paddle sup wind rüzgâr water su paddling dragon boat rudern kajak sörf surf windsurf rüzgar sörfü',
   istanbul: 'istanbul city şehir bosphorus boğaz turkey türkiye scene manzara',
   pixel: 'pixel retro 8-bit game oyun',
-  pilot: 'pilot aviation havacılık flight uçuş utc zulu',
+  pilot: 'pilot aviation havacılık flight uçuş utc zulu gmt',
   heritage: 'classic klasik analog elegant zarif dress',
   daylight: 'daylight gün ışığı sunrise sunset gün doğumu gün batımı sun güneş',
   recovery: 'recovery toparlanma hrv sleep uyku body battery training readiness',
