@@ -327,6 +327,7 @@ details { color: var(--mute); font-size: 13px; }
         <div class="seg" id="mapMode" aria-label="Harita">
           <button type="button" data-m="all" class="on">Hepsi</button><button type="button" data-m="buy">Satın alan</button><button type="button" data-m="trial">Denemede</button><button type="button" data-m="exp">Süresi biten</button>
         </div>
+        <button type="button" class="fsbtn" id="mapClear" hidden>✕ Filtreleri kaldır</button>
         <button type="button" class="fsbtn" id="mapFull" aria-pressed="false">⛶ Tam ekran</button>
       </div>
     </div>
@@ -387,7 +388,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798646597"></script>
+<script src="../products.js?v=1798646818"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -786,6 +787,7 @@ details { color: var(--mute); font-size: 13px; }
     const byNew = S.msort === 'new';
     const list = [...agg].filter(([, a]) => val(a) > 0).sort((x, y) => (byNew ? (lastC.get(y[0]) || '').localeCompare(lastC.get(x[0]) || '') : 0) || val(y[1]) - val(x[1]) || cname(x[0]).localeCompare(cname(y[0]), 'tr'));
     document.querySelectorAll('#msort button').forEach((b) => b.classList.toggle('on', b.dataset.s === (S.msort || 'n')));
+    $('mapClear').hidden = !(S.prod || S.cc || S.cat || S.q || S.mode !== 'all');   // 30 Ara (kullanıcı): tek dokunuşla bütün seçim
     const box = $('map'); box.replaceChildren();
     const W = 720, H = 262, px = (lon) => (lon + 180) * 2, py = (lat) => (74 - lat) * 2.02;
     const svg = svgEl('svg', { viewBox: VB.join(' '), role: 'img', 'aria-label': 'Ülkelere göre Pro saatleri' });
@@ -1023,6 +1025,7 @@ details { color: var(--mute); font-size: 13px; }
     if (!on) card.scrollIntoView({ block: 'nearest' });
   };
   document.querySelectorAll('#msort button').forEach((b) => b.addEventListener('click', () => set({ msort: b.dataset.s })));
+  $('mapClear').addEventListener('click', () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, q: '', mode: 'all' }); });
   $('mapFull').addEventListener('click', () => fullMap(!$('mapCard').classList.contains('full')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('mapCard').classList.contains('full')) { e.stopImmediatePropagation(); fullMap(false); } }, true);
 
