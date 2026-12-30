@@ -125,7 +125,7 @@ window.SW_PRODUCTS = [
     img: 'img/w-moon.webp', page: 'pro.html#moon' },
   { id: 'sleep', name: 'Sleep', kind: 'face', status: 'soon', price: '$2.99', accent: '#FFB56E',
     cat: { en: 'Wellness', tr: 'İyi yaşam' },
-    desc: { en: 'Your night on top of the dial: time to bed, a calm wind-down and what the night gave you', tr: 'Geceniz kadranın tepesinde: yatışa kalan süre, sakin bir yavaşlama ve gecenin size kattığı enerji' },
+    desc: { en: 'Your night on top of the dial: time to bed, a calm wind-down and the Body Battery your watch measured', tr: 'Geceniz kadranın tepesinde: yatışa kalan süre, sakin bir yavaşlama ve saatinizin ölçtüğü Body Battery' },
     img: 'img/w-sleep.webp', page: 'pro.html#sleep' },
   { id: 'raceday', name: 'Race Day', kind: 'face', status: 'live', price: '$2.99', accent: '#FFD21F',
     cat: { en: 'Running', tr: 'Koşu' },
