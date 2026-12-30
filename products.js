@@ -291,7 +291,7 @@ window.SW_KW = {
   raceday: 'race yarış marathon maraton bib göğüs numarası training plan antrenman half marathon yarı maraton 5k 10k 21k 42k race day yarış günü',
   synthwave: 'synthwave neon retro 80s sun güneş 80ler eighties',
   terminal: 'terminal console konsol hacker code kod retro green yeşil yazılımcı yazılım developer programmer programcı',
-  worldtime: 'world time dünya saati time zones saat dilimleri travel seyahat cities şehirler world clock dünya saatleri',
+  worldtime: 'world time dünya saati time zones saat dilimleri travel seyahat cities şehirler world clock dünya saatleri timezone time zone saat dilimi city clocks şehir saatleri multi time zone çoklu saat dilimi remote team uzaktan ekip',
   salahanalog: 'prayer namaz analog islam namaz vakti vakitleri ezan dua',
   triathlon: 'triathlon triatlon swim bike run yüzme bisiklet koşu',
   nordic: 'nordic ski kayak cross-country winter kış',
