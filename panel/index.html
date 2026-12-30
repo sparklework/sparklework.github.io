@@ -142,6 +142,20 @@ a { color: inherit; }
 .map .bub.off { opacity: .22; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--mute); font-size: 12px; margin-top: 8px; }
 .legend span[style]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+/* 30 Ara (kullanıcı): harita tarayıcı içinde tam ekran; yanında ülke + saat listesi, ikisi birbirini süzer */
+.fsbtn { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; color: var(--mute); border: 1px solid var(--line); background: var(--bg); }
+.fsbtn:hover { color: var(--fg); border-color: var(--line2); }
+.fsbtn:focus-visible { outline: 2px solid var(--acc); }
+.chead .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fonly { display: none; }
+#mapCard.full { position: fixed; inset: 0; z-index: 50; border-radius: 0; border: 0; overflow: auto; padding: 18px 22px; display: flex; flex-direction: column; }
+#mapCard.full .fonly { display: block; }
+#mapCard.full .row.r31 { flex: 1; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; }
+#mapCard.full .map { max-width: calc((100vh - 140px) * 720 / 262); margin: 0 auto; }
+#mapCard.full .clist { max-height: calc((100vh - 190px) / 2); }
+#mapCard.full .side .sec + .sec { margin-top: 14px; }
+body.mapfull { overflow: hidden; }
+@media (max-width: 760px) { #mapCard.full .row.r31 { grid-template-columns: 1fr; } #mapCard.full .clist { max-height: 34vh; } }
 .clist { display: flex; flex-direction: column; gap: 2px; max-height: 330px; overflow: auto; margin: -4px -6px 0; padding: 0 2px; }
 .crow { all: unset; display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 8px; align-items: center; padding: 7px 8px; border-radius: 10px; cursor: pointer; font-size: 13.5px; }
 .crow:hover { background: rgba(255,255,255,.05); }
@@ -298,15 +312,21 @@ details { color: var(--mute); font-size: 13px; }
   <section class="card" id="mapCard">
     <div class="chead">
       <h2 id="mapT">Pro saatleri · ülkelere göre</h2>
-      <div class="seg" id="mapMode" aria-label="Harita">
-        <button type="button" data-m="all" class="on">Hepsi</button><button type="button" data-m="buy">Satın alan</button><button type="button" data-m="trial">Denemede</button><button type="button" data-m="exp">Süresi biten</button>
+      <div class="tools">
+        <div class="seg" id="mapMode" aria-label="Harita">
+          <button type="button" data-m="all" class="on">Hepsi</button><button type="button" data-m="buy">Satın alan</button><button type="button" data-m="trial">Denemede</button><button type="button" data-m="exp">Süresi biten</button>
+        </div>
+        <button type="button" class="fsbtn" id="mapFull" aria-pressed="false">⛶ Tam ekran</button>
       </div>
     </div>
     <div class="row r31">
       <div><div class="map" id="map"></div>
-        <div class="legend"><span style="--c:var(--buy)">Satın aldı</span><span style="--c:var(--trial)">Deneme sürüyor</span><span style="--c:var(--exp)">Deneme bitti</span><span class="hint">Ülkeye dokununca bütün panel o ülkeye süzülür</span></div>
+        <div class="legend"><span style="--c:var(--buy)">Satın aldı</span><span style="--c:var(--trial)">Deneme sürüyor</span><span style="--c:var(--exp)">Deneme bitti</span><span class="hint" id="mapHint">Ülkeye dokununca bütün panel o ülkeye süzülür</span></div>
       </div>
-      <div><div class="mute" style="margin-bottom:8px" id="clistT">Ülkeler</div><div class="clist" id="clist"></div></div>
+      <div class="side">
+        <div class="sec"><div class="mute" style="margin-bottom:8px" id="clistT">Ülkeler</div><div class="clist" id="clist"></div></div>
+        <div class="sec fonly"><div class="mute" style="margin-bottom:8px" id="plistT">Saatler</div><div class="clist" id="plist"></div></div>
+      </div>
     </div>
   </section>
 
@@ -355,7 +375,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798642686"></script>
+<script src="../products.js?v=1798645840"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -501,9 +521,9 @@ details { color: var(--mute); font-size: 13px; }
   }
 
   // seçime uyan ürünler (arama + kategori + ülke); ürün seçimi ayrıca sayıları daraltır
-  function filtered() {
+  function filtered(anyCc) {   // anyCc: ülke seçimini yok say (harita ülke listesi: seçili ülkeden başkasına geçilebilsin)
     const w = norm(S.q).split(/\s+/).filter(Boolean);
-    return M.P.filter((p) => (!S.cat || p.cat === S.cat) && (!S.cc || (p.cc[S.cc] && p.cc[S.cc].some((x) => x > 0)))
+    return M.P.filter((p) => (!S.cat || p.cat === S.cat) && (anyCc || !S.cc || (p.cc[S.cc] && p.cc[S.cc].some((x) => x > 0)))
       && (!w.length || w.every((x) => norm(p.name + ' ' + p.cat + ' ' + kwOf(p.name)).includes(x))));
   }
   const scope = (F) => S.prod ? F.filter((p) => p.name === S.prod) : F;
@@ -735,7 +755,8 @@ details { color: var(--mute); font-size: 13px; }
 
   // ---- harita ----
   function map(F) {
-    const pros = scope(F).filter((p) => p.pro);
+    // 30 Ara: ülkeler yalnızca saat (ürün) seçimine göre süzülür; seçili ülke listede vurgulu kalır, diğerlerine geçilir
+    const pros = scope(filtered(true)).filter((p) => p.pro);
     $('mapT').textContent = 'Pro saatleri · ülkelere göre' + (S.prod ? ' · ' + S.prod : S.cat ? ' · ' + S.cat : '');
     document.querySelectorAll('#mapMode button').forEach((b) => b.classList.toggle('on', b.dataset.m === S.mode));
     const agg = new Map();
@@ -808,6 +829,26 @@ details { color: var(--mute); font-size: 13px; }
       b.append(el('span', 'fl', flag(c)), el('span', null, cname(c)), nn, bar);
       b.onclick = () => pick(c);
       cl.append(b);
+    });
+    // saat (Pro kadran) listesi: ülke seçiliyse yalnızca o ülkedeki saatler ve sayıları; saate dokununca ürün süzülür,
+    // ülke listesi ve harita o saatin ülkelerine iner (çapraz süzme). F ürün seçiminden bağımsız: başka saate geçilebilir.
+    const pv = (p) => {
+      const cs = S.cc ? [S.cc] : Object.keys(p.cc); let s = 0;
+      cs.forEach((c) => { const k = ccCount(p, c); s += S.mode === 'buy' ? k.b : S.mode === 'trial' ? k.t : S.mode === 'exp' ? k.e : k.t + k.b + k.e; });
+      return s;
+    };
+    const plist = F.filter((p) => p.pro).map((p) => [p, pv(p)]).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1] || x[0].name.localeCompare(y[0].name, 'tr'));
+    const pmax = Math.max(1, ...plist.map(([, n]) => n));
+    const pl = $('plist'); pl.replaceChildren();
+    $('plistT').textContent = plist.length ? `${plist.length} saat${S.cc ? ' · ' + cname(S.cc) : ''}` : 'Saat yok';
+    plist.forEach(([p, n]) => {
+      const b = el('button', 'crow' + (S.prod === p.name ? ' on' : '')); b.type = 'button';
+      const nn = el('span', 'n'); nn.append(el('b', null, nf.format(n)));
+      const bar = el('span', 'bar'), i = el('i'); i.style.width = (n / pmax * 100) + '%'; i.style.background = p.color; bar.append(i);
+      const dot = el('span', 'fl'); dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${p.color};justify-self:center`;
+      b.append(dot, el('span', null, p.name), nn, bar);
+      b.onclick = () => set({ prod: S.prod === p.name ? null : p.name });
+      pl.append(b);
     });
   }
 
@@ -927,6 +968,17 @@ details { color: var(--mute); font-size: 13px; }
     if (e.key === 'Escape' && !typing && (S.prod || S.cc || S.cat)) set({ prod: null, cc: null, cat: null });
   });
   document.querySelectorAll('#mapMode button').forEach((b) => b.addEventListener('click', () => set({ mode: b.dataset.m })));
+  // tam ekran (tarayıcının içinde): kart sayfanın üstüne açılır; Esc ya da düğme kapatır. Harita her çizimde yeniden kurulur,
+  // kip kartın sınıfında durduğu için süzme sırasında kaybolmaz.
+  const fullMap = (on) => {
+    const card = $('mapCard'), b = $('mapFull');
+    card.classList.toggle('full', on); document.body.classList.toggle('mapfull', on);
+    b.textContent = on ? '✕ Kapat' : '⛶ Tam ekran'; b.setAttribute('aria-pressed', on);
+    $('mapHint').textContent = on ? 'Ülke ya da saat seçin: ikisi birbirini süzer · Esc kapatır' : 'Ülkeye dokununca bütün panel o ülkeye süzülür';
+    if (!on) card.scrollIntoView({ block: 'nearest' });
+  };
+  $('mapFull').addEventListener('click', () => fullMap(!$('mapCard').classList.contains('full')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('mapCard').classList.contains('full')) { e.stopImmediatePropagation(); fullMap(false); } }, true);
 
   const hash = new URLSearchParams(location.hash.slice(1));
   if (hash.get('k')) { localStorage.setItem(LS, hash.get('k')); history.replaceState(null, '', location.pathname); }
