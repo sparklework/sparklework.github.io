@@ -157,6 +157,22 @@ a { color: inherit; }
 .lhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .lhead .seg button { padding: 2px 9px; font-size: 11.5px; }
 .evl { margin-top: 14px; }
+#mapCard.full .mins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.ins { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.ins .it { font-size: 12.5px; font-weight: 600; }
+.ins .is { color: var(--mute); font-size: 11.5px; margin: 2px 0 6px; }
+.ins .ir { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; font-size: 12px; padding: 3px 0; white-space: nowrap; }
+.ins .ir span { overflow: hidden; text-overflow: ellipsis; }
+.ins .ir .k { color: var(--trial); font-variant-numeric: tabular-nums; }
+.ins .ir .v { color: var(--mute); text-align: right; }
+.ins .ir.bar { grid-template-columns: 1fr auto; position: relative; padding-bottom: 6px; }
+.ins .ir.bar i { position: absolute; left: 0; bottom: 1px; height: 3px; border-radius: 3px; background: var(--acc); opacity: .7; }
+.ins .ibig { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.hist { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 64px; margin-top: 4px; }
+.hist i { display: block; background: rgba(255,255,255,.16); border-radius: 2px 2px 0 0; }
+.hist i.top { background: var(--acc); }
+.hax { display: flex; justify-content: space-between; color: var(--dim); font-size: 10.5px; margin-top: 3px; }
+@media (max-width: 1020px) { #mapCard.full .mins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .evl .rows { max-height: 34vh; min-height: 120px; overflow: auto; border-top: 1px solid var(--line); }
 .dl { display: grid; grid-template-columns: 88px 22px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .dl .t { color: var(--mute); font-variant-numeric: tabular-nums; }
@@ -298,6 +314,7 @@ details { color: var(--mute); font-size: 13px; }
 
   <div class="fbar">
     <div class="psrch" id="psrch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="pq" type="search" autocomplete="off" spellcheck="false" placeholder="Ürün ara: ad, kategori, işlev (namaz, koşu…)" aria-label="Ürün ara"><button class="x" id="pqx" type="button" aria-label="Aramayı temizle">×</button></div>
+    <div class="seg" id="kindSeg" aria-label="Tür"><button type="button" data-k="" class="on">Hepsi</button><button type="button" data-k="pro">Pro</button><button type="button" data-k="free">Ücretsiz</button></div>
     <div class="chips" id="chips"></div>
   </div>
 
@@ -327,6 +344,7 @@ details { color: var(--mute); font-size: 13px; }
         <div class="seg" id="mapMode" aria-label="Harita">
           <button type="button" data-m="all" class="on">Hepsi</button><button type="button" data-m="buy">Satın alan</button><button type="button" data-m="trial">Denemede</button><button type="button" data-m="exp">Süresi biten</button>
         </div>
+        <div class="seg fonly" id="mrange" aria-label="Dönem"><button type="button" data-r="all" class="on">Tümü</button><button type="button" data-r="1">24 saat</button><button type="button" data-r="7">7 gün</button><button type="button" data-r="30">30 gün</button></div>
         <button type="button" class="fsbtn" id="mapClear" hidden>✕ Filtreleri kaldır</button>
         <button type="button" class="fsbtn" id="mapFull" aria-pressed="false">⛶ Tam ekran</button>
       </div>
@@ -334,6 +352,7 @@ details { color: var(--mute); font-size: 13px; }
     <div class="row r31">
       <div><div class="map" id="map"></div>
         <div class="legend"><span style="--c:var(--buy)">Satın aldı</span><span style="--c:var(--trial)">Deneme sürüyor</span><span style="--c:var(--exp)">Deneme bitti</span><span class="hint" id="mapHint">Ülkeye dokununca bütün panel o ülkeye süzülür</span></div>
+        <div class="mins fonly" id="mins"></div>
         <div class="evl fonly"><div class="mute" style="margin-bottom:8px" id="evT">İndirmeler</div><div class="rows" id="evl"></div></div>
       </div>
       <div class="side">
@@ -388,7 +407,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798646818"></script>
+<script src="../products.js?v=1798647341"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -466,7 +485,7 @@ details { color: var(--mute); font-size: 13px; }
 
   let data = null, M = null;
   // seçim: ürün, ülke, kategori, arama, harita kipi, tablo sırası; sekmede kalır
-  const DEF = { prod: null, cc: null, cat: null, q: '', mode: 'all', msort: 'n', sort: { k: 'week', dir: -1 } };
+  const DEF = { prod: null, cc: null, cat: null, kind: null, q: '', mode: 'all', msort: 'n', range: 'all', sort: { k: 'week', dir: -1 } };
   let S = (() => { try { return Object.assign({}, DEF, JSON.parse(sessionStorage.getItem(SS) || '{}')); } catch (e) { return Object.assign({}, DEF); } })();
   const save = () => sessionStorage.setItem(SS, JSON.stringify(S));
   const set = (patch) => { Object.assign(S, patch); save(); draw(); };
@@ -522,7 +541,10 @@ details { color: var(--mute); font-size: 13px; }
       const dlSheet = num(p['İndirme']);
       const dl = last ? Math.max(last.v, dlSheet || 0) : dlSheet || 0;
       let cc = {}; try { cc = JSON.parse(p['Ülkeler'] || '{}'); } catch (e) {}
-      let ev = []; try { ev = JSON.parse(p['İndirmeler'] || '[]'); } catch (e) {}   // [yerel zaman, ülke, t/b/e, model] (wc_sync)
+      // wc_sync 'İndirmeler': [kurulum UTC, ülke, t/b/e, model, deneme bitişi UTC] (eski biçim: yerel 'YYYY-MM-DD HH:MM')
+      let ev = []; try { ev = JSON.parse(p['İndirmeler'] || '[]'); } catch (e) {}
+      const tm = (x) => !x ? 0 : Date.parse(/Z$/.test(x) ? x : x.replace(' ', 'T'));
+      ev = ev.map(([d, c, s, m, end]) => ({ t: tm(d), c, s, m: m || '', end: tm(end) })).filter((e) => e.t);
       return {
         name: p.Ad, status: p.Durum || '', cat: p.Kategori || '—', price: p.Fiyat || '', link: p['Mağaza linki'] || '',
         dl, day: s.length > 1 ? last.v - s.at(-2).v : null, week: last ? last.v - (base ? base.v : 0) : null, up, s,
@@ -537,9 +559,11 @@ details { color: var(--mute); font-size: 13px; }
   // seçime uyan ürünler (arama + kategori + ülke); ürün seçimi ayrıca sayıları daraltır
   function filtered(anyCc) {   // anyCc: ülke seçimini yok say (harita ülke listesi: seçili ülkeden başkasına geçilebilsin)
     const w = norm(S.q).split(/\s+/).filter(Boolean);
-    return M.P.filter((p) => (!S.cat || p.cat === S.cat) && (anyCc || !S.cc || (p.cc[S.cc] && p.cc[S.cc].some((x) => x > 0)))
+    return M.P.filter((p) => (!S.cat || p.cat === S.cat) && (!S.kind || (S.kind === 'pro') === isPro(p)) && (anyCc || !S.cc || (p.cc[S.cc] && p.cc[S.cc].some((x) => x > 0)))
       && (!w.length || w.every((x) => norm(p.name + ' ' + p.cat + ' ' + kwOf(p.name)).includes(x))));
   }
+  // 30 Ara (kullanıcı): Pro / Ücretsiz süzgeci; Pro = WearCheckout'ta denemesi olan ya da fiyatı olan kadran
+  const isPro = (p) => p.pro || (!!p.price && p.price !== 'Ücretsiz');
   const scope = (F) => S.prod ? F.filter((p) => p.name === S.prod) : F;
   const ccCount = (p, c) => { const a = p.cc[c] || [0, 0, 0]; return { t: a[0] || 0, b: a[1] || 0, e: a[2] || 0 }; };
 
@@ -579,7 +603,9 @@ details { color: var(--mute); font-size: 13px; }
     if (S.prod) chip('Ürün', S.prod, 'prod');
     if (S.cc) chip('Ülke', flag(S.cc) + ' ' + cname(S.cc), 'cc');
     if (S.cat) chip('Kategori', S.cat, 'cat');
-    if (S.prod || S.cc || S.cat || S.q) { const c = el('button', 'btn', 'Hepsini temizle'); c.type = 'button'; c.onclick = () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, q: '' }); }; box.append(c); }
+    if (S.kind) chip('Tür', S.kind === 'pro' ? 'Pro' : 'Ücretsiz', 'kind');
+    document.querySelectorAll('#kindSeg button').forEach((b) => b.classList.toggle('on', (b.dataset.k || null) === (S.kind || null)));
+    if (S.prod || S.cc || S.cat || S.kind || S.q) { const c = el('button', 'btn', 'Hepsini temizle'); c.type = 'button'; c.onclick = () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, kind: null, q: '' }); }; box.append(c); }
     else box.append(el('span', 'hint', 'Bir ürüne, ülkeye ya da kategoriye dokunun: bütün panel ona göre süzülür.'));
     $('psrch').classList.toggle('has', !!S.q);
   }
@@ -767,27 +793,38 @@ details { color: var(--mute); font-size: 13px; }
     svg.addEventListener('click', (ev) => { if (moved) { ev.stopPropagation(); ev.preventDefault(); moved = false; } }, true);
   }
 
+  const FULLON = () => $('mapCard').classList.contains('full');
   // ---- harita ----
   function map(F) {
     // 30 Ara: ülkeler yalnızca saat (ürün) seçimine göre süzülür; seçili ülke listede vurgulu kalır, diğerlerine geçilir
     const pros = scope(filtered(true)).filter((p) => p.pro);
     $('mapT').textContent = 'Pro saatleri · ülkelere göre' + (S.prod ? ' · ' + S.prod : S.cat ? ' · ' + S.cat : '');
     document.querySelectorAll('#mapMode button').forEach((b) => b.classList.toggle('on', b.dataset.m === S.mode));
+    // 30 Ara: sayılar saat kayıtlarından (wc_sync 'İndirmeler'); dönem seçiliyse yalnızca o dönemde kurulanlar.
+    // Kaydı olmayan eski veride ülke sayıları (yalnızca 'Tümü')
+    const NOW = Date.now(), RD = { 1: 1, 7: 7, 30: 30 }[S.range] || 0, inR = (e) => !RD || e.t >= NOW - RD * DAY;
+    document.querySelectorAll('#mrange button').forEach((b) => b.classList.toggle('on', b.dataset.r === (S.range || 'all')));
     const agg = new Map();
-    pros.forEach((p) => Object.keys(p.cc).forEach((c) => {
-      const a = agg.get(c) || { t: 0, b: 0, e: 0, prods: [] }, k = ccCount(p, c);
-      a.t += k.t; a.b += k.b; a.e += k.e; if (k.t + k.b + k.e) a.prods.push([p.name, k.t + k.b + k.e]); agg.set(c, a);
-    }));
+    pros.forEach((p) => {
+      const per = new Map();
+      if (p.ev && p.ev.length) p.ev.forEach((e) => { if (!inR(e)) return; const k = per.get(e.c) || { t: 0, b: 0, e: 0 }; k[e.s] = (k[e.s] || 0) + 1; per.set(e.c, k); });
+      else if (!RD) Object.keys(p.cc).forEach((c) => per.set(c, ccCount(p, c)));
+      per.forEach((k, c) => {
+        const a = agg.get(c) || { t: 0, b: 0, e: 0, prods: [] };
+        a.t += k.t; a.b += k.b; a.e += k.e; if (k.t + k.b + k.e) a.prods.push([p.name, k.t + k.b + k.e]); agg.set(c, a);
+      });
+    });
+    const conv = (b, e) => b + e ? Math.round(b / (b + e) * 100) + '%' : null;   // biten denemelerden satın alana dönen
     const val = (a) => S.mode === 'buy' ? a.b : S.mode === 'trial' ? a.t : S.mode === 'exp' ? a.e : a.t + a.b + a.e;
     const colr = (a) => S.mode === 'buy' || (S.mode === 'all' && a.b) ? 'var(--buy)' : S.mode === 'exp' || (S.mode === 'all' && !a.t) ? 'var(--exp)' : 'var(--trial)';
     // 30 Ara (kullanıcı): "En yeni" sıralaması: en son indirilen önce (indirme zamanı wc_sync 'İndirmeler')
     const stOk = (s) => S.mode === 'all' || (S.mode === 'buy' ? s === 'b' : S.mode === 'trial' ? s === 't' : s === 'e');
     const lastC = new Map();
-    pros.forEach((p) => (p.ev || []).forEach(([d, c, s]) => { if (stOk(s) && (lastC.get(c) || '') < d) lastC.set(c, d); }));
+    pros.forEach((p) => (p.ev || []).forEach((e) => { if (inR(e) && stOk(e.s) && (lastC.get(e.c) || 0) < e.t) lastC.set(e.c, e.t); }));
     const byNew = S.msort === 'new';
-    const list = [...agg].filter(([, a]) => val(a) > 0).sort((x, y) => (byNew ? (lastC.get(y[0]) || '').localeCompare(lastC.get(x[0]) || '') : 0) || val(y[1]) - val(x[1]) || cname(x[0]).localeCompare(cname(y[0]), 'tr'));
+    const list = [...agg].filter(([, a]) => val(a) > 0).sort((x, y) => (byNew ? (lastC.get(y[0]) || 0) - (lastC.get(x[0]) || 0) : 0) || val(y[1]) - val(x[1]) || cname(x[0]).localeCompare(cname(y[0]), 'tr'));
     document.querySelectorAll('#msort button').forEach((b) => b.classList.toggle('on', b.dataset.s === (S.msort || 'n')));
-    $('mapClear').hidden = !(S.prod || S.cc || S.cat || S.q || S.mode !== 'all');   // 30 Ara (kullanıcı): tek dokunuşla bütün seçim
+    $('mapClear').hidden = !(S.prod || S.cc || S.cat || S.kind || S.q || S.mode !== 'all' || (S.range || 'all') !== 'all');   // 30 Ara (kullanıcı): tek dokunuşla bütün seçim
     const box = $('map'); box.replaceChildren();
     const W = 720, H = 262, px = (lon) => (lon + 180) * 2, py = (lat) => (74 - lat) * 2.02;
     const svg = svgEl('svg', { viewBox: VB.join(' '), role: 'img', 'aria-label': 'Ülkelere göre Pro saatleri' });
@@ -846,6 +883,7 @@ details { color: var(--mute); font-size: 13px; }
       const n = val(a), b = el('button', 'crow' + (S.cc === c ? ' on' : '')); b.type = 'button';
       const nn = el('span', 'n'); nn.append(el('b', null, nf.format(n)));
       if (S.mode === 'all' && a.b) nn.append(' · ' + a.b + ' satış');
+      if (S.mode === 'all' && conv(a.b, a.e) && FULLON()) nn.append(el('span', 'mute', ' · ' + conv(a.b, a.e)));
       if (byNew && lastC.get(c)) nn.prepend(el('span', 'mute', when(lastC.get(c)) + ' · '));
       const bar = el('span', 'bar'), i = el('i'); i.style.width = (n / max * 100) + '%'; i.style.background = colr(a); bar.append(i);
       b.append(el('span', 'fl', flag(c)), el('span', null, cname(c)), nn, bar);
@@ -855,12 +893,15 @@ details { color: var(--mute); font-size: 13px; }
     // saat (Pro kadran) listesi: ülke seçiliyse yalnızca o ülkedeki saatler ve sayıları; saate dokununca ürün süzülür,
     // ülke listesi ve harita o saatin ülkelerine iner (çapraz süzme). F ürün seçiminden bağımsız: başka saate geçilebilir.
     const pv = (p) => {
+      if (p.ev && p.ev.length) return p.ev.filter((e) => inR(e) && (!S.cc || e.c === S.cc) && stOk(e.s)).length;
+      if (RD) return 0;
       const cs = S.cc ? [S.cc] : Object.keys(p.cc); let s = 0;
       cs.forEach((c) => { const k = ccCount(p, c); s += S.mode === 'buy' ? k.b : S.mode === 'trial' ? k.t : S.mode === 'exp' ? k.e : k.t + k.b + k.e; });
       return s;
     };
-    const lastP = (p) => (p.ev || []).filter(([, c, s]) => (!S.cc || c === S.cc) && stOk(s)).reduce((m, [d]) => d > m ? d : m, '');
-    const plist = F.filter((p) => p.pro).map((p) => [p, pv(p), lastP(p)]).filter(([, n]) => n > 0).sort((x, y) => (byNew ? y[2].localeCompare(x[2]) : 0) || y[1] - x[1] || x[0].name.localeCompare(y[0].name, 'tr'));
+    const lastP = (p) => (p.ev || []).filter((e) => inR(e) && (!S.cc || e.c === S.cc) && stOk(e.s)).reduce((m, e) => Math.max(m, e.t), 0);
+    const convP = (p) => { let b = 0, x = 0; (p.ev || []).forEach((e) => { if (inR(e) && (!S.cc || e.c === S.cc)) { if (e.s === 'b') b++; if (e.s === 'e') x++; } }); return conv(b, x); };
+    const plist = F.filter((p) => p.pro).map((p) => [p, pv(p), lastP(p)]).filter(([, n]) => n > 0).sort((x, y) => (byNew ? y[2] - x[2] : 0) || y[1] - x[1] || x[0].name.localeCompare(y[0].name, 'tr'));
     const pmax = Math.max(1, ...plist.map(([, n]) => n));
     const pl = $('plist'); pl.replaceChildren();
     $('plistT').textContent = plist.length ? `${plist.length} saat${S.cc ? ' · ' + cname(S.cc) : ''}` : 'Saat yok';
@@ -868,6 +909,7 @@ details { color: var(--mute); font-size: 13px; }
       const b = el('button', 'crow' + (S.prod === p.name ? ' on' : '')); b.type = 'button';
       const nn = el('span', 'n'); nn.append(el('b', null, nf.format(n)));
       if (byNew && lp) nn.prepend(el('span', 'mute', when(lp) + ' · '));
+      if (S.mode === 'all' && convP(p)) nn.append(el('span', 'mute', ' · ' + convP(p)));
       const bar = el('span', 'bar'), i = el('i'); i.style.width = (n / pmax * 100) + '%'; i.style.background = p.color; bar.append(i);
       const dot = el('span', 'fl'); dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${p.color};justify-self:center`;
       b.append(dot, el('span', null, p.name), nn, bar);
@@ -876,27 +918,67 @@ details { color: var(--mute); font-size: 13px; }
     });
     // indirmeler: seçili saat ve ülkeye göre, en yeni önce; satıra dokununca o ülke seçilir
     const evs = [];
-    pros.forEach((p) => (p.ev || []).forEach(([d, c, s, m]) => { if ((!S.cc || c === S.cc) && stOk(s)) evs.push({ d, c, s, m, p }); }));
-    evs.sort((x, y) => y.d.localeCompare(x.d));
-    const days = new Set(evs.map((e) => e.d.slice(0, 10))).size;
+    pros.forEach((p) => (p.ev || []).forEach((e) => { if (inR(e) && (!S.cc || e.c === S.cc) && stOk(e.s)) evs.push(Object.assign({ p }, e)); }));
+    evs.sort((x, y) => y.t - x.t);
+    const days = new Set(evs.map((e) => new Date(e.t).toDateString())).size;
     $('evT').textContent = evs.length ? `${nf.format(evs.length)} indirme · ${days} gün` + (S.prod ? ' · ' + S.prod : '') + (S.cc ? ' · ' + cname(S.cc) : '') : 'Bu seçimde indirme yok';
     const ST = { t: ['deneme', 'var(--trial)'], b: ['satın aldı', 'var(--buy)'], e: ['süresi bitti', 'var(--exp)'] };
     const ev = $('evl'); ev.replaceChildren();
     evs.slice(0, 200).forEach((e) => {
       const r = el('div', 'dl'), pn = el('span', 'p'), dot = el('i'), st = el('span', 'st', ST[e.s][0]);
       dot.style.background = e.p.color; pn.append(dot, e.p.name); st.style.setProperty('--c', ST[e.s][1]);
-      r.append(el('span', 't', when(e.d)), el('span', null, flag(e.c)), el('span', null, cname(e.c)), pn, el('span', 'm', e.m || '—'), st);
-      r.title = e.d + ' · ' + cname(e.c) + ' · ' + e.p.name + (e.m ? ' · ' + e.m : '');
+      r.append(el('span', 't', when(e.t)), el('span', null, flag(e.c)), el('span', null, cname(e.c)), pn, el('span', 'm', e.m || '—'), st);
+      r.title = new Date(e.t).toLocaleString('tr-TR') + ' · ' + cname(e.c) + ' · ' + e.p.name + (e.m ? ' · ' + e.m : '') + (e.end ? ' · deneme biter ' + when(e.end) : '');
       ev.append(r);
     });
+    insights(pros, evs, inR, NOW);
+  }
+
+  // ---- harita içgörüleri (30 Ara, kullanıcı: önerilerin hepsi), tam ekranda haritanın altında ----
+  // Ülkenin ana saat dilimi (birden çok dilimli ülkede ana dilim: kurulum saati yaklaşık; başlıkta yazar)
+  const TZ = { TR: 'Europe/Istanbul', GB: 'Europe/London', IE: 'Europe/Dublin', PT: 'Europe/Lisbon', ES: 'Europe/Madrid', FR: 'Europe/Paris', BE: 'Europe/Brussels', NL: 'Europe/Amsterdam', DE: 'Europe/Berlin', CH: 'Europe/Zurich', AT: 'Europe/Vienna', IT: 'Europe/Rome', DK: 'Europe/Copenhagen', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', FI: 'Europe/Helsinki', PL: 'Europe/Warsaw', CZ: 'Europe/Prague', SK: 'Europe/Bratislava', HU: 'Europe/Budapest', SI: 'Europe/Ljubljana', HR: 'Europe/Zagreb', RS: 'Europe/Belgrade', RO: 'Europe/Bucharest', BG: 'Europe/Sofia', GR: 'Europe/Athens', UA: 'Europe/Kyiv', LT: 'Europe/Vilnius', LV: 'Europe/Riga', EE: 'Europe/Tallinn', RU: 'Europe/Moscow', IL: 'Asia/Jerusalem', SA: 'Asia/Riyadh', AE: 'Asia/Dubai', QA: 'Asia/Qatar', KW: 'Asia/Kuwait', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', ZA: 'Africa/Johannesburg', NG: 'Africa/Lagos', KE: 'Africa/Nairobi', IN: 'Asia/Kolkata', PK: 'Asia/Karachi', KZ: 'Asia/Almaty', TH: 'Asia/Bangkok', VN: 'Asia/Ho_Chi_Minh', MY: 'Asia/Kuala_Lumpur', SG: 'Asia/Singapore', ID: 'Asia/Jakarta', PH: 'Asia/Manila', CN: 'Asia/Shanghai', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', KR: 'Asia/Seoul', JP: 'Asia/Tokyo', AU: 'Australia/Sydney', NZ: 'Pacific/Auckland', US: 'America/Chicago', CA: 'America/Toronto', MX: 'America/Mexico_City', BR: 'America/Sao_Paulo', AR: 'America/Argentina/Buenos_Aires', CL: 'America/Santiago', CO: 'America/Bogota', PE: 'America/Lima' };
+  const MULTI = new Set(['US', 'CA', 'BR', 'RU', 'AU', 'MX', 'ID', 'KZ']);
+  const hourIn = (t, c) => { try { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: TZ[c] }).format(new Date(t)); } catch (e) { return null; } };
+  function insights(pros, evs, inR, NOW) {
+    const box = $('mins'); if (!box) return; box.replaceChildren();
+    const card = (title, sub) => { const c = el('div', 'ins'); c.append(el('div', 'it', title)); if (sub) c.append(el('div', 'is', sub)); box.append(c); return c; };
+    // 1) denemesi bitmek üzere (önümüzdeki 48 saat): satışın en olası anı
+    const soon = [];
+    pros.forEach((p) => (p.ev || []).forEach((e) => { if (e.s === 't' && e.end && e.end > NOW && e.end - NOW <= 2 * DAY && (!S.cc || e.c === S.cc)) soon.push(Object.assign({ p }, e)); }));
+    soon.sort((a, b) => a.end - b.end);
+    let next = 0; pros.forEach((p) => (p.ev || []).forEach((e) => { if (e.s === 't' && e.end > NOW && (!S.cc || e.c === S.cc) && (!next || e.end < next)) next = e.end; }));
+    const c1 = card('Denemesi bitiyor', soon.length ? `${soon.length} saat · 48 saat içinde` : '48 saat içinde biten deneme yok' + (next ? ' · ilki ' + when(next) : ''));
+    soon.slice(0, 6).forEach((e) => { const r = el('div', 'ir'); r.append(el('span', 'k', when(e.end)), el('span', null, flag(e.c) + ' ' + e.p.name), el('span', 'v', e.m.split(' / ')[0].split(' or ')[0])); c1.append(r); });
+    // 2) saat modelleri
+    const mods = new Map(); evs.forEach((e) => { const m = (e.m || '—').split(' / ')[0].split(' or ')[0].replace(/,.*$/, ''); mods.set(m, (mods.get(m) || 0) + 1); });
+    const ml = [...mods].sort((a, b) => b[1] - a[1]), mmax = Math.max(1, ...ml.map(([, n]) => n));
+    const c2 = card('Saat modelleri', ml.length ? `${ml.length} model` : 'Kayıt yok');
+    ml.slice(0, 6).forEach(([m, n]) => { const r = el('div', 'ir bar'); const i = el('i'); i.style.width = (n / mmax * 100) + '%'; r.append(el('span', null, m), el('span', 'v', nf.format(n)), i); c2.append(r); });
+    // 3) ülkenin yerel saatiyle kurulum saati (24 sütun)
+    const hrs = new Array(24).fill(0); let nH = 0, multi = false;
+    evs.forEach((e) => { const h = hourIn(e.t, e.c); if (h == null || isNaN(h)) return; hrs[h]++; nH++; if (MULTI.has(e.c)) multi = true; });
+    const best = hrs.indexOf(Math.max(...hrs));
+    const c3 = card('Kurulum saati (yerel)', nH ? `en çok ${String(best).padStart(2, '0')}:00–${String((best + 1) % 24).padStart(2, '0')}:00` + (multi ? ' · çok dilimli ülkede ana dilim' : '') : 'Kayıt yok');
+    if (nH) {
+      const g = el('div', 'hist'), hm = Math.max(1, ...hrs);
+      hrs.forEach((n, h) => { const b = el('i'); b.style.height = (n ? 8 + n / hm * 92 : 2) + '%'; b.title = `${String(h).padStart(2, '0')}:00 · ${n} kurulum`; if (h === best && n) b.className = 'top'; g.append(b); });
+      const ax = el('div', 'hax'); ['00', '06', '12', '18', '24'].forEach((x) => ax.append(el('span', null, x)));
+      c3.append(g, ax);
+    }
+    // 4) satın almaya dönüşüm: biten denemelerin kaçı satın aldı (süren denemeler henüz karar vermedi)
+    let b = 0, x = 0, tr = 0; evs.forEach((e) => { if (e.s === 'b') b++; else if (e.s === 'e') x++; else tr++; });
+    const c4 = card('Satın almaya dönüşüm', b + x ? `biten ${b + x} denemenin ${b}'i satın aldı` : 'Henüz biten deneme yok');
+    const big = el('div', 'ibig', b + x ? Math.round(b / (b + x) * 100) + '%' : '—'); c4.append(big);
+    c4.append(el('div', 'is', `${tr} deneme sürüyor · ${b} satış · ${x} süresi bitti`));
   }
   // "30 Ara 15:57"; bugün ise "bugün 15:57", dün "dün 15:57"
-  function when(d) {
-    const [day, hm] = d.split(' '), now = new Date(), iso = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-    const y = new Date(now); y.setDate(now.getDate() - 1);
-    if (day === iso(now)) return 'bugün ' + hm;
-    if (day === iso(y)) return 'dün ' + hm;
-    const [, m, dd] = day.split('-'); return +dd + ' ' + ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'][+m - 1] + ' ' + hm;
+  function when(t) {   // ms → tarayıcı saatiyle "bugün 15:57", "dün 15:57", "yarın 15:57", "30 Ara 15:57"
+    const d = new Date(t), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day(d) - day(new Date())) / DAY);
+    if (diff === 0) return 'bugün ' + hm;
+    if (diff === -1) return 'dün ' + hm;
+    if (diff === 1) return 'yarın ' + hm;
+    return d.getDate() + ' ' + ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'][d.getMonth()] + ' ' + hm;
   }
 
   // ---- ürün tablosu ----
@@ -1025,7 +1107,9 @@ details { color: var(--mute); font-size: 13px; }
     if (!on) card.scrollIntoView({ block: 'nearest' });
   };
   document.querySelectorAll('#msort button').forEach((b) => b.addEventListener('click', () => set({ msort: b.dataset.s })));
-  $('mapClear').addEventListener('click', () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, q: '', mode: 'all' }); });
+  document.querySelectorAll('#kindSeg button').forEach((b) => b.addEventListener('click', () => set({ kind: b.dataset.k || null })));
+  document.querySelectorAll('#mrange button').forEach((b) => b.addEventListener('click', () => set({ range: b.dataset.r })));
+  $('mapClear').addEventListener('click', () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, kind: null, q: '', mode: 'all', range: 'all' }); });
   $('mapFull').addEventListener('click', () => fullMap(!$('mapCard').classList.contains('full')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('mapCard').classList.contains('full')) { e.stopImmediatePropagation(); fullMap(false); } }, true);
 
