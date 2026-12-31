@@ -171,7 +171,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Data', tr: 'Veri' },
     desc: { en: 'The world\'s stock markets on a 24-hour ring', tr: 'Dünya borsaları 24 saatlik halkada' },
     img: 'img/w-trader.webp', page: 'pro.html#trader' },
-  { id: 'fast', name: 'Fast', kind: 'face', status: 'soon', price: '$2.99', accent: '#8EDB5A',
+  { id: 'fast', name: 'Fast', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/8c809e88-36f0-4a83-a1cd-4aab57056282', price: '$2.99', accent: '#8EDB5A',
     cat: { en: 'Wellness', tr: 'İyi yaşam' },
     desc: { en: 'Intermittent fasting: your windows on a 24-hour ring, with a countdown', tr: 'Aralıklı oruç: pencereleriniz 24 saatlik halkada, geri sayımla' },
     img: 'img/w-fast.webp', page: 'pro.html#fast' },
