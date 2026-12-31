@@ -123,10 +123,6 @@ window.SW_PRODUCTS = [
     cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Tonight\'s real moon, with moonrise, moonset and days to the full moon', tr: 'Bu gecenin gerçek ayı; ay doğuşu, batışı ve dolunaya kalan gün' },
     img: 'img/w-moon.webp', page: 'pro.html#moon' },
-  { id: 'sleep', name: 'Sleep', kind: 'face', status: 'soon', price: '$2.99', accent: '#FFB56E',
-    cat: { en: 'Wellness', tr: 'İyi yaşam' },
-    desc: { en: 'Your night on top of the dial: time to bed, a calm wind-down and the Body Battery your watch measured', tr: 'Geceniz kadranın tepesinde: yatışa kalan süre, sakin bir yavaşlama ve saatinizin ölçtüğü Body Battery' },
-    img: 'img/w-sleep.webp', page: 'pro.html#sleep' },
   { id: 'raceday', name: 'Race Day', kind: 'face', status: 'live', price: '$2.99', accent: '#FFD21F',
     cat: { en: 'Running', tr: 'Koşu' },
     desc: { en: 'The days left to your race on a bib, your training block on the ring', tr: 'Yarışa kalan gün göğüs numarasında, antrenman bloğunuz halkada' },
@@ -340,7 +336,7 @@ window.SW_TOPICS = {
   newyear:  { t: 'new year newyear yılbaşı yeni yıl nye silvester nochevieja réveillon fireworks havai fişek december 31 aralık 2027 happy new year mutlu yıllar noel christmas xmas holiday season',
               p: ['midnight', 'sparkler', 'twelve', 'meridian'] },
   countdown:{ t: 'countdown geri sayım timer sayaç days left kalan gün',
-              p: ['midnight', 'sparkler', 'twelve', 'meridian', 'lunar', 'nowruz', 'eid', 'siyam', 'raceday', 'shift', 'fast', 'sleep', 'fajr'] },
+              p: ['midnight', 'sparkler', 'twelve', 'meridian', 'lunar', 'nowruz', 'eid', 'siyam', 'raceday', 'shift', 'fast', 'fajr'] },
   seasonal: { t: 'holiday holidays seasonal dönemsel tatil special day özel gün celebration kutlama',
               p: ['midnight', 'sparkler', 'twelve', 'meridian', 'lunar', 'heart', 'nowruz', 'eid', 'siyam'] },
   heartrate:{ t: 'heart rate nabız hr bpm pulse kalp atışı',
@@ -350,9 +346,9 @@ window.SW_TOPICS = {
   fitness:  { t: 'fitness spor sport activity aktivite steps adım goal hedef',
               p: ['steps', 'quest', 'zone', 'marathon', 'triathlon', 'raceday', 'horizon', 'horizonlite'] },
   wellness: { t: 'wellness sağlık iyi yaşam stress stres body battery rest dinlenme recovery toparlanma relax rahatlama',
-              p: ['breathe', 'recovery', 'sleep', 'fast'] },
+              p: ['breathe', 'recovery', 'fast'] },
   sleep:    { t: 'sleep uyku bedtime yatış night gece sleep score uyku puanı',
-              p: ['sleep', 'recovery'] },
+              p: ['recovery'] },
   outdoor:  { t: 'outdoor doğa hiking yürüyüş trekking mountain dağ adventure macera',
               p: ['summit', 'topo', 'piste', 'nordic', 'daylight', 'moon', 'stroke'] },
   altitude: { t: 'altitude irtifa elevation yükseklik barometer barometre pressure basınç',
@@ -404,4 +400,4 @@ window.SW_TERMS = function (id) {
 };
 
 // Türkçe sayfada adın yanında küçük karşılık (ad marka olarak aynı kalır). Yeni ürün adı İngilizce bir sözcükse buraya ekle; tools/site_check.py denetler.
-window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "sleep": "Uyku", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "monopro": "Siyah beyaz Pro", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
+window.SW_GLOSS = { "zone": "Bölge", "summit": "Zirve", "breathe": "Nefes", "stroke": "Kürek", "heart": "Kalp", "lunar": "Ay Yeni Yılı", "midnight": "Gece yarısı", "sparkler": "Maytap", "horizon": "Gök çarkı", "horizonlite": "Gök çarkı, ücretsiz", "heritage": "Miras", "daylight": "Gün ışığı", "recovery": "Toparlanma", "bold": "Kalın", "word": "Kelime", "shift": "Vardiya", "moon": "Ay", "raceday": "Yarış günü", "worldtime": "Dünya saati", "salahanalog": "Analog namaz", "nordic": "İskandinav", "dot": "Nokta", "piste": "Taze kar", "trader": "Borsacı", "fast": "Aralıklı oruç", "quest": "Görev", "meridian": "Meridyen", "twelve": "On iki", "marathon": "Maraton", "steps": "Adımlar", "clear": "Berrak", "duo": "İkili", "calm": "Sakin", "qibla": "Kıble", "fajr": "Müezzin", "makkah": "Mekke", "medina": "Medine", "mono": "Siyah beyaz", "monopro": "Siyah beyaz Pro", "chrono": "Kronograf", "topo": "Topoğrafya", "pixel": "Piksel", "synthwave": "80ler neonu", "triathlon": "Triatlon" };
