@@ -252,7 +252,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Coordinates and altitude over contour lines', tr: 'Eş yükselti eğrileri üzerinde koordinat ve irtifa' },
     img: 'img/w-topo.webp', page: 'pro.html#topo' },
-  { id: 'calm', name: 'Calm', kind: 'face', status: 'soon', price: '$2.99', accent: '#B8A9E8',
+  { id: 'calm', name: 'Calm', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/dfc2059e-6626-43c3-9bc5-5d56503eb250', price: '$2.99', accent: '#B8A9E8',
     cat: { en: 'Minimal', tr: 'Minimal' },
     desc: { en: 'A quiet sky ring and one gentle word', tr: 'Sakin bir gök halkası ve tek, yumuşak bir kelime' },
     img: 'img/w-calm.webp', page: 'pro.html#calm' },
