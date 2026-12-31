@@ -99,7 +99,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Golden hour, blue hour and the light left today', tr: 'Altın saat, mavi saat ve günün kalan ışığı' },
     img: 'img/w-daylight.webp', page: 'pro.html#daylight' },
-  { id: 'recovery', name: 'Recovery', kind: 'face', status: 'soon', price: '$2.99', accent: '#35C9A0',
+  { id: 'recovery', name: 'Recovery', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/ce00ad66-7f3e-4888-a667-59a3663639e9', price: '$2.99', accent: '#35C9A0',
     cat: { en: 'Running', tr: 'Koşu' },
     desc: { en: 'Body Battery energy dial and 24 hours of stress', tr: 'Body Battery enerji kadranı ve 24 saatlik stres' },
     img: 'img/w-recovery.webp', page: 'pro.html#recovery' },
