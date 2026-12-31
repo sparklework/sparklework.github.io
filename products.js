@@ -248,7 +248,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'Black and white minimal with the data you choose', tr: 'Siyah beyaz ve minimal, verileri siz seçin' },
     img: 'img/w-monopro.webp', page: 'pro.html#monopro',
     store: 'https://apps.garmin.com/apps/7801e32d-fcf8-419b-8550-80859d0232e2' },
-  { id: 'topo', name: 'Topo', kind: 'face', status: 'soon', price: '$2.99', accent: '#D98A4E',
+  { id: 'topo', name: 'Topo', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/5d797fbe-2300-4dbf-a2d5-a598bf3660b8', price: '$2.99', accent: '#D98A4E',
     cat: { en: 'Outdoor', tr: 'Doğa' },
     desc: { en: 'Coordinates and altitude over contour lines', tr: 'Eş yükselti eğrileri üzerinde koordinat ve irtifa' },
     img: 'img/w-topo.webp', page: 'pro.html#topo' },
