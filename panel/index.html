@@ -182,12 +182,15 @@ a { color: inherit; }
 .dl .p { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
 .dl .p i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .dl { cursor: pointer; }
+.dl.dlh { cursor: default; position: sticky; top: 0; z-index: 1; background: var(--s1, #121418); color: var(--mute); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 4px; }
+.dl.dlh:hover { background: var(--s1, #121418); } .dl.dlh .st { background: none; padding: 0; color: var(--mute); font-size: 11px; }
 .dl:hover { background: rgba(255,255,255,.025); }
 .dl.open { background: rgba(255,255,255,.04); border-bottom-color: transparent; }
 /* 31 Ara (kullanıcı): dar ekranda da kadran ve saat modeli görünsün: ikinci satır */
 @media (max-width: 760px) {
   .dl { grid-template-columns: 76px 20px minmax(0, 1fr) auto; grid-template-areas: "t f c st" ". . p p" ". . m m"; row-gap: 1px; padding: 8px 4px; }
   .dl > :nth-child(1) { grid-area: t; } .dl > :nth-child(2) { grid-area: f; } .dl > :nth-child(3) { grid-area: c; }
+  .dl.dlh { display: none; }
   .dl .p { grid-area: p; font-size: 12.5px; } .dl .m { grid-area: m; font-size: 12px; } .dl .st { grid-area: st; }
 }
 .dlx { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; padding: 10px 12px 12px; margin: 0 0 4px;
@@ -421,7 +424,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798743153"></script>
+<script src="../products.js?v=1798743262"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -944,6 +947,11 @@ details { color: var(--mute); font-size: 13px; }
     $('evT').textContent = evs.length ? `${nf.format(evs.length)} indirme · ${days} gün` + (S.prod ? ' · ' + S.prod : '') + (S.cc ? ' · ' + cname(S.cc) : '') : 'Bu seçimde indirme yok';
     const ST = { t: ['deneme', 'var(--trial)'], b: ['satın aldı', 'var(--buy)'], e: ['süresi bitti', 'var(--exp)'] };
     const ev = $('evl'); ev.replaceChildren();
+    if (evs.length) {   // 31 Ara (kullanıcı): saat modeli ayrı sütun; sütun başlıkları
+      const h = el('div', 'dl dlh');
+      h.append(el('span', null, 'Saat'), el('span'), el('span', null, 'Ülke'), el('span', null, 'Kadran'), el('span', null, 'Saat modeli'), el('span', 'st', 'Durum'));
+      ev.append(h);
+    }
     evs.slice(0, 200).forEach((e) => {
       const r = el('div', 'dl'), pn = el('span', 'p'), dot = el('i'), st = el('span', 'st', ST[e.s][0]);
       dot.style.background = e.p.color; pn.append(dot, e.p.name); st.style.setProperty('--c', ST[e.s][1]);
