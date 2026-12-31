@@ -116,7 +116,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Work shifts', tr: 'Vardiya' },
     desc: { en: 'Counts down to the end of your shift, then to the next one', tr: 'Vardiyanızın bitişine, ardından bir sonrakine geri sayar' },
     img: 'img/w-shift.webp', page: 'pro.html#shift' },
-  { id: 'chrono', name: 'Chrono', kind: 'face', status: 'soon', price: '$2.99', accent: '#FFD21F',
+  { id: 'chrono', name: 'Chrono', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/d943728b-5c26-4185-b995-e2270b1f1637', price: '$2.99', accent: '#FFD21F',
     cat: { en: 'Analog', tr: 'Analog' },
     desc: { en: 'Sporty analog with three live subdials; the minute hand writes your pulse', tr: 'Üç canlı alt kadranlı spor analog; yelkovan nabzınızı yazar' },
     img: 'img/w-chrono.webp', page: 'pro.html#chrono' },
