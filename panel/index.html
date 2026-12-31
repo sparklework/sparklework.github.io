@@ -181,7 +181,20 @@ a { color: inherit; }
 .dl .st { justify-self: end; font-size: 11.5px; padding: 1px 8px; border-radius: 99px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
 .dl .p { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
 .dl .p i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-@media (max-width: 760px) { .dl { grid-template-columns: 80px 20px 1fr auto; } .dl .m, .dl .p { display: none; } }
+.dl { cursor: pointer; }
+.dl:hover { background: rgba(255,255,255,.025); }
+.dl.open { background: rgba(255,255,255,.04); border-bottom-color: transparent; }
+/* 31 Ara (kullanıcı): dar ekranda da kadran ve saat modeli görünsün: ikinci satır */
+@media (max-width: 760px) {
+  .dl { grid-template-columns: 76px 20px minmax(0, 1fr) auto; grid-template-areas: "t f c st" ". . p p" ". . m m"; row-gap: 1px; padding: 8px 4px; }
+  .dl > :nth-child(1) { grid-area: t; } .dl > :nth-child(2) { grid-area: f; } .dl > :nth-child(3) { grid-area: c; }
+  .dl .p { grid-area: p; font-size: 12.5px; } .dl .m { grid-area: m; font-size: 12px; } .dl .st { grid-area: st; }
+}
+.dlx { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; padding: 10px 12px 12px; margin: 0 0 4px;
+  background: rgba(255,255,255,.04); border-bottom: 1px solid var(--line); border-radius: 0 0 10px 10px; font-size: 12.5px; }
+.dlx div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.dlx .k { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.dlx .v { overflow: hidden; text-overflow: ellipsis; }
 body.mapfull { overflow: hidden; }
 @media (max-width: 760px) { #mapCard.full .row.r31 { grid-template-columns: 1fr; } #mapCard.full .clist { max-height: 34vh; } }
 .clist { display: flex; flex-direction: column; gap: 2px; max-height: 330px; overflow: auto; margin: -4px -6px 0; padding: 0 2px; }
@@ -408,7 +421,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798734322"></script>
+<script src="../products.js?v=1798737497"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -541,10 +554,10 @@ details { color: var(--mute); font-size: 13px; }
       let base = null; for (const q of s) if (last && q.t <= last.t - 7 * DAY) base = q;
       const dlSheet = num(p['İndirme']);
       let cc = {}; try { cc = JSON.parse(p['Ülkeler'] || '{}'); } catch (e) {}
-      // wc_sync 'İndirmeler': [kurulum UTC, ülke, t/b/e, model, deneme bitişi UTC] (eski biçim: yerel 'YYYY-MM-DD HH:MM')
+      // wc_sync 'İndirmeler': [kurulum UTC, ülke, t/b/e, model, deneme bitişi UTC, son bağlantı UTC, sürüm] (eski biçim: yerel 'YYYY-MM-DD HH:MM')
       let ev = []; try { ev = JSON.parse(p['İndirmeler'] || '[]'); } catch (e) {}
       const tm = (x) => !x ? 0 : Date.parse(/Z$/.test(x) ? x : x.replace(' ', 'T'));
-      ev = ev.map(([d, c, s, m, end]) => ({ t: tm(d), c, s, m: m || '', end: tm(end) })).filter((e) => e.t);
+      ev = ev.map(([d, c, s, m, end, seen, v]) => ({ t: tm(d), c, s, m: m || '', end: tm(end), seen: tm(seen), v: v || '' })).filter((e) => e.t);
       // 31 Ara (kullanıcı: "7 indirme var, sayı 1 arttı"): Garmin sayıyı basamaklı verir (1 = 1+, 10 = 10+). Pro kadranda
       // WearCheckout her gerçek saat kurulumunu tek tek sayar (bizim test saatlerimiz hariç): ikisinden büyüğü gösterilir
       const now = Date.now(), evIn = (ms) => ev.filter((e) => now - e.t <= ms).length;
@@ -936,6 +949,24 @@ details { color: var(--mute); font-size: 13px; }
       dot.style.background = e.p.color; pn.append(dot, e.p.name); st.style.setProperty('--c', ST[e.s][1]);
       r.append(el('span', 't', when(e.t)), el('span', null, flag(e.c)), el('span', null, cname(e.c)), pn, el('span', 'm', e.m || '—'), st);
       r.title = new Date(e.t).toLocaleString('tr-TR') + ' · ' + cname(e.c) + ' · ' + e.p.name + (e.m ? ' · ' + e.m : '') + (e.end ? ' · deneme biter ' + when(e.end) : '');
+      // 31 Ara (kullanıcı): satıra dokununca WearCheckout'taki saat penceresinin bilgileri (saat kodu ve kimliği yok)
+      r.onclick = () => {
+        const nx = r.nextElementSibling;
+        if (nx && nx.classList.contains('dlx')) { nx.remove(); r.classList.remove('open'); return; }
+        ev.querySelectorAll('.dlx').forEach((x) => x.remove()); ev.querySelectorAll('.dl.open').forEach((x) => x.classList.remove('open'));
+        const box = el('div', 'dlx'), kv = (k, v) => { const d = el('div'); d.append(el('span', 'k', k), el('span', 'v', v)); box.append(d); };
+        const left = e.s === 't' && e.end ? Math.max(0, Math.ceil((e.end - Date.now()) / DAY)) : null;
+        kv('Kadran', e.p.name);
+        kv('Saat modeli', e.m || '—');
+        kv('Ülke', flag(e.c) + ' ' + cname(e.c));
+        kv('Durum', ST[e.s][0] + (left != null ? ` · ${left} gün kaldı` : ''));
+        kv('Kurulum', new Date(e.t).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+        if (e.end) kv('Deneme biter', new Date(e.end).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+        kv('Son bağlantı', e.seen ? when(e.seen) : '—');
+        if (e.v) kv('Sürüm', e.v);
+        const lh = hourIn(e.t, e.c); if (lh != null && !isNaN(lh)) kv('Yerel kurulum saati', String(lh).padStart(2, '0') + ':00' + (MULTI.has(e.c) ? ' (ana dilim)' : ''));
+        r.classList.add('open'); r.after(box);
+      };
       ev.append(r);
     });
     insights(pros, evs, inR, NOW);
@@ -945,7 +976,7 @@ details { color: var(--mute); font-size: 13px; }
   // Ülkenin ana saat dilimi (birden çok dilimli ülkede ana dilim: kurulum saati yaklaşık; başlıkta yazar)
   const TZ = { TR: 'Europe/Istanbul', GB: 'Europe/London', IE: 'Europe/Dublin', PT: 'Europe/Lisbon', ES: 'Europe/Madrid', FR: 'Europe/Paris', BE: 'Europe/Brussels', NL: 'Europe/Amsterdam', DE: 'Europe/Berlin', CH: 'Europe/Zurich', AT: 'Europe/Vienna', IT: 'Europe/Rome', DK: 'Europe/Copenhagen', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', FI: 'Europe/Helsinki', PL: 'Europe/Warsaw', CZ: 'Europe/Prague', SK: 'Europe/Bratislava', HU: 'Europe/Budapest', SI: 'Europe/Ljubljana', HR: 'Europe/Zagreb', RS: 'Europe/Belgrade', RO: 'Europe/Bucharest', BG: 'Europe/Sofia', GR: 'Europe/Athens', UA: 'Europe/Kyiv', LT: 'Europe/Vilnius', LV: 'Europe/Riga', EE: 'Europe/Tallinn', RU: 'Europe/Moscow', IL: 'Asia/Jerusalem', SA: 'Asia/Riyadh', AE: 'Asia/Dubai', QA: 'Asia/Qatar', KW: 'Asia/Kuwait', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', ZA: 'Africa/Johannesburg', NG: 'Africa/Lagos', KE: 'Africa/Nairobi', IN: 'Asia/Kolkata', PK: 'Asia/Karachi', KZ: 'Asia/Almaty', TH: 'Asia/Bangkok', VN: 'Asia/Ho_Chi_Minh', MY: 'Asia/Kuala_Lumpur', SG: 'Asia/Singapore', ID: 'Asia/Jakarta', PH: 'Asia/Manila', CN: 'Asia/Shanghai', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', KR: 'Asia/Seoul', JP: 'Asia/Tokyo', AU: 'Australia/Sydney', NZ: 'Pacific/Auckland', US: 'America/Chicago', CA: 'America/Toronto', MX: 'America/Mexico_City', BR: 'America/Sao_Paulo', AR: 'America/Argentina/Buenos_Aires', CL: 'America/Santiago', CO: 'America/Bogota', PE: 'America/Lima' };
   const MULTI = new Set(['US', 'CA', 'BR', 'RU', 'AU', 'MX', 'ID', 'KZ']);
-  const hourIn = (t, c) => { try { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: TZ[c] }).format(new Date(t)); } catch (e) { return null; } };
+  const hourIn = (t, c) => { if (!TZ[c]) return null; try { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: TZ[c] }).format(new Date(t)); } catch (e) { return null; } };
   function insights(pros, evs, inR, NOW) {
     const box = $('mins'); if (!box) return; box.replaceChildren();
     const card = (title, sub) => { const c = el('div', 'ins'); c.append(el('div', 'it', title)); if (sub) c.append(el('div', 'is', sub)); box.append(c); return c; };
