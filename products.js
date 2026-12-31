@@ -202,7 +202,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'Twelve light beads strike in the new year', tr: 'On iki ışık boncuğu yeni yılı on iki vuruşla karşılar' },
     img: 'img/w-twelve.webp', page: 'pro.html#twelve',
     store: 'https://apps.garmin.com/apps/293e4bb0-bc3a-4463-93b7-d704a348aea4' },
-  { id: 'marathon', name: 'Marathon', kind: 'face', status: 'soon', price: '$2.99', accent: '#FF5A36',
+  { id: 'marathon', name: 'Marathon', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/95001109-2085-457b-82ad-8203048551f4', price: '$2.99', accent: '#FF5A36',
     cat: { en: 'Running', tr: 'Koşu' },
     desc: { en: 'Your weekly distance as laps of a race course', tr: 'Haftalık mesafeniz bir yarış parkurunda' },
     img: 'img/w-marathon.webp', page: 'pro.html#marathon' },
