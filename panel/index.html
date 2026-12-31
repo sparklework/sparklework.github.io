@@ -328,7 +328,7 @@ details { color: var(--mute); font-size: 13px; }
 
   <div class="fbar">
     <div class="psrch" id="psrch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="pq" type="search" autocomplete="off" spellcheck="false" placeholder="Ürün ara: ad, kategori, işlev (namaz, koşu…)" aria-label="Ürün ara"><button class="x" id="pqx" type="button" aria-label="Aramayı temizle">×</button></div>
-    <div class="seg" id="kindSeg" aria-label="Tür"><button type="button" data-k="" class="on">Hepsi</button><button type="button" data-k="pro">Pro</button><button type="button" data-k="free">Ücretsiz</button></div>
+    <div class="seg kseg" id="kindSeg" aria-label="Tür"><button type="button" data-k="" class="on">Hepsi</button><button type="button" data-k="pro">Pro</button><button type="button" data-k="free">Ücretsiz</button></div>
     <div class="chips" id="chips"></div>
   </div>
 
@@ -377,7 +377,7 @@ details { color: var(--mute); font-size: 13px; }
   </section>
 
   <section class="card" id="tableCard">
-    <div class="chead"><h2>Ürünler</h2><span class="mute">Satıra dokununca seçilir · ↗ mağaza sayfası · başlıkla sıralanır</span></div>
+    <div class="chead"><h2>Ürünler</h2><div class="tools"><span class="mute">Satıra dokununca seçilir · ↗ mağaza sayfası · başlıkla sıralanır</span><div class="seg kseg" aria-label="Tür"><button type="button" data-k="" class="on">Hepsi</button><button type="button" data-k="pro">Pro</button><button type="button" data-k="free">Ücretsiz</button></div></div></div>
     <div class="tbl" id="ptable"></div>
   </section>
 
@@ -421,7 +421,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798737497"></script>
+<script src="../products.js?v=1798743153"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -623,7 +623,7 @@ details { color: var(--mute); font-size: 13px; }
     if (S.cc) chip('Ülke', flag(S.cc) + ' ' + cname(S.cc), 'cc');
     if (S.cat) chip('Kategori', S.cat, 'cat');
     if (S.kind) chip('Tür', S.kind === 'pro' ? 'Pro' : 'Ücretsiz', 'kind');
-    document.querySelectorAll('#kindSeg button').forEach((b) => b.classList.toggle('on', (b.dataset.k || null) === (S.kind || null)));
+    document.querySelectorAll('.kseg button').forEach((b) => b.classList.toggle('on', (b.dataset.k || null) === (S.kind || null)));
     if (S.prod || S.cc || S.cat || S.kind || S.q) { const c = el('button', 'btn', 'Hepsini temizle'); c.type = 'button'; c.onclick = () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, kind: null, q: '' }); }; box.append(c); }
     else box.append(el('span', 'hint', 'Bir ürüne, ülkeye ya da kategoriye dokunun: bütün panel ona göre süzülür.'));
     $('psrch').classList.toggle('has', !!S.q);
@@ -1145,7 +1145,7 @@ details { color: var(--mute); font-size: 13px; }
     if (!on) card.scrollIntoView({ block: 'nearest' });
   };
   document.querySelectorAll('#msort button').forEach((b) => b.addEventListener('click', () => set({ msort: b.dataset.s })));
-  document.querySelectorAll('#kindSeg button').forEach((b) => b.addEventListener('click', () => set({ kind: b.dataset.k || null })));
+  document.querySelectorAll('.kseg button').forEach((b) => b.addEventListener('click', () => set({ kind: b.dataset.k || null })));
   document.querySelectorAll('#mrange button').forEach((b) => b.addEventListener('click', () => set({ range: b.dataset.r })));
   $('mapClear').addEventListener('click', () => { $('pq').value = ''; set({ prod: null, cc: null, cat: null, kind: null, q: '', mode: 'all', range: 'all' }); });
   $('mapFull').addEventListener('click', () => fullMap(!$('mapCard').classList.contains('full')));
