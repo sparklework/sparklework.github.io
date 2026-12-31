@@ -171,7 +171,8 @@ a { color: inherit; }
 .hist { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 64px; margin-top: 4px; }
 .hist i { display: block; background: rgba(255,255,255,.16); border-radius: 2px 2px 0 0; }
 .hist i.top { background: var(--acc); }
-.hax { display: flex; justify-content: space-between; color: var(--dim); font-size: 10.5px; margin-top: 3px; }
+.hax { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; color: var(--dim); font-size: 10.5px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.hax span { grid-column: span 2; text-align: left; white-space: nowrap; }
 @media (max-width: 1020px) { #mapCard.full .mins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .evl .rows { max-height: 34vh; min-height: 120px; overflow: auto; border-top: 1px solid var(--line); }
 .dl { display: grid; grid-template-columns: 88px 22px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -407,7 +408,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798699147"></script>
+<script src="../products.js?v=1798699432"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -968,7 +969,7 @@ details { color: var(--mute); font-size: 13px; }
     if (nH) {
       const g = el('div', 'hist'), hm = Math.max(1, ...hrs);
       hrs.forEach((n, h) => { const b = el('i'); b.style.height = (n ? 8 + n / hm * 92 : 2) + '%'; b.title = `${String(h).padStart(2, '0')}:00 · ${n} kurulum`; if (h === best && n) b.className = 'top'; g.append(b); });
-      const ax = el('div', 'hax'); ['00', '06', '12', '18', '24'].forEach((x) => ax.append(el('span', null, x)));
+      const ax = el('div', 'hax'); for (let h = 0; h < 24; h += 2) ax.append(el('span', null, String(h).padStart(2, '0')));
       c3.append(g, ax);
     }
     // 4) satın almaya dönüşüm: biten denemelerin kaçı satın aldı (süren denemeler henüz karar vermedi)
