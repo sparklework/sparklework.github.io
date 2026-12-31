@@ -394,7 +394,7 @@ details { color: var(--mute); font-size: 13px; }
 
   <details>
     <summary>Veriler nereden geliyor</summary>
-    <p>Kaynak "Sparklework takip" Google Sheets tablosu. Mac'teki store_watch.py 3 saatte bir Connect IQ Store'u (indirme, puan, yorum), wc_sync.py 2 dakikada bir WearCheckout'u (deneme, satış, ülke) okuyup yazar. Garmin indirme sayısını basamaklı verir (1, 10, 100…); Pro kadranlarda WearCheckout her kurulumu tek tek saydığı için ikisinden büyüğü gösterilir. Garmin ülke kırılımı vermez; harita yalnızca Pro saatlerini gösterir ve bizim test saatlerimizi saymaz. Bu sayfa bir kabuktur: veriyi Apps Script'ten panel anahtarıyla ister, anahtarsız hiçbir şey gelmez. Arama motorlarına kapalıdır.</p>
+    <p>Kaynak "Sparklework takip" Google Sheets tablosu. Mac'teki store_watch.py 3 saatte bir Connect IQ Store'u (indirme, puan, yorum), wc_sync.py 5 dakikada bir WearCheckout'u (deneme, satış, ülke) okuyup yazar. Garmin indirme sayısını basamaklı verir (1, 10, 100…); Pro kadranlarda WearCheckout her kurulumu tek tek saydığı için ikisinden büyüğü gösterilir. Garmin ülke kırılımı vermez; harita yalnızca Pro saatlerini gösterir ve bizim test saatlerimizi saymaz. Bu sayfa bir kabuktur: veriyi Apps Script'ten panel anahtarıyla ister, anahtarsız hiçbir şey gelmez. Arama motorlarına kapalıdır.</p>
   </details>
 </main>
 <button id="top-btn" aria-label="Başa dön"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="tk" cx="27" cy="27" r="24"/><circle class="pr" id="tbp" cx="27" cy="27" r="24"/></svg><i></i></button>
@@ -408,7 +408,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798707891"></script>
+<script src="../products.js?v=1798707935"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -588,7 +588,7 @@ details { color: var(--mute); font-size: 13px; }
     const stale = lastD && Date.now() - Date.parse(lastD + 'T00:00:00Z') > 2 * DAY;
     $('dot').className = 'dot ' + (stale ? 'stale' : 'live');
     $('stamp').replaceChildren(el('b', null, lastD ? fmtD(lastD) : '—'), document.createTextNode(wcAt ? ' · son deneme ' + wcAt.slice(11, 16) : ''));
-    $('stat').title = (stale ? 'Mağaza verisi eski: Mac kapalı ya da store_watch çalışmıyor olabilir. ' : '') + 'Mağaza 3 saatte bir, WearCheckout 2 dakikada bir okunur';
+    $('stat').title = (stale ? 'Mağaza verisi eski: Mac kapalı ya da store_watch çalışmıyor olabilir. ' : '') + 'Mağaza 3 saatte bir, WearCheckout 5 dakikada bir okunur';
     $('topic').textContent = data.ntfy || '—';
     const lede = $('lede'); lede.replaceChildren();
     const b = (t) => el('b', null, t), item = (cls, ...xs) => { const s = el('span', cls); s.append(...xs); lede.append(s); };
@@ -1136,7 +1136,7 @@ details { color: var(--mute); font-size: 13px; }
   $('refresh').addEventListener('click', () => { location.replace(location.pathname + '?v=' + Date.now()); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => M && draw(), 200); });
   document.addEventListener('visibilitychange', () => { const k = localStorage.getItem(LS); if (!document.hidden && k && data) open(k); });
-  // WearCheckout denemeleri 2 dakikada bir tabloya yazılıyor; açık sayfa da 2 dakikada bir tazelenir
+  // WearCheckout denemeleri 5 dakikada bir tabloya yazılıyor; açık sayfa da 2 dakikada bir tazelenir
   setInterval(() => { const k = localStorage.getItem(LS); if (!document.hidden && k && data) open(k); }, 120000);
 
   const k = localStorage.getItem(LS);
