@@ -328,7 +328,7 @@ details { color: var(--mute); font-size: 13px; }
 
   <section class="row r21">
     <div class="card">
-      <div class="chead"><h2 id="chartT">Günlük indirme</h2><span class="mute">Garmin sayıyı kademeli verir (0, 1, 10, 100…)</span></div>
+      <div class="chead"><h2 id="chartT">Günlük indirme</h2><span class="mute">Garmin sayısı, kademeli (0, 1, 10, 100…); Pro kurulumları üstteki toplamda</span></div>
       <div class="chart" id="chart"></div>
     </div>
     <div class="card">
@@ -393,7 +393,7 @@ details { color: var(--mute); font-size: 13px; }
 
   <details>
     <summary>Veriler nereden geliyor</summary>
-    <p>Kaynak "Sparklework takip" Google Sheets tablosu. Mac'teki store_watch.py 3 saatte bir Connect IQ Store'u (indirme, puan, yorum), wc_sync.py 2 dakikada bir WearCheckout'u (deneme, satış, ülke) okuyup yazar. Garmin ülke kırılımı vermez; harita yalnızca Pro saatlerini gösterir ve bizim test saatlerimizi saymaz. Bu sayfa bir kabuktur: veriyi Apps Script'ten panel anahtarıyla ister, anahtarsız hiçbir şey gelmez. Arama motorlarına kapalıdır.</p>
+    <p>Kaynak "Sparklework takip" Google Sheets tablosu. Mac'teki store_watch.py 3 saatte bir Connect IQ Store'u (indirme, puan, yorum), wc_sync.py 2 dakikada bir WearCheckout'u (deneme, satış, ülke) okuyup yazar. Garmin indirme sayısını basamaklı verir (1, 10, 100…); Pro kadranlarda WearCheckout her kurulumu tek tek saydığı için ikisinden büyüğü gösterilir. Garmin ülke kırılımı vermez; harita yalnızca Pro saatlerini gösterir ve bizim test saatlerimizi saymaz. Bu sayfa bir kabuktur: veriyi Apps Script'ten panel anahtarıyla ister, anahtarsız hiçbir şey gelmez. Arama motorlarına kapalıdır.</p>
   </details>
 </main>
 <button id="top-btn" aria-label="Başa dön"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="tk" cx="27" cy="27" r="24"/><circle class="pr" id="tbp" cx="27" cy="27" r="24"/></svg><i></i></button>
@@ -407,7 +407,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798696717"></script>
+<script src="../products.js?v=1798698273"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -539,15 +539,19 @@ details { color: var(--mute); font-size: 13px; }
       let up = null; for (let k = 1; k < s.length; k++) if (s[k].v > s[k - 1].v) up = s[k].d;
       let base = null; for (const q of s) if (last && q.t <= last.t - 7 * DAY) base = q;
       const dlSheet = num(p['İndirme']);
-      const dl = last ? Math.max(last.v, dlSheet || 0) : dlSheet || 0;
       let cc = {}; try { cc = JSON.parse(p['Ülkeler'] || '{}'); } catch (e) {}
       // wc_sync 'İndirmeler': [kurulum UTC, ülke, t/b/e, model, deneme bitişi UTC] (eski biçim: yerel 'YYYY-MM-DD HH:MM')
       let ev = []; try { ev = JSON.parse(p['İndirmeler'] || '[]'); } catch (e) {}
       const tm = (x) => !x ? 0 : Date.parse(/Z$/.test(x) ? x : x.replace(' ', 'T'));
       ev = ev.map(([d, c, s, m, end]) => ({ t: tm(d), c, s, m: m || '', end: tm(end) })).filter((e) => e.t);
+      // 31 Ara (kullanıcı: "7 indirme var, sayı 1 arttı"): Garmin sayıyı basamaklı verir (1 = 1+, 10 = 10+). Pro kadranda
+      // WearCheckout her gerçek saat kurulumunu tek tek sayar (bizim test saatlerimiz hariç): ikisinden büyüğü gösterilir
+      const now = Date.now(), evIn = (ms) => ev.filter((e) => now - e.t <= ms).length;
+      const gDl = last ? Math.max(last.v, dlSheet || 0) : dlSheet || 0, dl = Math.max(gDl, ev.length);
+      const gDay = s.length > 1 ? last.v - s.at(-2).v : null, gWeek = last ? last.v - (base ? base.v : 0) : null;
       return {
         name: p.Ad, status: p.Durum || '', cat: p.Kategori || '—', price: p.Fiyat || '', link: p['Mağaza linki'] || '',
-        dl, day: s.length > 1 ? last.v - s.at(-2).v : null, week: last ? last.v - (base ? base.v : 0) : null, up, s,
+        dl, day: ev.length ? Math.max(gDay || 0, evIn(DAY)) : gDay, week: ev.length ? Math.max(gWeek || 0, evIn(7 * DAY)) : gWeek, up, s,
         rate: num(p['Puan']), trials: num(p['Deneme']), t24: num(p['Deneme 24 saat']) || 0,
         lastTrial: p['Son deneme'] || '', sold: num(p['Satış']) || 0, usd: num(p['Ciro (USD)']) || 0, cc, ev,
         pro: p['Deneme'] !== undefined && p['Deneme'] !== '', color: colorOf(p.Ad, i),
@@ -587,7 +591,8 @@ details { color: var(--mute); font-size: 13px; }
     $('topic').textContent = data.ntfy || '—';
     const lede = $('lede'); lede.replaceChildren();
     const b = (t) => el('b', null, t), item = (cls, ...xs) => { const s = el('span', cls); s.append(...xs); lede.append(s); };
-    const tot = totals(all), chg = tot.length ? tot.at(-1).v - weekAgo(tot) : null;
+    const tot = totals(all), chg0 = tot.length ? tot.at(-1).v - weekAgo(tot) : null, wk = all.reduce((a, p) => a + (p.week || 0), 0);
+    const chg = chg0 == null ? (wk || null) : Math.max(chg0, wk);
     item('up', 'Son 7 gün ', b(signed(chg)), ' indirme');
     const top = all.filter((p) => p.week > 0).sort((a, c) => c.week - a.week).slice(0, 3).map((p) => p.name);
     if (top.length) item(null, 'Yükselen ', b(top.join(', ')));
@@ -621,7 +626,8 @@ details { color: var(--mute); font-size: 13px; }
 
   function kpis(X) {
     const put = (id, txt) => { const e = $(id); e.textContent = txt; e.classList.remove('skel'); };
-    const dl = X.reduce((a, p) => a + (p.dl || 0), 0), tot = totals(X), chg = tot.length ? tot.at(-1).v - weekAgo(tot) : null;
+    const dl = X.reduce((a, p) => a + (p.dl || 0), 0), tot = totals(X), chg0 = tot.length ? tot.at(-1).v - weekAgo(tot) : null;
+    const wk = X.reduce((a, p) => a + (p.week || 0), 0), chg = chg0 == null ? (wk || null) : Math.max(chg0, wk);
     put('kDl', nf.format(dl));
     $('kChg').replaceChildren(el('span', chg > 0 ? 'up' : '', signed(chg)));
     spark(tot);
