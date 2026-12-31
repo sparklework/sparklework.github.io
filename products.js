@@ -175,7 +175,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Wellness', tr: 'İyi yaşam' },
     desc: { en: 'Intermittent fasting: your windows on a 24-hour ring, with a countdown', tr: 'Aralıklı oruç: pencereleriniz 24 saatlik halkada, geri sayımla' },
     img: 'img/w-fast.webp', page: 'pro.html#fast' },
-  { id: 'kyoto', name: 'Kyoto', kind: 'face', status: 'soon', price: '$2.99', accent: '#F5A3BC',
+  { id: 'kyoto', name: 'Kyoto', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/d6843a4d-7977-458d-a668-151d499aae4a', price: '$2.99', accent: '#F5A3BC',
     cat: { en: 'Art', tr: 'Sanat' },
     desc: { en: 'Ink painting that follows the seasons: 24 solar terms, branch and seal', tr: 'Mevsimleri izleyen mürekkep resmi: 24 güneş dönemi, dal ve mühür' },
     img: 'img/w-kyoto.webp', page: 'pro.html#kyoto' },
