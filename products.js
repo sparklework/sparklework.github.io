@@ -206,7 +206,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Running', tr: 'Koşu' },
     desc: { en: 'Your weekly distance as laps of a race course', tr: 'Haftalık mesafeniz bir yarış parkurunda' },
     img: 'img/w-marathon.webp', page: 'pro.html#marathon' },
-  { id: 'steps', name: 'Steps', kind: 'face', status: 'soon', price: '$2.99', accent: '#FF7A3D',
+  { id: 'steps', name: 'Steps', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/b42b52af-2ddb-4273-9a84-89de9d946d84', price: '$2.99', accent: '#FF7A3D',
     cat: { en: 'Fitness', tr: 'Fitness' },
     desc: { en: 'Your daily step goal as laps, with a weekly streak', tr: 'Günlük adım hedefiniz turlarla, haftalık seriyle' },
     img: 'img/w-steps.webp', page: 'pro.html#steps' },
