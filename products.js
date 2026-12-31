@@ -82,7 +82,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Cities', tr: 'Şehirler' },
     desc: { en: 'Photo-realistic Bosphorus scenes, day and night', tr: 'Gündüz ve gece gerçekçi Boğaz sahneleri' },
     img: 'img/w-istanbul.webp', page: 'pro.html#istanbul' },
-  { id: 'pixel', name: 'Pixel', kind: 'face', status: 'soon', price: '$2.99', accent: '#7CE05A',
+  { id: 'pixel', name: 'Pixel', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/fc320b35-c6f7-4317-ac30-606854adc2bb', price: '$2.99', accent: '#7CE05A',
     cat: { en: 'Retro', tr: 'Retro' },
     desc: { en: 'Giant 8-bit digits and a steps energy bar', tr: 'Dev 8-bit rakamlar ve adım enerji çubuğu' },
     img: 'img/w-pixel.webp', page: 'pro.html#pixel' },
