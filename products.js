@@ -86,7 +86,7 @@ window.SW_PRODUCTS = [
     cat: { en: 'Retro', tr: 'Retro' },
     desc: { en: 'Giant 8-bit digits and a steps energy bar', tr: 'Dev 8-bit rakamlar ve adım enerji çubuğu' },
     img: 'img/w-pixel.webp', page: 'pro.html#pixel' },
-  { id: 'pilot', name: 'Pilot', kind: 'face', status: 'soon', price: '$2.99', accent: '#4F86F0',
+  { id: 'pilot', name: 'Pilot', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/86a319e4-0918-40f8-bf47-e433482a99c2', price: '$2.99', accent: '#4F86F0',
     cat: { en: 'Aviation', tr: 'Havacılık' },
     desc: { en: 'Analog GMT with a Zulu hand and day-night bezel', tr: 'Zulu ibreli ve gündüz-gece kadranlı analog GMT' },
     img: 'img/w-pilot.webp', page: 'pro.html#pilot' },
