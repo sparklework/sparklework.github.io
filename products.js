@@ -287,7 +287,6 @@ window.SW_KW = {
   shift: 'shift vardiya work iş nurse hemşire countdown geri sayım nöbet nöbetçi doktor doctor hospital hastane',
   chrono: 'chronograph kronograf analog sport spor subdials',
   moon: 'moon ay phase evre moonrise ay doğuşu astronomy astronomi',
-  sleep: 'sleep uyku bedtime yatış body battery yatma saati yatış saati bedtime uyku saati gece',
   raceday: 'race yarış marathon maraton bib göğüs numarası training plan antrenman half marathon yarı maraton 5k 10k 21k 42k race day yarış günü',
   synthwave: 'synthwave neon retro 80s sun güneş 80ler eighties',
   terminal: 'terminal console konsol hacker code kod retro green yeşil yazılımcı yazılım developer programmer programcı',
