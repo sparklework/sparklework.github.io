@@ -129,7 +129,7 @@ window.SW_PRODUCTS = [
     desc: { en: 'The days left to your race on a bib, your training block on the ring', tr: 'Yarışa kalan gün göğüs numarasında, antrenman bloğunuz halkada' },
     img: 'img/w-raceday.webp', page: 'pro.html#raceday',
     store: 'https://apps.garmin.com/apps/ed3cce3a-99d9-4d42-ab83-b459b0d4b899' },
-  { id: 'synthwave', name: 'Synthwave', kind: 'face', status: 'soon', price: '$2.99', accent: '#FF35C8',
+  { id: 'synthwave', name: 'Synthwave', kind: 'face', status: 'review', store: 'https://apps.garmin.com/apps/6635f45d-b881-442c-ad6f-ef01166ececd', price: '$2.99', accent: '#FF35C8',
     cat: { en: 'Fun', tr: 'Eğlence' },
     desc: { en: 'A neon sun that follows the real one: retro grid, heart rate ridge, step goal', tr: 'Gerçek güneşi izleyen neon ufuk: retro ızgara, nabızdan dağ sırtı, adım hedefi' },
     img: 'img/w-synthwave.webp', page: 'pro.html#synthwave' },
