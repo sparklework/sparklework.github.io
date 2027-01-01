@@ -131,9 +131,10 @@ a { color: inherit; }
 .map svg { display: block; width: 100%; height: auto; }
 .map .land { fill: #232A34; }
 .map .cty { fill: #1A2029; stroke: #2B333E; stroke-width: .5; stroke-linejoin: round; }
-.map .cty.has { fill: currentColor; fill-opacity: .28; stroke: currentColor; stroke-opacity: .55; cursor: pointer; transition: fill-opacity .15s; }
-.map .cty.has:hover, .map .cty.has:focus { fill-opacity: .45; outline: none; }
-.map .cty.on { fill-opacity: .6; stroke: #fff; stroke-opacity: 1; stroke-width: .9; }
+/* 1 Oca 2027 kullanıcı: renk yoğunluğu indirme sayısıyla orantılı, en çok indiren ülke en canlı (--fo, çizimde) */
+.map .cty.has { fill: currentColor; fill-opacity: var(--fo, .28); stroke: currentColor; stroke-opacity: .55; cursor: pointer; transition: fill-opacity .15s; }
+.map .cty.has:hover, .map .cty.has:focus { fill-opacity: calc(var(--fo, .28) + .15); outline: none; }
+.map .cty.on { fill-opacity: .9; stroke: #fff; stroke-opacity: 1; stroke-width: .9; }
 .map .cty.off { fill-opacity: .1; }
 .map .cty, .map .bub circle { vector-effect: non-scaling-stroke; }
 .map svg { touch-action: none; cursor: grab; }
@@ -430,7 +431,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798794989"></script>
+<script src="../products.js?v=1798811578"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -874,7 +875,7 @@ details { color: var(--mute); font-size: 13px; }
       Object.keys(WORLD).forEach((c) => {
         const a = hit.get(c), path = svgEl('path', { d: WORLD[c], 'data-cc': c, class: 'cty' + (a ? ' has' : '') + (S.cc === c ? ' on' : S.cc && a ? ' off' : '') });
         if (a) {
-          path.style.color = colr(a); path.setAttribute('tabindex', 0); path.setAttribute('role', 'button'); path.setAttribute('aria-label', cname(c) + ', ' + val(a) + ' saat');
+          path.style.color = colr(a); path.style.setProperty('--fo', (0.12 + 0.68 * val(a) / max).toFixed(3)); path.setAttribute('tabindex', 0); path.setAttribute('role', 'button'); path.setAttribute('aria-label', cname(c) + ', ' + val(a) + ' saat');
           const pos = CC[c] || [0, 0], show = () => tipAt(c, a, val(a), px(pos[1]), py(pos[0]) - 10);
           path.addEventListener('pointerenter', show); path.addEventListener('focus', show);
           path.addEventListener('pointerleave', () => { tip.hidden = true; }); path.addEventListener('blur', () => { tip.hidden = true; });
