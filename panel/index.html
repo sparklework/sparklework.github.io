@@ -130,6 +130,9 @@ a { color: inherit; }
 .map { position: relative; }
 .map svg { display: block; width: 100%; height: auto; }
 .map .land { fill: #232A34; }
+.tbl table.sum { margin-bottom: 6px; }
+.tbl table.sum tr.tot td { font-weight: 600; border-top: 1px solid var(--line, #2B333E); }
+.tbl .tsub { margin: 18px 0 4px; font-size: 13px; color: var(--mute, #8A929C); letter-spacing: .02em; }
 .map .cty { fill: #1A2029; stroke: #2B333E; stroke-width: .5; stroke-linejoin: round; }
 /* 1 Oca 2027 kullanıcı: renk yoğunluğu indirme sayısıyla orantılı, en çok indiren ülke en canlı (--fo, çizimde) */
 .map .cty.has { fill: currentColor; fill-opacity: var(--fo, .28); stroke: currentColor; stroke-opacity: .55; cursor: pointer; transition: fill-opacity .15s; }
@@ -431,7 +434,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798811578"></script>
+<script src="../products.js?v=1798811686"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
@@ -1075,11 +1078,22 @@ details { color: var(--mute); font-size: 13px; }
       cell(p.rate ? '★ ' + p.rate.toFixed(1).replace('.', ',') : '—', 'r opt');
       cell(p.up ? fmtD(p.up).slice(0, 5) : '—', 'r opt');
     });
-    const sum = (f) => list.reduce((a, p) => a + (f(p) || 0), 0);
-    const ft = t.createTFoot().insertRow();
-    [[`Toplam (${list.length})`, ''], ['', 'opt'], [signed(sum((p) => p.day)), 'r'], [signed(sum((p) => p.week)), 'r'], [nf.format(sum((p) => p.dl)), 'r'],
-     [nf.format(sum((p) => p.pro ? tv(p) : 0)), 'r'], [nf.format(sum((p) => p.pro ? sv(p) : 0)), 'r'], ['', 'r opt'], ['', 'r opt']].forEach(([x, c]) => { const td = ft.insertCell(); td.className = c; td.textContent = x; });
-    box.append(t);
+    // 1 Oca 2027 kullanıcı: üstte özet (Ücretsiz, Pro, Toplam), altta ürün ürün detay
+    const st = el('table', 'sum'), sh = st.createTHead().insertRow();
+    [['Özet', ''], ['Ürün', 'r opt'], ['Son gün', 'r'], ['7 gün', 'r'], ['İndirme', 'r'], [S.cc ? 'Deneme · ' + S.cc : 'Deneme', 'r'], ['Satış', 'r'], ['Puan', 'r opt'], ['Son artış', 'r opt']]
+      .forEach(([x, c]) => { const th = el('th', c); th.textContent = x; sh.append(th); });
+    const sb = st.createTBody();
+    [['Ücretsiz', list.filter((p) => !p.pro)], ['Pro', list.filter((p) => p.pro)], ['Toplam', list]].forEach(([nm, g], i) => {
+      const sum = (f) => g.reduce((a, p) => a + (f(p) || 0), 0), rated = g.filter((p) => p.rate);
+      const up = g.map((p) => p.up || '').filter(Boolean).sort().pop();
+      const r = sb.insertRow(); if (i === 2) r.className = 'tot';
+      const anyPro = g.some((p) => p.pro), day = sum((p) => p.day), week = sum((p) => p.week);
+      [[nm, ''], [nf.format(g.length), 'r opt'], [signed(day), 'r' + (day > 0 ? ' hot' : '')], [signed(week), 'r' + (week > 0 ? ' up' : '')],
+       [nf.format(sum((p) => p.dl)), 'r'], [anyPro ? nf.format(sum((p) => p.pro ? tv(p) : 0)) : '—', 'r'], [anyPro ? nf.format(sum((p) => p.pro ? sv(p) : 0)) : '—', 'r'],
+       [rated.length ? '★ ' + (rated.reduce((a, p) => a + p.rate, 0) / rated.length).toFixed(1).replace('.', ',') : '—', 'r opt'],
+       [up ? fmtD(up).slice(0, 5) : '—', 'r opt']].forEach(([x, c]) => { const td = r.insertCell(); td.className = c; td.textContent = x; });
+    });
+    box.append(st, el('div', 'tsub', 'Detay · ' + list.length + ' ürün'), t);
   }
 
   function gallery(F) {
