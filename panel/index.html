@@ -491,7 +491,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798834286"></script>
+<script src="../products.js?v=1798834361"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script src="dil.js?v=2"></script>
@@ -775,9 +775,9 @@ details { color: var(--mute); font-size: 13px; }
     const val = (p) => day ? Math.max(0, p.dv) : p.v;
     const col = S.prod && X[0] ? X[0].color : '#FF8A3D';
     const W = box.clientWidth || 600, H = W < 480 ? 200 : 250, m = { t: 14, r: 10, b: 26, l: 38 };
-    const n = s.length, band = (W - m.l - m.r) / Math.max(1, n);
-    const t0 = s[0].t, t1 = Math.max(s.at(-1).t, t0 + DAY);
-    const x = day ? (i) => m.l + band * (i + .5) : (i) => m.l + (s[i].t - t0) / (t1 - t0) * (W - m.l - m.r);
+    // günlük kipte çubuk takvim gününe oturur: ölçüm olmayan günler boş kalır (yan yana dizmek 23–28 Ara boşluğunu gizliyordu)
+    const n = s.length, t0 = s[0].t, t1 = Math.max(s.at(-1).t, t0 + DAY), nd = Math.round((s.at(-1).t - t0) / DAY) + 1, band = (W - m.l - m.r) / nd;
+    const x = day ? (i) => m.l + band * (Math.round((s[i].t - t0) / DAY) + .5) : (i) => m.l + (s[i].t - t0) / (t1 - t0) * (W - m.l - m.r);
     const max = Math.max(...s.map(val)) || 1;
     const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), tick = Math.max(1, [1, 2, 5, 10].map((f) => f * mag).find((v) => v >= raw)), top = Math.max(1, Math.ceil(max / tick)) * tick;
     const y = (v) => H - m.b - v / top * (H - m.t - m.b);
@@ -815,7 +815,8 @@ details { color: var(--mute); font-size: 13px; }
       let k = 0; s.forEach((p, i) => { if (Math.abs(x(i) - px) < Math.abs(x(k) - px)) k = i; });
       const p = s[k];
       tip.hidden = false;
-      tip.replaceChildren(el('div', null, fmtD(p.d) + ' · ' + (day ? signed(p.dv) + ' yeni indirme' : nf.format(p.v) + ' indirme' + (p.dv != null ? ' (' + signed(p.dv) + ')' : ''))));
+      const span = p.pd && Date.parse(p.d + 'T00:00:00Z') - Date.parse(p.pd + 'T00:00:00Z') > DAY ? fmtD(p.pd).slice(0, 5) + '–' : '';
+      tip.replaceChildren(el('div', null, span + fmtD(p.d) + ' · ' + (day ? signed(p.dv) + ' yeni indirme' : nf.format(p.v) + ' indirme' + (p.dv != null ? ' (' + signed(p.dv) + ')' : ''))));
       const mv = p.pd ? X.map((q) => [q.name, at(q, p.d) - at(q, p.pd)]).filter((z) => z[1] > 0).sort((a, b) => b[1] - a[1]) : [];
       if (mv.length) tip.append(el('div', 'tl', mv.slice(0, 5).map(([nm, v]) => nm + ' ' + signed(v)).join(' · ') + (mv.length > 5 ? ' …' : '')));
       const tw = tip.offsetWidth || 170;
