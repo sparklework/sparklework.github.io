@@ -187,10 +187,17 @@ a { color: inherit; }
 .evl { margin-top: 14px; }
 #mapCard.full .mins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; align-items: start; }
 /* 1 Oca (kullanıcı): kutular kısa, tablo yukarı uzar */
-#mapCard.full .evl .rows { max-height: 46vh; }
+#mapCard.full .evl .rows { max-height: 52vh; }
 .ins { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 9px; min-width: 0; }
 .ins .it { font-size: 12.5px; font-weight: 600; }
-.ins .is { color: var(--mute); font-size: 11.5px; margin: 1px 0 4px; }
+.ins { cursor: default; }
+.ins:hover { border-color: var(--line2); }
+.ins .det { display: none; }
+.ins .is { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ftip .ins.pop { background: none; border: 0; padding: 0; width: 280px; }
+.ftip .ins.pop .det { display: block; }
+.ftip .ins.pop .is { white-space: normal; }
+.ins .is { color: var(--mute); font-size: 11.5px; margin: 1px 0 0; }
 .ins .ir { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; font-size: 12px; padding: 1px 0; white-space: nowrap; }
 .ins .ir span { overflow: hidden; text-overflow: ellipsis; }
 .ins .ir .k { color: var(--trial); font-variant-numeric: tabular-nums; }
@@ -494,7 +501,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798834794"></script>
+<script src="../products.js?v=1798834954"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script src="dil.js?v=2"></script>
@@ -770,12 +777,21 @@ details { color: var(--mute); font-size: 13px; }
     }));
     const full = totals(X).map((p, i, a) => ({ ...p, dv: i ? p.v - a[i - 1].v : null, pd: i ? a[i - 1].d : null }));
     const day = S.cmode === 'day';
+    // 1 Oca (kullanıcı: "bugünü de ekleyelim"): bugünün satırı henüz yazılmadıysa günlük kipte bugün eklenir; Pro kısmı
+    // WearCheckout'un anlık kurulum sayısıyla tamamlanır (Garmin sayısı kademeli ve saatte bir gelir)
+    const lk = (ms) => { const d = new Date(ms); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const TODAY = lk(Date.now());
+    if (day && full.length && full.at(-1).d < TODAY) full.push({ d: TODAY, t: Date.parse(TODAY + 'T00:00:00Z'), v: full.at(-1).v, dv: 0, pd: full.at(-1).d });
     $('cLeg').hidden = !day || !!S.prod;
     $('chartT').textContent = (day ? 'Günlük yeni indirme' : 'Toplam indirme') + (S.prod ? ' · ' + S.prod : S.cat ? ' · ' + S.cat : S.cc ? ' · ' + cname(S.cc) + ' kadranları' : S.q ? ' · arama' : '');
     let s = full;
     if (S.crange && full.length) { const t9 = full.at(-1).t - (S.crange - 1) * DAY; s = full.filter((p) => p.t >= t9); }
     if (day) s = s.filter((p) => p.dv != null);
     if (!s.length) { box.append(el('p', 'empty', 'Henüz günlük kayıt yok.')); return; }
+    const atD = (p, d2) => { let v = 0; for (const q of p.s) { if (q.d <= d2) v = q.v; else break; } return v; };
+    const evIn = (q, a, b) => (q.ev || []).filter((e) => { const k = lk(e.t); return k > a && k <= b; }).length;
+    const contrib = (q, p) => !p.pd ? 0 : Math.max(atD(q, p.d) - atD(q, p.pd), isPro(q) ? evIn(q, p.pd, p.d) : 0);
+    if (day) s.forEach((p) => { const o = { pro: 0, free: 0 }; X.forEach((q) => { const c = contrib(q, p); if (c > 0) o[isPro(q) ? 'pro' : 'free'] += c; }); p.sp = o; p.dv = o.pro + o.free; });
     const val = (p) => day ? Math.max(0, p.dv) : p.v;
     const col = S.prod && X[0] ? X[0].color : '#FF8A3D';
     const W = box.clientWidth || 600, H = W < 480 ? 200 : 250, m = { t: 14, r: 10, b: 26, l: 38 };
@@ -792,16 +808,15 @@ details { color: var(--mute); font-size: 13px; }
       const tx = svgEl('text', { x: m.l - 8, y: yy + 4, 'text-anchor': 'end' }); tx.textContent = nf.format(Math.round(v)); svg.append(tx);
     }
     const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 70))));
-    s.forEach((p, i) => { if (i % every && i !== n - 1) return; const tx = svgEl('text', { x: x(i), y: H - 7, 'text-anchor': 'middle' }); tx.textContent = fmtD(p.d).slice(0, 5); svg.append(tx); });
+    s.forEach((p, i) => { if (i % every && i !== n - 1) return; const tx = svgEl('text', { x: x(i), y: H - 7, 'text-anchor': 'middle' }); tx.textContent = p.d === TODAY ? 'Bugün' : fmtD(p.d).slice(0, 5); svg.append(tx); });
     let marks = [];
     const at = (p, d2) => { let v = 0; for (const q of p.s) { if (q.d <= d2) v = q.v; else break; } return v; };
     // 1 Oca (kullanıcı): günlük çubuk Pro / Ücretsiz diye bölünür (altta ücretsiz mavi, üstte Pro turuncu; özetteki pasta renkleri)
-    const split = (p) => { const o = { pro: 0, free: 0 }; if (p.pd) X.forEach((q) => { const d = at(q, p.d) - at(q, p.pd); if (d > 0) o[isPro(q) ? 'pro' : 'free'] += d; }); return o; };
     if (day) {
       const bw = Math.max(2, Math.min(28, band * .7)), PRO = '#FF8A3D', FREE = '#60A5FA';
       const bar = (cx, yb, h, r, fill) => { r = Math.min(r, bw / 2, h); return svgEl('path', { d: `M${cx - bw / 2},${yb}V${yb - h + r}Q${cx - bw / 2},${yb - h} ${cx - bw / 2 + r},${yb - h}H${cx + bw / 2 - r}Q${cx + bw / 2},${yb - h} ${cx + bw / 2},${yb - h + r}V${yb}Z`, fill }); };
       marks = s.map((p, i) => {
-        const g = svgEl('g', { opacity: .9 }), o = S.prod ? { pro: 0, free: 0, one: val(p) } : split(p);
+        const g = svgEl('g', { opacity: .9 }), o = S.prod ? { pro: 0, free: 0, one: val(p) } : p.sp;
         let yb = H - m.b;
         const segs = S.prod ? [[o.one, col]] : [[o.free, FREE], [o.pro, PRO]];
         const last = segs.map((z) => z[0] > 0).lastIndexOf(true);
@@ -811,7 +826,7 @@ details { color: var(--mute); font-size: 13px; }
           if (j && yb < H - m.b) yb -= 2;
           g.append(bar(x(i), yb, h, j === last ? 4 : 0, c)); yb -= h;
         });
-        p.sp = o; svg.append(g); return g;
+        svg.append(g); return g;
       });
     } else {
       const defs = svgEl('defs', {}), g = svgEl('linearGradient', { id: 'sg', x1: 0, x2: 0, y1: 0, y2: 1 });
@@ -831,9 +846,9 @@ details { color: var(--mute); font-size: 13px; }
       const p = s[k];
       tip.hidden = false;
       const span = p.pd && Date.parse(p.d + 'T00:00:00Z') - Date.parse(p.pd + 'T00:00:00Z') > DAY ? fmtD(p.pd).slice(0, 5) + '–' : '';
-      tip.replaceChildren(el('div', null, span + fmtD(p.d) + ' · ' + (day ? signed(p.dv) + ' yeni indirme' : nf.format(p.v) + ' indirme' + (p.dv != null ? ' (' + signed(p.dv) + ')' : ''))));
+      tip.replaceChildren(el('div', null, (p.d === TODAY ? 'Bugün · ' : '') + span + fmtD(p.d) + ' · ' + (day ? signed(p.dv) + ' yeni indirme' : nf.format(p.v) + ' indirme' + (p.dv != null ? ' (' + signed(p.dv) + ')' : ''))));
       if (day && p.sp && !S.prod) tip.append(el('div', 'tl', `Pro ${signed(p.sp.pro)} · Ücretsiz ${signed(p.sp.free)}`));
-      const mv = p.pd ? X.map((q) => [q.name, at(q, p.d) - at(q, p.pd)]).filter((z) => z[1] > 0).sort((a, b) => b[1] - a[1]) : [];
+      const mv = p.pd ? X.map((q) => [q.name, day ? contrib(q, p) : at(q, p.d) - at(q, p.pd)]).filter((z) => z[1] > 0).sort((a, b) => b[1] - a[1]) : [];
       if (mv.length) tip.append(el('div', 'tl', mv.slice(0, 5).map(([nm, v]) => nm + ' ' + signed(v)).join(' · ') + (mv.length > 5 ? ' …' : '')));
       const tw = tip.offsetWidth || 170;
       tip.style.left = Math.max(0, Math.min(x(k) - tw / 2, W - tw)) + 'px'; tip.style.top = Math.max(0, y(val(p)) - 34 - tip.offsetHeight) + 'px';
@@ -1125,19 +1140,26 @@ details { color: var(--mute); font-size: 13px; }
   const hourIn = (t, c) => { if (!TZ[c]) return null; try { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: TZ[c] }).format(new Date(t)); } catch (e) { return null; } };
   function insights(pros, evs, inR, NOW) {
     const box = $('mins'); if (!box) return; box.replaceChildren();
-    const card = (title, sub) => { const c = el('div', 'ins'); c.append(el('div', 'it', title)); if (sub) c.append(el('div', 'is', sub)); box.append(c); return c; };
+    // 1 Oca (kullanıcı: "bu tablolar çok yer kapladı"): dört kutu tek satırlık şerit; başlık + özet görünür,
+    // liste ve grafik (det) üzerine gelince / dokununca ipucunda açılır
+    const card = (title, sub) => {
+      const c = el('div', 'ins'), d = el('div', 'det'); c.append(el('div', 'it', title)); if (sub) c.append(el('div', 'is', sub));
+      c.append(d); box.append(c);
+      hov(c, (T) => { if (!d.childElementCount) { T.append(el('b', null, title), el('div', 'tl', sub || '')); return; } const k = el('div', 'ins pop'); k.append(el('div', 'it', title), el('div', 'is', sub || ''), d.cloneNode(true)); T.append(k); });
+      c.det = d; return c;
+    };
     // 1) denemesi bitmek üzere (önümüzdeki 48 saat): satışın en olası anı
     const soon = [];
     pros.forEach((p) => (p.ev || []).forEach((e) => { if (e.s === 't' && e.end && e.end > NOW && e.end - NOW <= 2 * DAY && (!S.cc || e.c === S.cc)) soon.push(Object.assign({ p }, e)); }));
     soon.sort((a, b) => a.end - b.end);
     let next = 0; pros.forEach((p) => (p.ev || []).forEach((e) => { if (e.s === 't' && e.end > NOW && (!S.cc || e.c === S.cc) && (!next || e.end < next)) next = e.end; }));
     const c1 = card('Denemesi bitiyor', soon.length ? `${soon.length} saat · 48 saat içinde` : '48 saat içinde biten deneme yok' + (next ? ' · ilki ' + when(next) : ''));
-    soon.slice(0, 4).forEach((e) => { const r = el('div', 'ir'); r.append(el('span', 'k', when(e.end)), el('span', null, flag(e.c) + ' ' + e.p.name), el('span', 'v', e.m.split(' / ')[0].split(' or ')[0])); c1.append(r); });
+    soon.slice(0, 8).forEach((e) => { const r = el('div', 'ir'); r.append(el('span', 'k', when(e.end)), el('span', null, flag(e.c) + ' ' + e.p.name), el('span', 'v', e.m.split(' / ')[0].split(' or ')[0])); c1.det.append(r); });
     // 2) saat modelleri
     const mods = new Map(); evs.forEach((e) => { const m = (e.m || '—').split(' / ')[0].split(' or ')[0].replace(/,.*$/, ''); mods.set(m, (mods.get(m) || 0) + 1); });
     const ml = [...mods].sort((a, b) => b[1] - a[1]), mmax = Math.max(1, ...ml.map(([, n]) => n));
-    const c2 = card('Saat modelleri', ml.length ? `${ml.length} model` : 'Kayıt yok');
-    ml.slice(0, 4).forEach(([m, n]) => { const r = el('div', 'ir bar'); const i = el('i'); i.style.width = (n / mmax * 100) + '%'; r.append(el('span', null, m), el('span', 'v', nf.format(n)), i); c2.append(r); });
+    const c2 = card('Saat modelleri', ml.length ? `${ml.length} model · en çok ${ml[0][0]} (${ml[0][1]})` : 'Kayıt yok');
+    ml.slice(0, 8).forEach(([m, n]) => { const r = el('div', 'ir bar'); const i = el('i'); i.style.width = (n / mmax * 100) + '%'; r.append(el('span', null, m), el('span', 'v', nf.format(n)), i); c2.det.append(r); });
     // 3) ülkenin yerel saatiyle kurulum saati (24 sütun)
     const hrs = new Array(24).fill(0); let nH = 0, multi = false;
     evs.forEach((e) => { const h = hourIn(e.t, e.c); if (h == null || isNaN(h)) return; hrs[h]++; nH++; if (MULTI.has(e.c)) multi = true; });
@@ -1147,13 +1169,12 @@ details { color: var(--mute); font-size: 13px; }
       const g = el('div', 'hist'), hm = Math.max(1, ...hrs);
       hrs.forEach((n, h) => { const b = el('i'); b.style.height = (n ? 8 + n / hm * 92 : 2) + '%'; b.title = `${String(h).padStart(2, '0')}:00 · ${n} kurulum`; if (h === best && n) b.className = 'top'; g.append(b); });
       const ax = el('div', 'hax'); for (let h = 0; h < 24; h++) ax.append(el('span', null, h % 2 ? '' : String(h).padStart(2, '0')));
-      c3.append(g, ax);
+      c3.det.append(g, ax);
     }
     // 4) satın almaya dönüşüm: biten denemelerin kaçı satın aldı (süren denemeler henüz karar vermedi)
     let b = 0, x = 0, tr = 0; evs.forEach((e) => { if (e.s === 'b') b++; else if (e.s === 'e') x++; else tr++; });
-    const c4 = card('Satın almaya dönüşüm', b + x ? `biten ${b + x} denemenin ${b}'i satın aldı` : 'Henüz biten deneme yok');
-    const big = el('div', 'ibig', b + x ? Math.round(b / (b + x) * 100) + '%' : '—'); c4.append(big);
-    c4.append(el('div', 'is', `${tr} deneme sürüyor · ${b} satış · ${x} süresi bitti`));
+    const c4 = card('Satın almaya dönüşüm', (b + x ? `%${Math.round(b / (b + x) * 100)} · biten ${b + x} denemenin ${b}'i satın aldı` : 'Henüz biten deneme yok') + ` · ${tr} sürüyor`);
+    c4.det.append(el('div', 'is', `${tr} deneme sürüyor · ${b} satış · ${x} süresi bitti`));
   }
   // "30 Ara 15:57"; bugün ise "bugün 15:57", dün "dün 15:57"
   function when(t) {   // ms → tarayıcı saatiyle "bugün 15:57", "dün 15:57", "yarın 15:57", "30 Ara 15:57"
