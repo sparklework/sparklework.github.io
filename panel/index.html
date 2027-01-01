@@ -11,6 +11,12 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panel">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{}))</script>
 <!-- Kilitli panel: sayfada veri yok. Veriler "Sparklework takip" tablosundan Apps Script ile,
      yalnızca okuma anahtarıyla gelir (anahtar store/stats/panel.json, bu cihazda localStorage).
      29 Ara 2026: yeni tasarım; ürün / ülke / kategori seçimi bütün kartları, grafiği, haritayı ve tabloları birlikte süzer.
@@ -424,7 +430,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798780195"></script>
+<script src="../products.js?v=1798794989"></script>
 <script src="world.js?v=1"></script>
 <script>
 (() => {
