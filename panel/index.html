@@ -58,6 +58,19 @@ a { color: inherit; }
 /* üst */
 .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+/* 1 Oca (kullanıcı): Sparklework adı logo olarak, sitedekiyle aynı (dönen halka + yıldız) */
+.logo { font: 900 21px Figtree, system-ui, sans-serif; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; gap: 9px; letter-spacing: -.01em; }
+.logo i { position: relative; width: 26px; height: 26px; flex: none; }
+.logo i:before, .logo i:after { content: ""; position: absolute; inset: 0; background: center/contain no-repeat; }
+.logo i:before { background-image: url(../img/mark-ring.svg); animation: spin 8s linear infinite; }
+.logo i:after { background-image: url(../img/mark-spark.svg); }
+.logo.sm { font-size: 17px; gap: 7px; } .logo.sm i { width: 21px; height: 21px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .logo i:before { animation: none; } }
+.bsep { width: 1px; height: 22px; background: var(--line2); margin: 0 4px; }
+.ttl { display: flex; align-items: center; gap: 12px; }
+#mapCard.full .logo.fonly { display: inline-flex; }
+@media (max-width: 560px) { .brand .logo { font-size: 17px; } .brand .logo i { width: 21px; height: 21px; } .brand h1 { font-size: 20px; } .bsep { height: 18px; } }
 .brand h1 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -.01em; }
 .brand .sub { color: var(--mute); font-size: 12.5px; margin-left: 4px; }
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mute); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
@@ -374,6 +387,7 @@ details { color: var(--mute); font-size: 13px; }
   .brand .sub { display: none; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@900&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -391,7 +405,7 @@ details { color: var(--mute); font-size: 13px; }
 
 <main id="app" hidden>
   <header class="top">
-    <div class="brand"><img src="../img/mark.svg" alt="" width="24" height="24"><h1>Mağaza paneli</h1><span class="sub" id="liveN"></span></div>
+    <div class="brand"><a class="logo" href="/" title="sparklework.studio"><i></i>Sparklework</a><span class="bsep" aria-hidden="true"></span><h1>Mağaza paneli</h1><span class="sub" id="liveN"></span></div>
     <span class="status" id="stat"><span class="dot" id="dot"></span><span id="stamp">—</span></span>
     <button class="btn" id="refresh" type="button">↻ Yenile</button>
     <button class="btn" id="logout" type="button" title="Bu cihazda anahtarı unut">Kilitle</button>
@@ -427,7 +441,7 @@ details { color: var(--mute); font-size: 13px; }
 
   <section class="card" id="mapCard">
     <div class="chead">
-      <h2 id="mapT">Pro saatleri · ülkelere göre</h2>
+      <div class="ttl"><a class="logo sm fonly" href="/" title="sparklework.studio"><i></i>Sparklework</a><h2 id="mapT">Pro saatleri · ülkelere göre</h2></div>
       <div class="tools">
         <div class="seg" id="mapMode" aria-label="Harita">
           <button type="button" data-m="all" class="on">Hepsi</button><button type="button" data-m="buy">Satın alan</button><button type="button" data-m="trial">Denemede</button><button type="button" data-m="exp">Süresi biten</button>
@@ -501,7 +515,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798834954"></script>
+<script src="../products.js?v=1798835026"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script src="dil.js?v=2"></script>
