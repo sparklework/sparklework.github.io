@@ -406,6 +406,7 @@ details { color: var(--mute); font-size: 13px; }
   <section class="row r21">
     <div class="card">
       <div class="chead"><h2 id="chartT">Günlük indirme</h2><div class="tools"><div class="seg" id="cMode" aria-label="Görünüm"><button type="button" data-v="tot">Toplam</button><button type="button" data-v="day">Günlük artış</button></div><div class="seg" id="cRange" aria-label="Dönem"><button type="button" data-v="7">7 gün</button><button type="button" data-v="30">30 gün</button><button type="button" data-v="0">Tümü</button></div></div></div>
+      <div class="cleg" id="cLeg" hidden><span><i style="background:var(--blue)"></i>Ücretsiz</span><span><i style="background:var(--acc)"></i>Pro</span></div>
       <div class="chart" id="chart"></div>
       <div class="chart-foot">Garmin sayısı, kademeli (0, 1, 10, 100…); Pro kurulumları üstteki toplamda. Üzerine gelince o günün kadranları.</div>
     </div>
@@ -491,7 +492,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798834361"></script>
+<script src="../products.js?v=1798834599"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script src="dil.js?v=2"></script>
@@ -767,6 +768,7 @@ details { color: var(--mute); font-size: 13px; }
     }));
     const full = totals(X).map((p, i, a) => ({ ...p, dv: i ? p.v - a[i - 1].v : null, pd: i ? a[i - 1].d : null }));
     const day = S.cmode === 'day';
+    $('cLeg').hidden = !day || !!S.prod;
     $('chartT').textContent = (day ? 'Günlük yeni indirme' : 'Toplam indirme') + (S.prod ? ' · ' + S.prod : S.cat ? ' · ' + S.cat : S.cc ? ' · ' + cname(S.cc) + ' kadranları' : S.q ? ' · arama' : '');
     let s = full;
     if (S.crange && full.length) { const t9 = full.at(-1).t - (S.crange - 1) * DAY; s = full.filter((p) => p.t >= t9); }
@@ -790,12 +792,24 @@ details { color: var(--mute); font-size: 13px; }
     const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 70))));
     s.forEach((p, i) => { if (i % every && i !== n - 1) return; const tx = svgEl('text', { x: x(i), y: H - 7, 'text-anchor': 'middle' }); tx.textContent = fmtD(p.d).slice(0, 5); svg.append(tx); });
     let marks = [];
+    const at = (p, d2) => { let v = 0; for (const q of p.s) { if (q.d <= d2) v = q.v; else break; } return v; };
+    // 1 Oca (kullanıcı): günlük çubuk Pro / Ücretsiz diye bölünür (altta ücretsiz mavi, üstte Pro turuncu; özetteki pasta renkleri)
+    const split = (p) => { const o = { pro: 0, free: 0 }; if (p.pd) X.forEach((q) => { const d = at(q, p.d) - at(q, p.pd); if (d > 0) o[isPro(q) ? 'pro' : 'free'] += d; }); return o; };
     if (day) {
-      const bw = Math.max(2, Math.min(28, band * .7));
+      const bw = Math.max(2, Math.min(28, band * .7)), PRO = '#FF8A3D', FREE = '#60A5FA';
+      const bar = (cx, yb, h, r, fill) => { r = Math.min(r, bw / 2, h); return svgEl('path', { d: `M${cx - bw / 2},${yb}V${yb - h + r}Q${cx - bw / 2},${yb - h} ${cx - bw / 2 + r},${yb - h}H${cx + bw / 2 - r}Q${cx + bw / 2},${yb - h} ${cx + bw / 2},${yb - h + r}V${yb}Z`, fill }); };
       marks = s.map((p, i) => {
-        const v = val(p), h = Math.max(v ? 2 : 0, H - m.b - y(v)), r = Math.min(4, bw / 2, h);
-        const d = `M${x(i) - bw / 2},${H - m.b}V${H - m.b - h + r}Q${x(i) - bw / 2},${H - m.b - h} ${x(i) - bw / 2 + r},${H - m.b - h}H${x(i) + bw / 2 - r}Q${x(i) + bw / 2},${H - m.b - h} ${x(i) + bw / 2},${H - m.b - h + r}V${H - m.b}Z`;
-        const b = svgEl('path', { d, fill: col, opacity: .85 }); svg.append(b); return b;
+        const g = svgEl('g', { opacity: .9 }), o = S.prod ? { pro: 0, free: 0, one: val(p) } : split(p);
+        let yb = H - m.b;
+        const segs = S.prod ? [[o.one, col]] : [[o.free, FREE], [o.pro, PRO]];
+        const last = segs.map((z) => z[0] > 0).lastIndexOf(true);
+        segs.forEach(([v, c], j) => {
+          if (!(v > 0)) return;
+          const h = Math.max(2, H - m.b - y(v)) - (j && yb < H - m.b ? 2 : 0);   // segmentler arasında 2 px zemin boşluğu
+          if (j && yb < H - m.b) yb -= 2;
+          g.append(bar(x(i), yb, h, j === last ? 4 : 0, c)); yb -= h;
+        });
+        p.sp = o; svg.append(g); return g;
       });
     } else {
       const defs = svgEl('defs', {}), g = svgEl('linearGradient', { id: 'sg', x1: 0, x2: 0, y1: 0, y2: 1 });
@@ -807,9 +821,8 @@ details { color: var(--mute); font-size: 13px; }
       marks = s.map((p, i) => { const c = svgEl('circle', { cx: x(i), cy: y(p.v), r: n > 40 ? 0 : 3, fill: col, stroke: '#0E1116', 'stroke-width': 2 }); svg.append(c); return c; });
     }
     const guide = svgEl('line', { y1: m.t, y2: H - m.b, stroke: 'rgba(255,255,255,.18)', 'stroke-dasharray': '3 3', visibility: 'hidden' }); svg.append(guide);
-    const at = (p, d2) => { let v = 0; for (const q of p.s) { if (q.d <= d2) v = q.v; else break; } return v; };
     const tip = el('div', 'tip'); tip.hidden = true;
-    const rest = () => marks.forEach((c) => day ? c.setAttribute('opacity', .85) : c.setAttribute('r', n > 40 ? 0 : 3));
+    const rest = () => marks.forEach((c) => day ? c.setAttribute('opacity', .9) : c.setAttribute('r', n > 40 ? 0 : 3));
     const show = (ev) => {
       const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
       let k = 0; s.forEach((p, i) => { if (Math.abs(x(i) - px) < Math.abs(x(k) - px)) k = i; });
@@ -817,6 +830,7 @@ details { color: var(--mute); font-size: 13px; }
       tip.hidden = false;
       const span = p.pd && Date.parse(p.d + 'T00:00:00Z') - Date.parse(p.pd + 'T00:00:00Z') > DAY ? fmtD(p.pd).slice(0, 5) + '–' : '';
       tip.replaceChildren(el('div', null, span + fmtD(p.d) + ' · ' + (day ? signed(p.dv) + ' yeni indirme' : nf.format(p.v) + ' indirme' + (p.dv != null ? ' (' + signed(p.dv) + ')' : ''))));
+      if (day && p.sp && !S.prod) tip.append(el('div', 'tl', `Pro ${signed(p.sp.pro)} · Ücretsiz ${signed(p.sp.free)}`));
       const mv = p.pd ? X.map((q) => [q.name, at(q, p.d) - at(q, p.pd)]).filter((z) => z[1] > 0).sort((a, b) => b[1] - a[1]) : [];
       if (mv.length) tip.append(el('div', 'tl', mv.slice(0, 5).map(([nm, v]) => nm + ' ' + signed(v)).join(' · ') + (mv.length > 5 ? ' …' : '')));
       const tw = tip.offsetWidth || 170;
