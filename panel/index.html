@@ -185,18 +185,20 @@ a { color: inherit; }
 .lhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .lhead .seg button { padding: 2px 9px; font-size: 11.5px; }
 .evl { margin-top: 14px; }
-#mapCard.full .mins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-.ins { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+#mapCard.full .mins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; align-items: start; }
+/* 1 Oca (kullanıcı): kutular kısa, tablo yukarı uzar */
+#mapCard.full .evl .rows { max-height: max(34vh, calc(100vh - 52vh - 250px)); }
+.ins { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 9px; min-width: 0; }
 .ins .it { font-size: 12.5px; font-weight: 600; }
-.ins .is { color: var(--mute); font-size: 11.5px; margin: 2px 0 6px; }
-.ins .ir { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; font-size: 12px; padding: 3px 0; white-space: nowrap; }
+.ins .is { color: var(--mute); font-size: 11.5px; margin: 1px 0 4px; }
+.ins .ir { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; font-size: 12px; padding: 1px 0; white-space: nowrap; }
 .ins .ir span { overflow: hidden; text-overflow: ellipsis; }
 .ins .ir .k { color: var(--trial); font-variant-numeric: tabular-nums; }
 .ins .ir .v { color: var(--mute); text-align: right; }
-.ins .ir.bar { grid-template-columns: 1fr auto; position: relative; padding-bottom: 6px; }
+.ins .ir.bar { grid-template-columns: 1fr auto; position: relative; padding-bottom: 5px; }
 .ins .ir.bar i { position: absolute; left: 0; bottom: 1px; height: 3px; border-radius: 3px; background: var(--acc); opacity: .7; }
-.ins .ibig { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
-.hist { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 64px; margin-top: 4px; }
+.ins .ibig { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.hist { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 40px; margin-top: 4px; }
 .hist i { display: block; background: rgba(255,255,255,.16); border-radius: 2px 2px 0 0; }
 .hist i.top { background: var(--acc); }
 .hax { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; color: var(--dim); font-size: 10.5px; margin-top: 3px; font-variant-numeric: tabular-nums; }
@@ -492,7 +494,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798834599"></script>
+<script src="../products.js?v=1798834704"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script src="dil.js?v=2"></script>
@@ -1130,12 +1132,12 @@ details { color: var(--mute); font-size: 13px; }
     soon.sort((a, b) => a.end - b.end);
     let next = 0; pros.forEach((p) => (p.ev || []).forEach((e) => { if (e.s === 't' && e.end > NOW && (!S.cc || e.c === S.cc) && (!next || e.end < next)) next = e.end; }));
     const c1 = card('Denemesi bitiyor', soon.length ? `${soon.length} saat · 48 saat içinde` : '48 saat içinde biten deneme yok' + (next ? ' · ilki ' + when(next) : ''));
-    soon.slice(0, 6).forEach((e) => { const r = el('div', 'ir'); r.append(el('span', 'k', when(e.end)), el('span', null, flag(e.c) + ' ' + e.p.name), el('span', 'v', e.m.split(' / ')[0].split(' or ')[0])); c1.append(r); });
+    soon.slice(0, 4).forEach((e) => { const r = el('div', 'ir'); r.append(el('span', 'k', when(e.end)), el('span', null, flag(e.c) + ' ' + e.p.name), el('span', 'v', e.m.split(' / ')[0].split(' or ')[0])); c1.append(r); });
     // 2) saat modelleri
     const mods = new Map(); evs.forEach((e) => { const m = (e.m || '—').split(' / ')[0].split(' or ')[0].replace(/,.*$/, ''); mods.set(m, (mods.get(m) || 0) + 1); });
     const ml = [...mods].sort((a, b) => b[1] - a[1]), mmax = Math.max(1, ...ml.map(([, n]) => n));
     const c2 = card('Saat modelleri', ml.length ? `${ml.length} model` : 'Kayıt yok');
-    ml.slice(0, 6).forEach(([m, n]) => { const r = el('div', 'ir bar'); const i = el('i'); i.style.width = (n / mmax * 100) + '%'; r.append(el('span', null, m), el('span', 'v', nf.format(n)), i); c2.append(r); });
+    ml.slice(0, 4).forEach(([m, n]) => { const r = el('div', 'ir bar'); const i = el('i'); i.style.width = (n / mmax * 100) + '%'; r.append(el('span', null, m), el('span', 'v', nf.format(n)), i); c2.append(r); });
     // 3) ülkenin yerel saatiyle kurulum saati (24 sütun)
     const hrs = new Array(24).fill(0); let nH = 0, multi = false;
     evs.forEach((e) => { const h = hourIn(e.t, e.c); if (h == null || isNaN(h)) return; hrs[h]++; nH++; if (MULTI.has(e.c)) multi = true; });
