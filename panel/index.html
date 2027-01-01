@@ -438,7 +438,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798819480"></script>
+<script src="../products.js?v=1798830890"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script>
@@ -1060,7 +1060,7 @@ details { color: var(--mute); font-size: 13px; }
     const box = $('ptable'); box.replaceChildren();
     const list = F.filter((p) => p.dl > 0 || p.pro || S.q || S.cat);
     if (!list.length) { box.append(el('p', 'empty', 'Bu seçimde ürün yok.')); return; }
-    const COLS = [['name', 'Ürün', ''], ['status', 'Durum', 'opt'], ['day', 'Son gün', 'r'], ['week', '7 gün', 'r'], ['dl', 'İndirme', 'r'],
+    const COLS = [['name', 'Ürün', ''], ['status', 'Durum', 'opt'], ['day', 'Son gün', 'r'], ['week', 'Son 7 gün', 'r'], ['dl', 'Toplam', 'r'],
       ['trials', S.cc ? 'Deneme · ' + S.cc : 'Deneme', 'r'], ['sold', 'Satış', 'r'], ['rate', 'Puan', 'r opt'], ['up', 'Son artış', 'r opt']];
     const tv = (p) => S.cc ? ccCount(p, S.cc).t : (p.trials || 0), sv = (p) => S.cc ? ccCount(p, S.cc).b : p.sold;
     const val = (p, k) => k === 'name' ? p.name : k === 'status' ? p.status : k === 'up' ? (p.up || '') : k === 'trials' ? (p.pro ? tv(p) : -1) : k === 'sold' ? sv(p) : (p[k] || 0);
@@ -1098,7 +1098,7 @@ details { color: var(--mute); font-size: 13px; }
     });
     // 1 Oca 2027 kullanıcı: üstte özet (Ücretsiz, Pro, Toplam), altta ürün ürün detay
     const st = el('table', 'sum'), sh = st.createTHead().insertRow();
-    [['Özet', ''], ['Ürün', 'r opt'], ['Son gün', 'r'], ['7 gün', 'r'], ['İndirme', 'r'], [S.cc ? 'Deneme · ' + S.cc : 'Deneme', 'r'], ['Satış', 'r'], ['Puan', 'r opt'], ['Son artış', 'r opt']]
+    [['Özet', ''], ['Ürün', 'r opt'], ['Son gün', 'r'], ['Son 7 gün', 'r'], ['Toplam', 'r'], [S.cc ? 'Deneme · ' + S.cc : 'Deneme', 'r'], ['Satış', 'r'], ['Puan', 'r opt'], ['Son artış', 'r opt']]
       .forEach(([x, c]) => { const th = el('th', c); th.textContent = x; sh.append(th); });
     const sb = st.createTBody();
     [['Ücretsiz', list.filter((p) => !p.pro)], ['Pro', list.filter((p) => p.pro)], ['Toplam', list]].forEach(([nm, g], i) => {
