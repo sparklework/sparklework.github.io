@@ -131,6 +131,24 @@ a { color: inherit; }
 .map svg { display: block; width: 100%; height: auto; }
 .map .land { fill: #232A34; }
 .tbl table.sum { margin-bottom: 6px; }
+.sumwrap { display: flex; gap: 28px; align-items: center; }
+.sumwrap > table.sum { flex: 1; min-width: 0; }
+.pie { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 4px 8px; }
+.pie-fig { position: relative; width: 132px; height: 132px; }
+.pie-fig svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.pie-bg { fill: none; stroke: var(--line2); stroke-width: 16; }
+.pie-s { fill: none; stroke-width: 16; cursor: pointer; transition: opacity .15s; }
+.pie-s.off { opacity: .25; }
+.pie-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.pie-mid b { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pie-mid span { font-size: 11px; color: var(--mute); }
+.pie-leg { display: grid; gap: 2px; min-width: 170px; }
+.pie-row { display: grid; grid-template-columns: 10px 1fr auto 40px; gap: 8px; align-items: center; background: none; border: 0; color: var(--fg); font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 8px; cursor: pointer; text-align: left; }
+.pie-row:hover, .pie-row.on { background: var(--s2); }
+.pie-row i { width: 10px; height: 10px; border-radius: 50%; }
+.pie-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.pie-row em { font-style: normal; color: var(--mute); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .sumwrap { flex-direction: column; align-items: stretch; gap: 8px; } .pie { flex-direction: row; justify-content: center; gap: 16px; } .pie-fig { width: 104px; height: 104px; } }
 .tbl table.sum tr.tot td { font-weight: 600; border-top: 1px solid var(--line, #2B333E); }
 .tbl .tsub { margin: 18px 0 4px; font-size: 13px; color: var(--mute, #8A929C); letter-spacing: .02em; }
 .map .cty { fill: #1A2029; stroke: #2B333E; stroke-width: .5; stroke-linejoin: round; }
@@ -438,7 +456,7 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798830890"></script>
+<script src="../products.js?v=1798831354"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
 <script>
@@ -1111,7 +1129,37 @@ details { color: var(--mute); font-size: 13px; }
        [rated.length ? '★ ' + (rated.reduce((a, p) => a + p.rate, 0) / rated.length).toFixed(1).replace('.', ',') : '—', 'r opt'],
        [up ? fmtD(up).slice(0, 5) : '—', 'r opt']].forEach(([x, c]) => { const td = r.insertCell(); td.className = c; td.textContent = x; });
     });
-    box.append(st, el('div', 'tsub', 'Detay · ' + list.length + ' ürün'), t);
+    // 1 Oca 2027 kullanıcı: özetin sağında Toplam'ın Pro / ücretsiz dağılımı (sayı ve %); süzgeçlere uyar, dilime dokununca tür süzülür
+    const wrap = el('div', 'sumwrap'), pie = el('div', 'pie');
+    const k0 = S.kind; S.kind = null; const base = filtered(); S.kind = k0;   // tür süzgeci dışındaki süzgeçler; seçili tür vurgulanır
+    const parts = [['Pro', 'pro', base.filter((p) => p.pro), 'var(--acc)'], ['Ücretsiz', 'free', base.filter((p) => !p.pro), 'var(--blue)']]
+      .map(([n, k, g, c]) => ({ n, k, c, v: g.reduce((a, p) => a + (p.dl || 0), 0) }));
+    const all = parts[0].v + parts[1].v, NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', parts.map((x) => `${x.n} ${x.v}`).join(', '));
+    const R = 46, L = 2 * Math.PI * R; let off = 0;
+    const bg = document.createElementNS(NS, 'circle'); bg.setAttribute('cx', 60); bg.setAttribute('cy', 60); bg.setAttribute('r', R); bg.setAttribute('class', 'pie-bg'); svg.append(bg);
+    parts.forEach((x) => {
+      if (!all || !x.v) return;
+      const c = document.createElementNS(NS, 'circle'), len = L * x.v / all;
+      c.setAttribute('cx', 60); c.setAttribute('cy', 60); c.setAttribute('r', R); c.setAttribute('class', 'pie-s' + (S.kind && S.kind !== x.k ? ' off' : ''));
+      c.setAttribute('stroke', x.c); c.setAttribute('stroke-dasharray', `${Math.max(len - (x.v < all ? 1.5 : 0), 0)} ${L}`); c.setAttribute('stroke-dashoffset', -off);
+      c.onclick = () => set({ kind: S.kind === x.k ? null : x.k });
+      const tt = document.createElementNS(NS, 'title'); tt.textContent = `${x.n}: ${nf.format(x.v)}`; c.append(tt);
+      svg.append(c); off += len;
+    });
+    const mid = el('div', 'pie-mid'); mid.append(el('b', null, nf.format(all)), el('span', null, 'Toplam'));
+    const fig = el('div', 'pie-fig'); fig.append(svg, mid);
+    const leg = el('div', 'pie-leg');
+    parts.forEach((x) => {
+      const b = el('button', 'pie-row' + (S.kind === x.k ? ' on' : '')); b.type = 'button'; b.onclick = () => set({ kind: S.kind === x.k ? null : x.k });
+      const dot = el('i'); dot.style.background = x.c;
+      b.append(dot, el('span', null, x.n), el('b', null, nf.format(x.v)), el('em', null, all ? Math.round(x.v * 100 / all) + '%' : '—'));
+      leg.append(b);
+    });
+    pie.append(fig, leg);
+    wrap.append(st, pie);
+    box.append(wrap, el('div', 'tsub', 'Detay · ' + list.length + ' ürün'), t);
   }
 
   function gallery(F) {
