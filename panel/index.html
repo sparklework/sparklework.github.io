@@ -187,7 +187,11 @@ a { color: inherit; }
 .evl .rows { max-height: 34vh; min-height: 120px; overflow: auto; border-top: 1px solid var(--line); }
 .dl { display: grid; grid-template-columns: 88px 22px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .dl .t { color: var(--mute); font-variant-numeric: tabular-nums; }
-.dl .m { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl .m { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px; }
+.dl .m img { height: 30px; width: 30px; object-fit: contain; flex: none; }
+.dl .m span { overflow: hidden; text-overflow: ellipsis; }
+.dlx .wimg { grid-row: span 2; justify-self: start; }
+.dlx .wimg img { height: 96px; width: auto; display: block; }
 .dl .st { justify-self: end; font-size: 11.5px; padding: 1px 8px; border-radius: 99px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
 .dl .p { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
 .dl .p i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
@@ -434,8 +438,9 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798811686"></script>
+<script src="../products.js?v=1798814792"></script>
 <script src="world.js?v=1"></script>
+<script src="dev/map.js?v=1"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -949,6 +954,17 @@ details { color: var(--mute); font-size: 13px; }
       b.onclick = () => set({ prod: S.prod === p.name ? null : p.name });
       pl.append(b);
     });
+    // 1 Oca (kullanıcı): model adının yanında saatin görseli (tools/panel_devices.py: SDK görseli, ad → kimlik)
+    const devKey = (m) => (m || '').replace(/[®™]/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const devImg = (m) => {
+      const M = window.DEVIMG || {}, k = devKey(m); if (!k) return null;
+      let id = M[k];
+      if (!id) { const c = Object.keys(M).filter((x) => x.startsWith(k) || k.startsWith(x)).sort((x, y) => y.length - x.length)[0]; id = c && M[c]; }
+      // adın ilk parçası ('forerunner 955 / solar' → 'forerunner 955'): mağazanın başka adlandırdığı kardeş modeller
+      if (!id) { const c = Object.keys(M).filter((x) => k.startsWith(x.split(' / ')[0] + ' ')).sort((x, y) => y.length - x.length)[0]; id = c && M[c]; }
+      if (!id) return null;
+      const im = el('img'); im.src = 'dev/' + id + '.webp'; im.alt = ''; im.loading = 'lazy'; return im;
+    };
     // indirmeler: seçili saat ve ülkeye göre, en yeni önce; satıra dokununca o ülke seçilir
     const evs = [];
     pros.forEach((p) => (p.ev || []).forEach((e) => { if (inR(e) && (!S.cc || e.c === S.cc) && stOk(e.s)) evs.push(Object.assign({ p }, e)); }));
@@ -965,7 +981,8 @@ details { color: var(--mute); font-size: 13px; }
     evs.slice(0, 200).forEach((e) => {
       const r = el('div', 'dl'), pn = el('span', 'p'), dot = el('i'), st = el('span', 'st', ST[e.s][0]);
       dot.style.background = e.p.color; pn.append(dot, e.p.name); st.style.setProperty('--c', ST[e.s][1]);
-      r.append(el('span', 't', when(e.t)), el('span', null, flag(e.c)), el('span', null, cname(e.c)), pn, el('span', 'm', e.m || '—'), st);
+      const mm = el('span', 'm'), wi = devImg(e.m); if (wi) mm.append(wi); mm.append(el('span', null, e.m || '—'));
+      r.append(el('span', 't', when(e.t)), el('span', null, flag(e.c)), el('span', null, cname(e.c)), pn, mm, st);
       r.title = new Date(e.t).toLocaleString('tr-TR') + ' · ' + cname(e.c) + ' · ' + e.p.name + (e.m ? ' · ' + e.m : '') + (e.end ? ' · deneme biter ' + when(e.end) : '');
       // 31 Ara (kullanıcı): satıra dokununca WearCheckout'taki saat penceresinin bilgileri (saat kodu ve kimliği yok)
       r.onclick = () => {
@@ -974,6 +991,7 @@ details { color: var(--mute); font-size: 13px; }
         ev.querySelectorAll('.dlx').forEach((x) => x.remove()); ev.querySelectorAll('.dl.open').forEach((x) => x.classList.remove('open'));
         const box = el('div', 'dlx'), kv = (k, v) => { const d = el('div'); d.append(el('span', 'k', k), el('span', 'v', v)); box.append(d); };
         const left = e.s === 't' && e.end ? Math.max(0, Math.ceil((e.end - Date.now()) / DAY)) : null;
+        const big = devImg(e.m); if (big) { const w = el('div', 'wimg'); w.append(big); box.append(w); }
         kv('Kadran', e.p.name);
         kv('Saat modeli', e.m || '—');
         kv('Ülke', flag(e.c) + ' ' + cname(e.c));
