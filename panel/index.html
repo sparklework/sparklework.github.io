@@ -285,6 +285,17 @@ tfoot td { font-weight: 600; border-top: 1px solid var(--line2); border-bottom: 
 /* yatay çubuk (kategori) */
 .hbar { all: unset; display: grid; grid-template-columns: minmax(90px, 42%) 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; margin: 0 -8px; border-radius: 9px; font-size: 13px; cursor: pointer; width: calc(100% + 16px); box-sizing: border-box; }
 .hbar:hover { background: rgba(255,255,255,.04); }
+.lgleg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--mute); margin: -4px 0 12px; }
+.lgleg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.lgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.lrow { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+.lrow .lt { position: relative; height: 10px; border-radius: 5px; background: rgba(255,255,255,.05); }
+.lrow .lf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.lrow .thr { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); opacity: .35; }
+.lrow .ln small { color: var(--mute); margin-left: 6px; }
+.lrow .lv { text-align: right; font-variant-numeric: tabular-nums; }
+.lrow .lv em { font-style: normal; color: var(--mute); margin-left: 4px; font-size: 12px; }
+@media (max-width: 760px) { .lgrid { grid-template-columns: 1fr; } }
 .hbar.on { background: rgba(255,138,61,.10); }
 .hbar:focus-visible { outline: 2px solid var(--acc); }
 .hbar .track { margin: 0; height: 8px; }
@@ -421,6 +432,12 @@ details { color: var(--mute); font-size: 13px; }
     <div class="grid" id="gallery"></div>
   </section>
 
+  <section class="card" id="langCard">
+    <div class="chead"><h2>İlan dilleri</h2><span class="mute" id="langN">Pro kurulumlarının ülkesine göre · son 30 gün</span></div>
+    <div class="lgleg"><span><i style="background:var(--ok)"></i>İlanda var</span><span><i style="background:var(--acc)"></i>Eşiği geçti, eklenecek</span><span><i style="background:var(--dim)"></i>Bekliyor</span><span><i style="background:var(--exp);opacity:.5"></i>Garmin formunda yok</span><span class="mute">Çizgi: eşik</span></div>
+    <div id="langs" class="lgrid"></div>
+  </section>
+
   <section class="row r11">
     <div class="card"><div class="chead"><h2>Kategoriye göre indirme</h2><span class="mute">Dokununca süzer</span></div><div id="cats"></div></div>
     <div class="card"><div class="chead"><h2>Dönem takvimi</h2><span class="mute">2–3 hafta önce güncelleyin</span></div><div id="events"></div></div>
@@ -456,9 +473,10 @@ details { color: var(--mute); font-size: 13px; }
 })();
 </script>
 
-<script src="../products.js?v=1798831354"></script>
+<script src="../products.js?v=1798832873"></script>
 <script src="world.js?v=1"></script>
 <script src="dev/map.js?v=1"></script>
+<script src="dil.js?v=1"></script>
 <script>
 (() => {
   const API = 'https://script.google.com/macros/s/AKfycbybEp0WMtratoosoMmGOteiF266vrky_oe-4e1XtQl817jyw4pqZDjVaRbXatf-dBXR/exec';
@@ -626,7 +644,7 @@ details { color: var(--mute); font-size: 13px; }
     const F = filtered();
     if (S.prod && !F.some((p) => p.name === S.prod)) { S.prod = null; save(); }
     const X = scope(F);
-    header(); chips(); kpis(X); chart(X); goals(); map(F); table(F); gallery(F); cats(); events(); reviews(X);
+    header(); chips(); kpis(X); chart(X); goals(); map(F); table(F); gallery(F); langs(F); cats(); events(); reviews(X);
   }
 
   function header() {
@@ -1175,6 +1193,33 @@ details { color: var(--mute); font-size: 13px; }
       const meta = [nf.format(p.dl) + ' indirme', p.pro ? (p.trials || 0) + ' deneme' : null, p.rate ? '★ ' + p.rate.toFixed(1).replace('.', ',') : null].filter(Boolean).join(' · ');
       b.append(n, el('div', 'prod-m', meta), el('div', 'prod-m', [p.cat, p.price].filter(Boolean).join(' · ')));
       card.append(im, b); box.append(card);
+    });
+  }
+
+  // 1 Oca 2027 kullanıcı: ilan dilleri matrisi (tools/dil_matrix.py ile aynı kural; sayılar panel verisinden, süzgeçlere uyar)
+  function langs(F) {
+    const box = $('langs'); if (!box || !window.DIL) return; box.replaceChildren();
+    const D = window.DIL, now = Date.now(), n = new Map(), cs = new Map();
+    F.forEach((p) => (p.ev || []).forEach((e) => {
+      if (now - e.t > 30 * DAY) return;
+      const lg = D.lang[e.c] || e.c.toLowerCase(); n.set(lg, (n.get(lg) || 0) + 1);
+      const m = cs.get(lg) || new Map(); m.set(e.c, (m.get(e.c) || 0) + 1); cs.set(lg, m);
+    }));
+    D.have.forEach((l) => n.has(l) || n.set(l, 0));
+    const tot = [...n.values()].reduce((a, b) => a + b, 0) || 1, max = Math.max(D.min + 1, ...n.values());
+    const rows = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    $('langN').textContent = `Pro kurulumlarının ülkesine göre · son 30 gün · ${nf.format(tot)} kurulum · ${D.have.length} dil ilanda`;
+    rows.forEach(([lg, v]) => {
+      const form = lg in D.form, have = D.have.includes(lg), add = !have && form && (v >= D.min || v / tot >= D.share);
+      const col = have ? 'var(--ok)' : add ? 'var(--acc)' : form ? 'var(--dim)' : 'var(--exp)';
+      const r = el('div', 'lrow'), nm = el('span', 'ln', D.form[lg] || lg.toUpperCase());
+      nm.append(el('small', null, have ? 'var' : add ? 'eklenecek' : form ? `${Math.max(D.min - v, 1)} kaldı` : 'formda yok'));
+      const tr = el('div', 'lt'), f = el('div', 'lf'), th = el('div', 'thr');
+      f.style.width = (v / max * 100) + '%'; f.style.background = col; if (!form && !have) f.style.opacity = .5;
+      th.style.left = (D.min / max * 100) + '%'; tr.append(f, th);
+      tr.title = [...(cs.get(lg) || new Map())].sort((a, b) => b[1] - a[1]).map(([c, k]) => `${c} ${k}`).join(' · ') || 'kurulum yok';
+      const val = el('span', 'lv', nf.format(v)); val.append(el('em', null, Math.round(v * 100 / tot) + '%'));
+      r.append(nm, tr, val); box.append(r);
     });
   }
 
